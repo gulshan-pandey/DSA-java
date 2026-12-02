@@ -67,30 +67,30 @@ import java.util.Stack;
 //   Root ---> Left ---> Right
 
 
+
+
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
+
         Stack<TreeNode> stack = new Stack<>();
 
-        List<Integer> ans = new ArrayList<>();
-        if(root== null) return ans;
+        List <Integer> ans  = new ArrayList<>();
+        TreeNode node = root;
 
-        stack.add(root);
+        while(node!=null || !stack.isEmpty()){
 
-        while(!stack.isEmpty()){
-            
-            TreeNode node = stack.pop();
-
-            ans.add(node.val);
-            if(node.right!= null){
-                stack.push(node.right);
+            while(node!=null){
+                stack.push(node);
+                ans.add(node.val);
+                node = node.left;
             }
 
-            if(node.left!=null){
-                stack.push(node.left);
-            }
-
+            node = stack.pop();
+            node = node.right;
         }
+
         return ans;
+
     }
 }
 
@@ -125,27 +125,30 @@ class Solution {
 // ALTERNATIVE ITERATIVE APPROACH
 
 
+
 // class Solution {
 //     public List<Integer> preorderTraversal(TreeNode root) {
-
 //         Stack<TreeNode> stack = new Stack<>();
 
-//         List <Integer> ans  = new ArrayList<>();
-//         TreeNode node = root;
+//         List<Integer> ans = new ArrayList<>();
+//         if(root== null) return ans;
 
-//         while(node!=null || !stack.isEmpty()){
+//         stack.add(root);
 
-//             while(node!=null){
-//                 stack.push(node);
-//                 ans.add(node.val);
-//                 node = node.left;
+//         while(!stack.isEmpty()){
+            
+//             TreeNode node = stack.pop();
+
+//             ans.add(node.val);
+//             if(node.right!= null){
+//                 stack.push(node.right);
 //             }
 
-//             node = stack.pop();
-//             node = node.right;
+//             if(node.left!=null){
+//                 stack.push(node.left);
+//             }
+
 //         }
-
 //         return ans;
-
 //     }
 // }
