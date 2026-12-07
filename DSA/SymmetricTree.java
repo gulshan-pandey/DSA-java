@@ -89,3 +89,43 @@ class Solution {
 }
 
 
+
+
+
+
+
+// Iterative approach
+
+
+
+// class Solution {
+//     public boolean isSymmetric(TreeNode root) {
+
+//         if(root == null) return true;
+
+//         Queue<TreeNode []>queue = new LinkedList<>();
+
+//         queue.add( new TreeNode[]{root,root});
+
+//         while(!queue.isEmpty()){
+//             TreeNode [] pair = queue.poll();
+//             TreeNode node1 =pair[0];
+//             TreeNode node2 =pair[1];
+//             if(node1 == null && node2 ==null) continue;
+//             if(node1 == null || node2 ==null) return false;
+
+//             if(node1.val != node2.val) return false;
+
+//             queue.add(new TreeNode[]{node1.left,node2.right});
+//             queue.add(new TreeNode[]{node1.right,node2.left});
+//         }
+
+//             return true;
+
+
+
+//     }
+// }
+
+
+
