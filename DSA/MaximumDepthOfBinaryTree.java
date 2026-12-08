@@ -52,6 +52,16 @@ public class MaximumDepthOfBinaryTree {
     
     // by BFS approach using queue we'll calcualte levels and hence the maximum depth of the tree
 
+/*
+NOTES & INTUITION (BFS / Level Order):
+- Max depth = number of levels in the tree, so just count the levels.
+- `size = queue.size()` freezes the count of the CURRENT level; the for-loop
+  processes exactly that level while children are queued for the next one.
+- depth++ once per while-loop pass = once per level.
+- root == null -> 0 (empty tree has no levels).
+- Time: O(n), Space: O(w) where w = max width of tree (up to ~n/2 at last level).
+*/
+
 class Solution {
     public int maxDepth(TreeNode root) {
         if(root == null) return 0;
@@ -84,6 +94,17 @@ class Solution {
 
 // Using Recursion and DFS
 
+/*
+NOTES & INTUITION (DFS, top-down):
+- Carry the current depth DOWN the tree (root starts at depth 1).
+- At every node update a global `ans = max(ans, depth)`; the deepest node wins.
+- depth is passed by value, so no backtracking is needed.
+- Time: O(n), Space: O(h) recursion stack (h = height, O(n) if skewed).
+
+Shorter bottom-up alternative (no global variable):
+    return root == null ? 0 : 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+  -> depth of a node = 1 + deeper of its two subtrees.
+*/
 
 
 // class Solution {
