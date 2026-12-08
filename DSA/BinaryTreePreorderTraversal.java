@@ -66,6 +66,18 @@ import java.util.Stack;
 
 //   Root ---> Left ---> Right
 
+/*
+NOTES & INTUITION (Iterative - go left, then turn right):
+- Simulates recursion with an explicit stack.
+- Inner loop: keep going LEFT, adding each node's value BEFORE moving on
+  (root is visited first -> preorder).
+- When left ends (null), pop the last node and move to its RIGHT subtree.
+- Stack remembers "where to come back to" for the right subtrees.
+- Loop runs while there's a node to visit OR something on the stack.
+- Same skeleton as iterative inorder; only the position of ans.add() differs
+  (preorder: while pushing, inorder: after popping).
+- Time: O(n), Space: O(h) stack.
+*/
 
 
 
@@ -99,6 +111,13 @@ class Solution {
 
 //RECURSIVE APPROACH
 
+/*
+NOTES & INTUITION (Recursion):
+- Preorder = ROOT -> LEFT -> RIGHT: add value first, then recurse left, then right.
+- Base case: null node -> return.
+- Time: O(n), Space: O(h) recursion stack (O(n) if skewed).
+*/
+
 // class Solution {
 //     public List<Integer> preorderTraversal(TreeNode root) {
 //         List <Integer> ans = new ArrayList<>();
@@ -123,6 +142,15 @@ class Solution {
 
 
 // ALTERNATIVE ITERATIVE APPROACH
+
+/*
+NOTES & INTUITION (Single stack, pop & push children):
+- Pop a node -> add its value immediately (root first).
+- Push RIGHT first, then LEFT -> LEFT is on top, so it's processed next (LIFO).
+- Easiest iterative traversal to remember.
+- Swap the push order (LEFT then RIGHT) -> Root-Right-Left, which reversed gives postorder.
+- Time: O(n), Space: O(h) stack.
+*/
 
 
 
