@@ -70,6 +70,14 @@ import java.util.Stack;
 
 // RECURSIVE APPROACH
 
+/*
+NOTES & INTUITION (Recursion):
+- Inorder = LEFT -> ROOT -> RIGHT: recurse left, add value, recurse right.
+- On a BST, inorder gives values in SORTED (ascending) order -> very useful.
+- Base case: null node -> return.
+- Time: O(n), Space: O(h) recursion stack (O(n) if skewed).
+*/
+
 
 // class Solution {
 //     public List<Integer> inorderTraversal(TreeNode root) {
@@ -93,6 +101,17 @@ import java.util.Stack;
 
 
 // ITERATIVE APPROACH
+
+/*
+NOTES & INTUITION (Iterative - go left, pop, turn right):
+- Inner loop: push nodes while going LEFT (don't add yet; left must come first).
+- Pop = leftmost unvisited node -> add its value (this is the "ROOT" step).
+- Move to its RIGHT subtree; the inner loop then goes to that subtree's leftmost node.
+- Stack holds ancestors still waiting to be visited.
+- Same skeleton as iterative preorder; only ans.add() moves
+  (preorder: while pushing, inorder: after popping).
+- Time: O(n), Space: O(h) stack.
+*/
 
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
