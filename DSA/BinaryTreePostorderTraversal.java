@@ -71,6 +71,15 @@ public class BinaryTreePostorderTraversal {
 
     //------------Solution using Recursion-------------------
 
+/*
+NOTES & INTUITION (Recursion):
+- Postorder = LEFT -> RIGHT -> ROOT (root is added LAST).
+- Recurse left, recurse right, then add node.val.
+- Same template for all 3 traversals; only the position of ans.add() changes
+  (pre: before both calls, in: between, post: after).
+- Time: O(n), Space: O(h) recursion stack.
+*/
+
 
 // class Solution {
 //     public List<Integer> postorderTraversal(TreeNode root) {
@@ -99,6 +108,17 @@ public class BinaryTreePostorderTraversal {
 
 // solution using 2 stacks -- the intution is to use 2 stacks to reverse the order of nodes and get the postorder traversal
 // Stack1 is storing the Tree nodes, we are visiting the node And then popping it out By pushing its left and right child Into that stack. And then on the top of the stack We again pop out the top element and push its Left and right child into it. As soon as we are popping the element from the stack one We are concurrently pushing it into this stack 2 to whom elements we are just popping out from the stack1 And then in the end, when the stack1 gets emptied, We put the stack2 values in a list in a reverse order And then return it
+
+/*
+NOTES & INTUITION (2 Stacks):
+- Key trick: ROOT -> RIGHT -> LEFT reversed = LEFT -> RIGHT -> ROOT (postorder).
+- stack1 generates Root-Right-Left order: push LEFT first, then RIGHT,
+  so RIGHT is popped first (stack = LIFO).
+- stack2 just collects nodes in that order; popping it reverses it -> postorder.
+- `if(node == null) break;` only matters on the 1st pass -> handles empty tree (root = null).
+- Time: O(n), Space: O(n) for the two stacks.
+- Shortcut: skip stack2 by adding to a list and calling Collections.reverse(list) at the end.
+*/
 
 
 class Solution {
