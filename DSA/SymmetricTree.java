@@ -56,6 +56,13 @@ INTUITION:
 
 5. If all corresponding pairs match, return true.
 
+NOTES:
+- helper(root, root) works but checks every pair twice;
+  helper(root.left, root.right) does half the work.
+- Line `node1 == null & node2 == null` uses `&` (non-short-circuit);
+  correct for booleans, but `&&` is the usual choice.
+- Early return when res1 is false skips the second subtree check.
+- Time: O(n), Space: O(h) recursion stack (O(n) if skewed).
 
 */
 
@@ -96,6 +103,14 @@ class Solution {
 
 // Iterative approach
 
+/*
+NOTES:
+- Same mirror logic, but a queue of node PAIRS replaces the recursion stack.
+- Push the cross-pairs (left.left, right.right) and (left.right, right.left).
+- Both null -> continue (NOT return true; other pairs still need checking).
+- Time: O(n), Space: O(n) for the queue.
+- Needs: import java.util.Queue; import java.util.LinkedList;
+*/
 
 
 // class Solution {
