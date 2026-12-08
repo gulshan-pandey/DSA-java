@@ -64,7 +64,20 @@ public class BinaryTreeLevelOrderTraversal{
 
     
     
-    // simpler soltion that uses size of queue to determine the level of tree 
+    // simpler soltion that uses size of queue to determine the level of tree
+
+    /*
+    NOTES & INTUITION (BFS + queue size):
+    - Queue (FIFO) visits nodes level by level, left to right.
+    - At the start of each loop, queue holds EXACTLY one full level.
+    - `size = queue.size()` freezes that count, so the for-loop processes only
+      the current level while its children get queued for the next level.
+    - Build a new `level` list per pass and add it to ans.
+    - root == null -> return empty list.
+    - Time: O(n), Space: O(w) where w = max width of the tree.
+    - This template solves many problems: max depth, right side view,
+      level averages, zigzag order, etc.
+    */
     
     
     class Solution {
@@ -111,6 +124,18 @@ public class BinaryTreeLevelOrderTraversal{
 
 
 //     // 2nd approach that uses null to determine the level of tree
+
+/*
+NOTES & INTUITION (BFS + null marker):
+- A `null` in the queue acts as an "end of level" marker.
+- Start with [root, null].
+- Polling a real node -> add to current level, enqueue its children.
+- Polling null -> current level is complete: save it, start a new list,
+  and push another null to mark the end of the NEXT level.
+- If the queue is empty after polling null -> all levels done, break
+  (otherwise you'd keep adding null forever = infinite loop).
+- Time: O(n), Space: O(w). Works, but the size-based version is cleaner.
+*/
 
 
 // class Solution {
