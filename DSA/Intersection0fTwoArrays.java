@@ -19,6 +19,14 @@ public class Intersection0fTwoArrays {
 }
 
 
+/*
+NOTES & INTUITION (Two HashSets + retainAll):
+- Put both arrays into sets (removes duplicates), then h1.retainAll(h2) keeps only
+  common elements = set intersection.
+- Copy the set into an int[] for the answer (order doesn't matter).
+- Note: needs `import java.util.HashSet;` if uncommented (file has no imports).
+- Time: O(n + m), Space: O(n + m).
+*/
 // class Solution {
 //     public int[] intersection(int[] nums1, int[] nums2) {
 //         HashSet<Integer> h1 = new HashSet<>();
@@ -49,6 +57,15 @@ public class Intersection0fTwoArrays {
 //optimized
 
 
+/*
+NOTES & INTUITION (One set for lookup, one set for result):
+- set1 = unique elements of nums1. Scan nums2: if x is in set1, add to set2.
+- set2 being a Set automatically keeps each common element only once.
+- Avoids building a full set of nums2 and the retainAll pass.
+- Note: needs java.util Set/HashSet imports if uncommented.
+- Time: O(n + m), Space: O(n) (+ result).
+- Alt: sort both + two pointers -> O(n log n), O(1) extra.
+*/
 // class Solution {
 //     public int[] intersection(int[] nums1, int[] nums2) {
 //         Set<Integer> set1 = new HashSet<>();
