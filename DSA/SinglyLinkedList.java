@@ -1,4 +1,21 @@
 package DSA;
+/*
+NOTES & INTUITION (Singly linked list implementation - key concepts):
+- Keeps head, tail and size: tail makes insertLast O(1), size makes index
+  checks O(1). Empty list <=> head == null && tail == null.
+- insertFirst: new.next = head; head = new; if list was empty, tail = head too.
+- insertLast: tail.next = new; tail = new (empty list -> reuse insertFirst).
+- insert(val, idx): walk to node at idx-1, then splice: new.next = temp.next,
+  temp.next = new. No bounds check (idx < 0 or > size -> NPE / wrong).
+- deleteFirst: head = head.next; if head becomes null also reset tail.
+  Gotcha: calling it on an empty list -> NullPointerException.
+- deleteLast is O(n): singly list can't go back, must get(size-2) to find
+  the new tail. (A doubly linked list makes this O(1).)
+- delete(idx): get(idx-1) = prev, then prev.next = prev.next.next (bypass).
+- find returns null when value not present.
+- Complexity: insertFirst/insertLast/deleteFirst O(1); get/find/insert/
+  delete/deleteLast O(n); Space O(n).
+*/
 public class SinglyLinkedList {
 
     private Node head;          // head variable will be override everytime we create a new node
@@ -89,6 +106,13 @@ public class SinglyLinkedList {
     }
 
 
+/*
+NOTES & INTUITION (Alternative deleteLast - manual walk):
+- Same idea as the active deleteLast but walks size-2 steps with a loop
+  instead of calling get(size-2) -> lands on the second-last node.
+- Note: it forgets `size--`, so size would go out of sync if used.
+- Time: O(n), Space: O(1).
+*/
 //    public int deleteLast(){              //another method to delete last
 //        if(size<=1){
 //            return deleteFirst();
@@ -137,6 +161,14 @@ public class SinglyLinkedList {
     }
 
 
+    /*
+    NOTES & INTUITION (Node inner class):
+    - Each node = value + reference (address) to the next node; last node's
+      next is null.
+    - Inner (non-static) class holds a hidden ref to the outer list object;
+      `private static class` is lighter since Node doesn't use outer fields.
+    - Two constructors: Node(value) and Node(value, next) for one-line splicing.
+    */
     private class Node{             //Node can be static as well
 
         private int value;
