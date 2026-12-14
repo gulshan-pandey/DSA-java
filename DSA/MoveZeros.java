@@ -21,6 +21,15 @@ public class MoveZeros {
 
 
 
+/*
+NOTES & INTUITION (write pointer for non-zeros, then fill zeros):
+- count = next position to write a non-zero. Scan once and copy every non-zero
+  to nums[count++] -> non-zeros stay in their original relative order.
+- Everything from count to the end must be zeros -> fill them in a second loop.
+- In-place, as required. Null/empty check is just defensive.
+- Alternative: swap nums[i] with nums[count] in one pass (fewer writes if few zeros).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public void moveZeroes(int[] nums) {
 //          if (nums == null || nums.length == 0) {
