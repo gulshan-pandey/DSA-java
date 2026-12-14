@@ -40,6 +40,16 @@ public class PartitionList {
 
 
 
+/*
+NOTES & INTUITION (unlink small nodes into a second list):
+- dummy1 sits before the original list; dummy2 starts a new list for nodes < x.
+- Look at temp1.next: if it is < x, unlink it from list 1 and append it to list 2
+  (temp1 does NOT move, since its new next must be checked too); else advance temp1.
+- Order is preserved in both lists because we only append at tails.
+- Finally: tail of < x list -> dummy1.next (the remaining >= x nodes).
+- No dangling-cycle risk: list 1's tail already ends in null.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //    public ListNode partition(ListNode head, int x) {
 //       ListNode dummy1 = new ListNode(0);
@@ -71,6 +81,16 @@ public class PartitionList {
 // simpler Approach
 
 
+/*
+NOTES & INTUITION (two dummy lists: less / greater-or-equal, then join):
+- Walk once; append each node to the `< x` list or the `>= x` list (stable order).
+- CRUCIAL: ptr2.next = null - the last >= x node may still point to an old node
+  (a < x one) -> without this you get a cycle.
+- Join: ptr1.next = head2.next; return head1.next (skip dummy).
+- Dummies avoid special cases when either list is empty.
+- Note: whole file's solutions are commented out (no active Solution class).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public ListNode partition(ListNode head, int x) {
 //         if (head == null) return null;
