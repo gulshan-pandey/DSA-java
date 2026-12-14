@@ -45,6 +45,13 @@ public class  FruitIntoBaskets {
 
 
 
+/*
+NOTES & INTUITION (brute force, every start point):
+- Problem = longest subarray with at most 2 distinct values.
+- For each i, extend j and add to a set; once set size > 2, break (that start is done).
+- Small-length early returns (1 -> 1, 2 -> 2) are just shortcuts.
+- Time: O(n^2) -> TLE, Space: O(1) (set holds at most 3).
+*/
 // class Solution {                                  // brute force solution exceeds time limit
 //     public int totalFruit(int[] fruits) {
 //         int length=0;
@@ -68,6 +75,16 @@ public class  FruitIntoBaskets {
 
 
 
+/*
+NOTES & INTUITION (track two types + jump start to last run):
+- temp1/temp2 hold the 2 fruit types in the window (-1 = second type not chosen yet;
+  safe because fruit types are >= 0).
+- On a 3rd type: the new window can only keep the LAST contiguous run of fruits[end-1],
+  so walk `start` back from end-1 over equal values, then types = {fruits[start], fruits[end]}.
+- Gotcha: the backward walk re-scans the run; storing the index where the last run began
+  avoids it. Marked "yet to be revised" by you - re-check with tests before trusting.
+- Time: ~O(n), Space: O(1).
+*/
 // class Solution {                                     //this solution is yet to be revised
 //     public int totalFruit(int[] fruits) {
 //         if (fruits.length == 1) return 1;
@@ -104,6 +121,14 @@ public class  FruitIntoBaskets {
 
 
 
+/*
+NOTES & INTUITION (variable sliding window + frequency map):
+- Longest window with at most 2 distinct keys. map = fruit type -> count inside the window.
+- Expand right and add; while map has 3 types, shrink from left, decrement and REMOVE the
+  key when its count hits 0 (otherwise map.size() never drops).
+- After the window is valid again, update length = right-left+1.
+- Time: O(n) (each index enters/leaves once), Space: O(1) (map holds <= 3 keys).
+*/
 class Solution {           
     public int totalFruit(int[] fruits) {
         int left =0; 
