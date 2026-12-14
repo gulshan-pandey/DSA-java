@@ -23,6 +23,13 @@ public class SearchInsertPosition {
      */
 }
 
+/*
+NOTES & INTUITION (First attempt - buggy, kept for reference):
+- Same idea as the active solution (binary search, return l at the end).
+- Bugs: declares `high` but uses `r` (won't compile), and
+  mid = l + (r-l) is missing the /2 (it's just r -> becomes linear / wrong).
+- Correct form: mid = l + (r - l) / 2.
+*/
 // class Solution {
 //     public int searchInsert(int[] nums, int target) {
 //         int l =0;
@@ -40,6 +47,15 @@ public class SearchInsertPosition {
 // }
 
 
+/*
+NOTES & INTUITION (Binary search, return low = lower bound):
+- Standard binary search; if found return mid.
+- If not found, loop ends with low = high + 1, and `low` is exactly the first
+  index whose value > target -> the insert position (a.k.a. lower_bound).
+- Handles edges naturally: target smaller than all -> 0, bigger than all -> n.
+- mid = low + (high-low)/2 avoids int overflow.
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     public int searchInsert(int[] nums, int target) {
         int low =0;
