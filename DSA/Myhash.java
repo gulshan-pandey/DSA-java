@@ -1,6 +1,18 @@
 package DSA;
 import java.util.*;
 
+/*
+NOTES & INTUITION (hashing with separate chaining - implementation basics):
+- Hash table = array (ArrayList) of `bucket` slots, each slot a LinkedList (chain).
+- Hash function: index = key % bucket. Keys that collide (e.g. 72, 712, 82, 52 with
+  bucket 10 -> index 2) just get appended to the same chain.
+- insert: O(1); search/remove: O(1 + chain length) average, O(n) worst case if
+  everything collides. Load factor = n / bucket decides average chain length.
+- Pick bucket as a prime (not 10) to spread keys better.
+- BUG NOTE: remove() calls remove((Integer) i) -> removes the INDEX value, not the key;
+  it should be remove((Integer) key). Also negative keys give a negative index.
+- Space: O(bucket + n).
+*/
 public class Myhash {
     int bucket;
     private ArrayList<LinkedList<Integer>> table;
