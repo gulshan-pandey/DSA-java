@@ -33,6 +33,16 @@ public class RotateList {
  * 4. Connect the old head to the end
  * 
  */
+/*
+NOTES & INTUITION (size, k %= size, split, re-attach):
+- Rotating right by k = the last k nodes move to the front.
+- k can be huge (e.g. k=4 on size 3) -> k = k % size; k == 0 -> unchanged.
+- New tail is at index size-k-1 (walk size-k-1 steps); its next is the new
+  head (`join`); cut with temp2.next = null.
+- Walk to the end of the moved part and link it to the old head.
+- The dummy here isn't really needed (join could be returned directly).
+- Time: O(n), Space: O(1).
+*/
 
 
 // class Solution {
@@ -71,6 +81,16 @@ public class RotateList {
 
 
 
+/*
+NOTES & INTUITION (same idea, no dummy):
+- Same steps: count size, k %= size, cut after node size-k-1, then
+  append the old head after the tail of the new front part.
+- Early return for empty/single list or k == 0.
+- Improvement idea: while counting size, remember the old tail and do
+  tail.next = head (make a ring), then break the ring at size-k-1 -> avoids
+  the extra walk with temp3.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //    public ListNode rotateRight(ListNode head, int k) {
 //        if (head == null || head.next == null || k == 0) return head;
