@@ -38,6 +38,17 @@ public class MaximalRectangle {
 
 
 
+/*
+NOTES & INTUITION (Row-wise histogram + Largest Rectangle in Histogram):
+- psum[i][j] = number of consecutive '1's ending at row i in column j
+  (reset to 0 on a '0'). Each row is then a histogram "standing" on that row.
+- Any all-1 rectangle has a bottom row; its best area is found by the
+  histogram solver on that row -> answer = max over all rows.
+- Gotcha: matrix holds chars, compare with '1' not 1.
+- Could use a single int[n] heights array updated row by row instead of the
+  full m x n psum (Space O(n)).
+- Time: O(m * n), Space: O(m * n) for psum + O(n) stack.
+*/
 class Solution {
     public int maximalRectangle(char[][] matrix) {
         if (matrix.length == 0) return 0;
@@ -68,6 +79,15 @@ class Solution {
 
 
 
+    /*
+    NOTES & INTUITION (maxAreaHistogram - monotonic increasing stack):
+    - Stack keeps indices with increasing heights. When arr[i] is smaller than
+      the top, the top bar can't extend further right -> pop and compute it.
+    - For the popped bar: nse = i (next smaller on the right), pse = new top
+      (previous smaller on the left, -1 if empty); width = nse - pse - 1.
+    - After the loop, leftover bars extend to the end -> nse = n.
+    - Each index pushed/popped once -> Time: O(n), Space: O(n).
+    */
     // Helper method to calculate the maximum rectangle area in a histogram
     public int maxAreaHistogram(int [] arr){
         int maxArea=0;
