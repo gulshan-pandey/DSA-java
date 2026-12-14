@@ -55,6 +55,15 @@ public class LeftMostAndRightMostIndex {
     */
     
 
+    /*
+    NOTES & INTUITION (Two binary searches: lower bound + upper bound):
+    - First search: on v[mid] == x record `first = mid` and keep going LEFT (r = mid-1)
+      to find an earlier occurrence.
+    - Second search: on match record `second = mid` and keep going RIGHT (l = mid+1).
+    - If x is absent neither is set -> {-1, -1}.
+    - `pair` class (in the block comment above) comes from the GFG driver.
+    - Time: O(log n), Space: O(1).
+    */
     // class Solution {
         
     //     public pair indexes(long v[], long x)
