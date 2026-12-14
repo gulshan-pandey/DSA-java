@@ -38,6 +38,17 @@ public class LongestNiceSubarray {
 // for further explanation check tutorial : https://www.youtube.com/watch?v=DrRuCsxb6CI
 
 
+/*
+NOTES & INTUITION (Sliding window + bitmask of used bits):
+- "Every pair ANDs to 0" <=> no bit is set in more than one element of the
+  window. So keep `union` = OR of all window elements = set of used bits.
+- New nums[r] fits iff (union & nums[r]) == 0. Otherwise shrink from the left.
+- Removing nums[l] with XOR is safe ONLY because window elements have disjoint
+  bits, so XOR clears exactly nums[l]'s bits (same as union &= ~nums[l]).
+- Window length can never exceed ~30 (one distinct bit per element for ints).
+- max starts at 1 since any single element is nice.
+- Time: O(n) (each index enters/leaves once), Space: O(1).
+*/
 class Solution {
     public int longestNiceSubarray(int[] nums) {
         int l = 0;
