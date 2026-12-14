@@ -45,6 +45,16 @@ public class EvaluateReversePolishNotation {
 
 
 
+/*
+NOTES & INTUITION (Stack of Strings, operator branches):
+- RPN: numbers go on the stack; an operator pops 2 operands, applies, pushes.
+- Order matters: first pop = RIGHT operand (val2), second pop = LEFT (val1)
+  -> val1 - val2, val1 / val2.
+- Java int division already truncates toward zero, as required.
+- Converting String <-> int on every push/pop is wasteful; storing Integers
+  is cleaner (see last version). Pop/convert code is repeated per branch.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int evalRPN(String[] tokens) {
 //         Stack<String> stack = new Stack<>();
@@ -82,6 +92,15 @@ public class EvaluateReversePolishNotation {
 
 
 
+/*
+NOTES & INTUITION (Stack of Strings, pop once then switch on operator):
+- Same algorithm; the two pops are hoisted above the if-chain, removing the
+  duplicated code.
+- Still pops val2 first (right operand), then val1 (left operand).
+- Note: "-11" is a number token, not an operator - equals("-") only matches
+  the single minus, so negatives work.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int evalRPN(String[] tokens) {
 //         Stack<String> stack = new Stack<>();
@@ -111,6 +130,16 @@ public class EvaluateReversePolishNotation {
 
 
 
+/*
+NOTES & INTUITION (Stack<Integer> + switch on token):
+- Integers on the stack -> no string conversions; parse only number tokens
+  in the default branch.
+- + and * are commutative, so stack.pop() + stack.pop() is safe.
+- - and / are not: pop the right operand into a variable first
+  (subtrahend / divisor), then pop the left one.
+- Division truncates toward zero (Java default); no divide-by-zero per problem.
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public int evalRPN(String[] tokens) {
         Stack<Integer> stack = new Stack<>();
