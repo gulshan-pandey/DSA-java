@@ -36,6 +36,16 @@ subarray
 
 //optimal
 
+/*
+NOTES & INTUITION (variable-size sliding window):
+- All numbers are positive -> growing the window only increases sum, shrinking
+  only decreases it. So expand r; while sum >= target, record length and shrink
+  from l (try to get a shorter valid window).
+- len == 0 is used as "no answer yet" sentinel (valid lengths are >= 1), so
+  returning len directly gives 0 when no subarray works - no MAX_VALUE check needed.
+- Each index enters and leaves the window at most once.
+- Time: O(n), Space: O(1). (Only works because of positive numbers.)
+*/
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
         int len=0;
@@ -57,6 +67,13 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same sliding window, MAX_VALUE sentinel):
+- Same expand-right / shrink-left window as above.
+- len starts at Integer.MAX_VALUE so Math-min style update is simple; at the end
+  convert MAX_VALUE -> 0 when no valid subarray exists.
+- Time: O(n), Space: O(1). (Follow-up O(n log n): prefix sums + binary search.)
+*/
 // class Solution {
 //     public int minSubArrayLen(int target, int[] nums) {
 //         int len=Integer.MAX_VALUE;
