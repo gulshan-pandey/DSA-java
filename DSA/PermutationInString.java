@@ -23,6 +23,17 @@ public class PermutationInString {
 
 
 
+/*
+NOTES & INTUITION (fixed-size sliding window + HashMap of needed counts):
+- A permutation of s1 = any window of length |s1| in s2 with the same char counts.
+- map = counts needed from s1; `elements` = number of DISTINCT chars whose need is
+  not yet fully satisfied. When a count hits 0 -> elements--.
+- Once window size == |s1|: if elements == 0 -> true. Else slide: add the left char
+  back (if its count was 0, it becomes unsatisfied -> elements++), then l++.
+- Counts may go negative for surplus chars - that's intended.
+- The `while` runs at most once per r (acts like an `if`).
+- Time: O(|s1| + |s2|), Space: O(26) -> O(1).
+*/
 // class Solution {
 //     public boolean checkInclusion(String s1, String s2) {
 //         var map = new HashMap<Character,Integer>();
@@ -58,6 +69,17 @@ public class PermutationInString {
 
 
 
+/*
+NOTES & INTUITION (fixed-size sliding window + int[26] counts):
+- count[] = chars still needed from s1; `elements` = TOTAL chars still to match
+  (s1.length()), not distinct ones.
+- Entering char: if count > 0 it was needed -> elements--; always count--.
+  (negative count = surplus char inside the window)
+- When window size == |s1|: elements == 0 -> all matched -> true.
+  Leaving char: if count >= 0 (before ++) it was a needed char -> elements++.
+- Same `elements` trick as Minimum Window Substring, but window size is fixed.
+- Time: O(|s1| + |s2|), Space: O(1).
+*/
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
         int[] count = new int[26]; // Array to store counts of characters in s1
