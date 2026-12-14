@@ -33,6 +33,14 @@ public class MaximumNumberOfVowelsInASubstringofGivenLength {
 
 //HashMap Approach
 
+/*
+NOTES & INTUITION (Fixed window, HashMap of vowels):
+- Map keys = the 5 vowels; containsKey(ch) is the vowel check.
+- Expand r, count++ for vowels. When window size hits k: record max, then
+  remove s[l] (count-- if vowel) and l++ so the window stays size k.
+- Per-vowel counts in the map are never actually needed; `c` is unused.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxVowels(String s, int k) {
 //         int count =0;
@@ -73,6 +81,13 @@ public class MaximumNumberOfVowelsInASubstringofGivenLength {
 
 //Set approach
 
+/*
+NOTES & INTUITION (Fixed window, HashSet of vowels):
+- Same window logic; a Set of vowels is enough for the membership test.
+- `map.add(temp)` inside the if is redundant (vowel is already in the set);
+  `c` is unused.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxVowels(String s, int k) {
 //         int count =0;
@@ -115,6 +130,13 @@ public class MaximumNumberOfVowelsInASubstringofGivenLength {
 // most optimized
 
 
+/*
+NOTES & INTUITION (Fixed window, isVowel helper):
+- Replaces the Map/Set with a plain char comparison -> no hashing overhead.
+- Window logic: add s[r]; once size == k, record max then drop s[l], l++.
+- Possible micro-optimization: early exit when maxcount == k.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxVowels(String s, int k) {
 //         int count =0;
@@ -153,6 +175,14 @@ public class MaximumNumberOfVowelsInASubstringofGivenLength {
 
 
 
+/*
+NOTES & INTUITION (Fixed window without a left pointer):
+- Add s[i] if vowel; the char leaving the window is s[i - k] (only once
+  i >= k), subtract it if vowel. Window is always s[i-k+1..i].
+- Taking max during the first k-1 steps is safe: those partial counts are
+  <= the count of the first full window.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int maxVowels(String s, int k) {
         int count = 0, maxCount = 0;
