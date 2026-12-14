@@ -48,6 +48,16 @@ public class Dota2Senate {
 
 
 
+/*
+NOTES & INTUITION (Two queues of indices, greedy ban):
+- Best strategy: each senator bans the NEXT opposing senator who would act.
+- Store indices of R and D in two queues. Compare the fronts: the smaller
+  index acts first and bans the other (the other is just dropped).
+- The winner votes again next round -> re-enqueue with index + n so it
+  stays ordered after everyone still in this round.
+- When one queue is empty, the other party wins.
+- Time: O(n) (each comparison removes one senator), Space: O(n).
+*/
 class Solution {
     public String predictPartyVictory(String s) {
         int n = s.length();
@@ -89,6 +99,17 @@ class Solution {
 
 
 // Another approach but not optimal use HashMaps
+/*
+NOTES & INTUITION (Direct simulation on a List + party counts in a HashMap):
+- list = senators in order, map = remaining count per party; stop when only
+  one party remains (map.size() == 1).
+- Each senator at i bans the next opponent after it; if none, it wraps
+  around and bans the first opponent from the start (then i-- because an
+  earlier element was removed).
+- Same greedy as the queue version, but list.remove(j) is O(n) and scanning
+  for an opponent is O(n) -> slow.
+- Time: O(n^2), Space: O(n).
+*/
                 
                 // class Solution {
                 //     public String predictPartyVictory(String s) {
