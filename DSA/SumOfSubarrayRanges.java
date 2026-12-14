@@ -51,6 +51,13 @@ public class SumOfSubarrayRanges {
 
 // brute force
 
+/*
+NOTES & INTUITION (Brute force - running min & max):
+- Fix start i, extend end j, keep running min and max -> range = max - min.
+- NOTE: `ans` is int while the return type is long -> can overflow for big
+  inputs; declare it as long to be safe.
+- Time: O(n^2) (accepted since n <= 1000), Space: O(1).
+*/
 // class Solution {
 //     public long subArrayRanges(int[] nums) {
 //         int ans =0;
@@ -80,6 +87,16 @@ public class SumOfSubarrayRanges {
 // note ---> first solve the Sum of subarray minimums----> https://leetcode.com/problems/sum-of-subarray-minimums/description/
 // tutorial---->   https://youtu.be/gIrMptNPf5M?si=99mD4J-TMMmmiZMj
 
+/*
+NOTES & INTUITION (Sum of maxes - sum of mins, monotonic stacks):
+- SUM(max - min) over all subarrays = SUM(max) - SUM(min), so solve both separately.
+- sumOfSubarrayMinimums: same as LC 907 (prev smaller / next smaller, count =
+  left * right) but WITHOUT the modulo since the answer here is a long.
+- sumOfSubarrayMaxs: mirror image -> prev greater / next greater
+  (pop while <= on the left pass, while < on the right pass).
+- Duplicates: strict on one side, non-strict on the other -> no double counting.
+- Time: O(n) (4 stack passes), Space: O(n).
+*/
 class Solution {
 
     public long sumOfSubarrayMinimums(int[] arr){
