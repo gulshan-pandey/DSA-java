@@ -18,6 +18,15 @@ public class SingleNumber2 {
 
 
 
+/*
+NOTES & INTUITION (Sort, then check groups of 3):
+- Every number appears 3 times except one -> after sorting, triplets are
+  contiguous: (i-1, i, i+1).
+- Step i += 3; if nums[i] != nums[i-1] the group is broken -> nums[i-1] is single.
+- Edge cases: length 1, and single being the last element (checked up front).
+- Modifies input; needs java.util.Arrays import if uncommented.
+- Time: O(n log n), Space: O(1) extra.
+*/
 // class Solution {
 //     public int singleNumber(int[] nums) {
        
@@ -40,6 +49,16 @@ public class SingleNumber2 {
 
 
 
+/*
+NOTES & INTUITION (Count set bits per position, mod 3):
+- For each of the 32 bit positions, count how many numbers have that bit set.
+- Numbers appearing 3 times add a multiple of 3 to every count, so
+  ones % 3 == 1 means the single number has that bit -> set it in ans.
+- Bit 31 is included, so negative answers come out right (sign bit).
+- Generalizes to "every element appears k times except one" -> use % k.
+- (Even slicker O(n)/O(1): the ones/twos bitmask trick, not used here.)
+- Time: O(32 * n) = O(n), Space: O(1).
+*/
 // O(n) solution that uses bit manipulation
 
 // class Solution {
