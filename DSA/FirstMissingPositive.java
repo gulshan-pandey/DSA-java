@@ -35,6 +35,15 @@ public class FirstMissingPositive {
 
 
 
+/*
+NOTES & INTUITION (cycle sort / place each value at index value-1):
+- Answer is always in 1..n+1, so only values in [1, n] matter; others are ignored.
+- Swap nums[i] into its home index nums[i]-1 until the current slot holds an invalid value or
+  the home already has the right value (`nums[nums[i]-1] != nums[i]` stops infinite loops on duplicates).
+- Use `while`, not `if`: the value swapped in also needs to be placed.
+- Second pass: first i with nums[i] != i+1 -> i+1 is missing; all fine -> n+1.
+- Time: O(n) (each swap fixes one element), Space: O(1) - modifies input.
+*/
 // USE CYCLE SORT
 
 class Solution {
