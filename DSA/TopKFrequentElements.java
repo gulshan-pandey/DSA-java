@@ -21,6 +21,14 @@ public class TopKFrequentElements {
 
 
 
+/*
+NOTES & INTUITION (Frequency map + pick max k times):
+- Count frequencies in a HashMap, then k times: scan the map for the key with the
+  highest count, store it, and remove it so the next scan finds the next highest.
+- Output is correct; it's just slower than the follow-up asks.
+  Real cost is O(n + k*u) where u = number of distinct values (O(n*k) worst case).
+- Space: O(u) for the map.
+*/
 // class Solution {                                          // O(nlongn)------> but required time is O(n) hence wrong answer
 //     public int[] topKFrequent(int[] nums, int k) {
 
@@ -50,6 +58,13 @@ public class TopKFrequentElements {
 
 
 
+/*
+NOTES & INTUITION (Max-heap of map entries):
+- Count frequencies, push all Map.Entry objects into a PriorityQueue ordered by
+  value descending ((a,b) -> b.getValue() - a.getValue()) = max-heap.
+- poll() k times -> the k most frequent keys.
+- Time: O(n + u log u) (u distinct values), Space: O(u).
+*/
 // class Solution {                                             //priority queue approach O(nlongn)------> but required time is O(n) hence wrong answer
 //     public int[] topKFrequent(int[] nums, int k) {
 
@@ -75,6 +90,13 @@ public class TopKFrequentElements {
 //OR-------------------------------------------------------------------
 
 
+/*
+NOTES & INTUITION (Max-heap of keys, comparator reads the map):
+- Same as above but the heap stores just the keys; the comparator
+  (a, b) -> map.get(b) - map.get(a) orders keys by their frequency (max first).
+- Keys' frequencies must not change after insertion (they don't here).
+- Time: O(n + u log u), Space: O(u).
+*/
 // class Solution {                                             // O(nlogn)
 //     public int[] topKFrequent(int[] nums, int k) {
 
@@ -108,6 +130,15 @@ public class TopKFrequentElements {
 
 
 
+/*
+NOTES & INTUITION (Min-heap of size k):
+- Keep only the k most frequent seen so far: min-heap by frequency; when the size
+  exceeds k, poll() removes the LEAST frequent -> survivors are the top k.
+- Heap never grows beyond k+1 -> each op is O(log k) instead of O(log u).
+- `while(k-- > 0) arr[k] = poll()` fills from the back (any order is accepted anyway).
+- Leftover System.out.println(minheap) is just debug output.
+- Time: O(n + u log k), Space: O(u + k).
+*/
 // class Solution {                                                   // O(nlogk) ----> slightly better approach
 //     public int[] topKFrequent(int[] nums, int k) {
 
@@ -143,6 +174,15 @@ public class TopKFrequentElements {
 
 
 
+/*
+NOTES & INTUITION (Bucket sort by frequency - O(n)):
+- A frequency is between 1 and n, so make n+1 buckets: arr[freq] = list of numbers
+  that appear exactly freq times.
+- Walk buckets from highest freq down, collecting numbers until k are taken.
+- No sorting/heap needed -> linear time. `new ArrayList[...]` gives an unchecked
+  generic-array warning (harmless).
+- Time: O(n), Space: O(n).
+*/
 // class Solution {            //bucket sort  O(n) approach  MOST OPTIMAL SOLUTION
 //    public int[] topKFrequent(int[] nums, int k){
        
