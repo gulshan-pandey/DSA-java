@@ -46,6 +46,14 @@ public class GasStation {
 // Brute force
 
 
+/*
+NOTES & INTUITION (brute force, simulate from every start):
+- For each start j, walk n stations circularly using (i + j) % n.
+- At each station: fill gas, and if tank >= cost to the next station, pay and continue,
+  else this start fails (break).
+- First start that completes the full loop is the answer (guaranteed unique).
+- Time: O(n^2) -> TLE on big inputs, Space: O(1).
+*/
 // class Solution {
 //     public int canCompleteCircuit(int[] gas, int[] cost) {
 //         int n =gas.length;
@@ -81,6 +89,15 @@ public class GasStation {
 // Optimized
 
 
+/*
+NOTES & INTUITION (greedy one pass):
+- If sum(gas) < sum(cost) no start can work -> -1. Otherwise a solution exists.
+- Track currentGas from the candidate start. If it goes negative at i, then NO station
+  between the start and i can be a start either (they would arrive with even less gas),
+  so jump the candidate to i+1 and reset currentGas = 0.
+- The last candidate left is the answer when totalGas >= totalCost.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int canCompleteCircuit(int[] gas, int[] cost) {
         int totalGas = 0; // Total gas available
