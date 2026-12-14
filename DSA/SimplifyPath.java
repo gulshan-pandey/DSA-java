@@ -87,6 +87,17 @@ public class SimplifyPath {
  */
 
 
+/*
+NOTES & INTUITION (Split on "/" + stack of directory names):
+- split("/") turns "//" into "" tokens and the leading "/" into a "" token.
+- ".." -> pop (go to parent) if stack not empty; at root it's just ignored.
+- ".", "..", "" -> skip; anything else (incl. "...") is a real name -> push.
+- Order of the if/else matters: ".." with non-empty stack is checked first.
+- for-each over java.util.Stack iterates bottom -> top (it's a Vector), so the
+  path is built in the correct order.
+- Empty stack -> "/".
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public String simplifyPath(String path) {
 //         var stack = new Stack<String>();
@@ -113,6 +124,15 @@ public class SimplifyPath {
 
 
 
+/*
+NOTES & INTUITION (Same stack idea, cleaner branching):
+- ".." handled in its own branch: pop only if non-empty, never pushed.
+- Push only when token is not "" and not "." (multiple slashes / current dir).
+- Join with "/" + dir; if nothing was added the result is root "/".
+- Could use ArrayDeque instead of legacy Stack, but then iteration order is
+  top -> bottom (use addLast/removeLast to keep it simple).
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public String simplifyPath(String path) {
         var stack = new Stack<String>();
