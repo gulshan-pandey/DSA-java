@@ -48,6 +48,18 @@ public class MaximumTwinSumOfALinkedList {
 
 
 
+/*
+NOTES & INTUITION (find middle + reverse second half + walk both halves):
+- Twin of node i is node n-1-i -> i.e. the first half paired with the second half
+  read BACKWARDS. Reversing the second half makes twins line up side by side.
+- getMiddle: slow/fast pointers; for even n, slow stops at the 2nd middle (n/2),
+  which is exactly the start of the second half.
+- reverse: standard iterative prev/curr/next pointer reversal.
+- Walk firstHalf and secondHalf together (secondHalf has n/2 nodes) and take max
+  of the pair sums.
+- Note: this modifies the input list (second half stays reversed).
+- Time: O(n), Space: O(1). (Alternative: stack/array of values -> O(n) space.)
+*/
 // class Solution {
 //     public int pairSum(ListNode head) {
 //         if (head == null) return 0;
