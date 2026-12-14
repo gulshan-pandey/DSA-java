@@ -41,6 +41,15 @@ public class FindTheDivisibilityArrayOfString {
 
 
 
+/*
+NOTES & INTUITION (rolling remainder, concise):
+- Prefix value grows as num = num*10 + digit; the number itself would overflow long.
+- Modular trick: (a*10 + d) % m == ((a % m)*10 + d) % m, so keep only the remainder.
+- div[i] = 1 when the remainder is 0.
+- `long` is still needed: remainder (< m up to 1e9) * 10 can overflow int.
+- First digit handled separately before the loop.
+- Time: O(n), Space: O(n) for the output (O(1) extra).
+*/
 // class Solution {             //concise way
 //     public int[] divisibilityArray(String word, int m) {
 //         int[] arr = new int[word.length()];
@@ -58,6 +67,14 @@ public class FindTheDivisibilityArrayOfString {
 
 
 
+/*
+NOTES & INTUITION (rolling remainder, explicit version):
+- Same idea: build the prefix number digit by digit but reduce with %= m after each step,
+  so currentNumber always stays < m (no overflow).
+- Starts from 0, so no special case for the first digit.
+- char - '0' converts a digit character to its int value.
+- Time: O(n), Space: O(n) for the output.
+*/
 //class Solution {
 //    public int[] divisibilityArray(String word, int m) {
 //        int n = word.length();
