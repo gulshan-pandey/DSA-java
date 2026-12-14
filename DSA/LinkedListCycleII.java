@@ -52,6 +52,15 @@ public class LinkedListCycleII {
  
  // Brute force
 
+/*
+NOTES & INTUITION (Brute force - HashSet of visited nodes):
+- Walk the list and add each NODE (reference, not value) to a set.
+- set.add() returns false the first time we see a node again -> that node is
+  exactly where the cycle begins (first repeated node in traversal order).
+- Reach null -> no cycle -> return null.
+- Gotcha: needs `import java.util.HashSet` (named `map` but it is a set).
+- Time: O(n), Space: O(n) for the set.
+*/
 // public class Solution {
 //    public ListNode detectCycle(ListNode head) {
 //        ListNode temp =head;
@@ -71,6 +80,17 @@ public class LinkedListCycleII {
 
 
 
+/*
+NOTES & INTUITION (Floyd's tortoise & hare + find entry):
+- Phase 1: slow moves 1, fast moves 2. If they meet -> cycle exists;
+  if fast/fast.next hits null -> no cycle.
+- Phase 2 (detect): start temp at head, keep slow at meeting point, move both
+  1 step at a time; where they meet is the cycle start.
+- Why: if a = dist head->start, b = start->meet, c = cycle length, then
+  2(a+b) = a+b+k*c -> a = k*c - b, i.e. from the meeting point walking `a`
+  steps lands back on the cycle start.
+- Time: O(n), Space: O(1). Does not modify the list.
+*/
 //  class Solution {
 //     public ListNode detectCycle(ListNode head) {
 //         ListNode slow =head;
@@ -101,6 +121,14 @@ public class LinkedListCycleII {
 // Alternatively
 
 
+/*
+NOTES & INTUITION (Floyd's, split into hasCycle helper):
+- Same math as above, just cleaner: hasCycle() returns the meeting node
+  (or null if no cycle), then p1 = head, p2 = meeting node, step both by 1
+  until p1 == p2 -> that node is the cycle entry.
+- Edge cases: head == null or single node without cycle -> null.
+- Time: O(n), Space: O(1).
+*/
 // public class Solution {
 //     public ListNode detectCycle(ListNode head) {
 //         if(head == null) return null;
