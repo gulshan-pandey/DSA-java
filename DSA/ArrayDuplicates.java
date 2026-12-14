@@ -18,6 +18,16 @@ public class ArrayDuplicates {
 
 
 
+/*
+NOTES & INTUITION (frequency array, values are in range 0..n-1):
+- Because every value is in [0, n-1], it can be used directly as an index
+  into a freq[] array of size n (counting sort idea).
+- Second pass over indices 0..n-1 collects values with freq > 1 -> output
+  is automatically in ascending order, no sorting needed.
+- Empty result -> return [-1] as the problem asks.
+- Time: O(n), Space: O(n) for freq.
+- (Follow-up trick for O(1) space: add n to arr[arr[i] % n] and check value / n > 1.)
+*/
 // class Solution {
 //     public static ArrayList<Integer> duplicates(int[] arr) {
 //         // code here
