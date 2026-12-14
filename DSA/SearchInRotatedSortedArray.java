@@ -34,6 +34,15 @@ public class SearchInRotatedSortedArray {
 }
 
 
+/*
+NOTES & INTUITION (One-pass binary search, find the sorted half):
+- After rotation, at any mid at least ONE half [low..mid] or [mid..high] is sorted.
+- a[low] <= a[mid] -> left half sorted: if key in [a[low], a[mid]) go left, else right.
+- Otherwise right half sorted: if key in (a[mid], a[high]] go right, else left.
+- `<=` in a[low] <= a[mid] matters when low == mid (2-element windows).
+- Works because values are distinct (duplicates -> LC 81, needs low++/high-- trick).
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     public int search(int[] a, int key) {
         int low =0;
@@ -65,6 +74,16 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Find peak/pivot first, then normal binary search):
+- If a[0] <= a[last] the array is not rotated -> plain binary search.
+- Else binary-search the "peak" = index where a[mid] > a[mid+1] (largest element).
+- Peak splits array into two sorted parts: [0..peak] and [peak+1..n-1].
+- key >= a[0] -> it can only be in the left part, else in the right part.
+- Caveat: the peak search loop is a bit ad hoc (high = mid - 1 may skip the peak);
+  fallback `peak = low` handles the loop ending without a break.
+- Time: O(log n) (two binary searches), Space: O(1).
+*/
 //using peak element
 
 
