@@ -49,6 +49,13 @@ public class SumOfSubarrayMinimums {
 
 // brute force ----> firstly give this solution to the interviewer
 
+/*
+NOTES & INTUITION (Brute force - running min):
+- Fix start i, extend end j; keep a running min so each subarray's min is O(1).
+- NOTE: no modulo and `ans` is int -> overflows on big inputs (wrong answer);
+  would need long + % 1_000_000_007.
+- Time: O(n^2) -> TLE for n = 3*10^4, Space: O(1).
+*/
 // class Solution {
 //     public int sumSubarrayMins(int[] arr) {
 //         int ans=0;
@@ -70,6 +77,17 @@ public class SumOfSubarrayMinimums {
 
 
 
+/*
+NOTES & INTUITION (Contribution technique + monotonic stack):
+- Flip the question: instead of "min of each subarray", ask "in how many subarrays
+  is arr[i] the minimum?" -> answer = left * right, where
+  left = i - (index of previous smaller), right = (index of next smaller) - i.
+- Sum = SUM(arr[i] * left * right). Boundaries default to -1 and n.
+- Duplicates: one side uses >= (strict smaller), other side uses > (smaller-or-equal),
+  so a subarray with equal mins is counted exactly once.
+- Use long + (long) cast before multiplying, take % MOD each step.
+- Time: O(n) (each index pushed/popped once), Space: O(n) for stack + 2 arrays.
+*/
  class Solution {
     public int sumSubarrayMins(int[] arr) {
         int MOD = 1000000007;
