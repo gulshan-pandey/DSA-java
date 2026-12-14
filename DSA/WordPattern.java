@@ -50,6 +50,14 @@ public class WordPattern {
 
 
 
+/*
+NOTES & INTUITION (Two HashMaps = bijection check):
+- A bijection needs BOTH directions: char -> word (map) and word -> char (map2).
+  One map alone misses cases like pattern "ab", s "dog dog".
+- Different number of words and letters -> false immediately.
+- Compare Strings with .equals (not ==). map2.get(str).equals(ch) autoboxes ch.
+- Time: O(n) where n = length of s (split + loop), Space: O(n).
+*/
 class Solution {
     public boolean wordPattern(String pattern, String s) {
         HashMap<Character, String> map = new HashMap<>();
@@ -91,6 +99,14 @@ class Solution {
 
 // optimized
 
+/*
+NOTES & INTUITION (One HashMap + containsValue):
+- char -> word map handles one direction; map.containsValue(str) ensures no other
+  letter already owns this word (the reverse direction) before adding a new mapping.
+- CAVEAT: containsValue is a linear scan of the map, so it's not faster in theory
+  (O(n * u)); fine in practice since the map holds at most 26 letters.
+- Time: O(n * 26) ~ O(n), Space: O(n) for the split words.
+*/
 // class Solution {
 //     public boolean wordPattern(String pattern, String s) {
 //         HashMap<Character, String> map = new HashMap<>();
