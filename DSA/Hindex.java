@@ -28,6 +28,16 @@ public class Hindex {
 
 
 
+/*
+NOTES & INTUITION (Sort + count from the top):
+- After sorting ascending, walk from the largest citation downwards.
+- `count` = papers accepted so far. The next paper (count+1-th best) is valid
+  only if it has >= count+1 citations; otherwise no larger h is possible -> break.
+- Works because the papers with the most citations are the best candidates for h.
+- Edge: all zeros -> 0; h can never exceed n.
+- Time: O(n log n) for sort, Space: O(1) extra (sorts input in place).
+- Alt: counting-sort / bucket by min(c, n) gives O(n).
+*/
 class Solution {
     public int hIndex(int[] citations) {
         Arrays.sort(citations);  // Sort the citations array
