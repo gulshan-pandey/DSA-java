@@ -66,6 +66,16 @@ public class CarFleet {
  */
 
  
+/*
+NOTES & INTUITION (sort positions + map position -> speed + time array):
+- A car can't pass the one ahead, so process cars from CLOSEST to target backwards.
+- time = (target - pos) / speed (cast to double!). If a car behind needs MORE
+  time than the current fleet leader, it never catches up -> new fleet (count++).
+  If it needs <= time, it catches up and joins that fleet (slower car leads).
+- Map is needed to keep speed paired with position after sorting position
+  (works because positions are unique).
+- Time: O(n log n), Space: O(n).
+*/
 // class Solution {                     // O(nlogn)--- using map to store speed of vehicles
 //     public int carFleet(int target, int[] position, int[] speed) {
 //         var map = new HashMap<Integer,Integer>();
@@ -96,6 +106,14 @@ public class CarFleet {
 // Slightly better, uses one less loop and less space but time is same
 
 
+/*
+NOTES & INTUITION (map position -> time directly):
+- Store the arrival time per position straight in the map, then sort positions.
+- Start with the car closest to target as the first fleet (count = 1, temp = its time),
+  then go backwards: time > temp -> new fleet, else it merges.
+- Note: uses `Map` but the file only imports HashMap (needs java.util.Map if uncommented).
+- Time: O(n log n), Space: O(n).
+*/
 // class Solution {
 //     public int carFleet(int target, int[] position, int[] speed) {
 //         Map<Integer,Double> map = new HashMap<>();
@@ -121,6 +139,16 @@ public class CarFleet {
 
 // in O(n) time and space  using aray to store time of vehicles
 
+/*
+NOTES & INTUITION (bucket by position instead of sorting):
+- Array index = position (0..target), value = time to reach target. Iterating the
+  array from the end visits cars closest-to-target first -> sorted order for free.
+- Empty positions keep time 0.0, so they never beat `max` and are skipped.
+- Same rule: time > max -> new fleet, update max; otherwise car joins the fleet ahead.
+- Double.MIN_VALUE is the smallest POSITIVE double (not negative), fine here since
+  every real car has time > 0.
+- Time: O(n + target), Space: O(target) -> "O(n)" only when target is small.
+*/
 class Solution {
     public int carFleet(int target, int[] position, int[] speed) {
         double[] distance = new double[target+1];                   // actually it is storing time of each vehical in assending order with respect to there positions
