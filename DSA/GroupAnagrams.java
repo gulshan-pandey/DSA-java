@@ -41,6 +41,14 @@ anagrams
 
 
 
+/*
+NOTES & INTUITION (sorted string as the HashMap key):
+- Anagrams have the same letters, so sorting each word gives the same key ("eat","tea" -> "aet").
+- map: sortedKey -> list of original words; append if key exists, else start a new list.
+- new ArrayList<>(Collections.singletonList(str)) creates a mutable list with one element.
+  Note: needs `import java.util.Collections;` (not imported in this file).
+- Time: O(n * k log k) where k = max word length, Space: O(n * k).
+*/
 // class Solution {
 //     public List<List<String>> groupAnagrams(String[] strs) {
 //         var map = new HashMap<String,List<String>>();
@@ -68,6 +76,14 @@ anagrams
 
 
 
+/*
+NOTES & INTUITION (same idea, explicit new list):
+- Key = word with its chars sorted; all anagrams map to the same key.
+- If key missing, create an ArrayList, add the word, put it in the map.
+- Result = every value list in the map (order of groups doesn't matter).
+- Alternative key: a 26-length count array turned into a string -> O(n * k), no sorting.
+- Time: O(n * k log k), Space: O(n * k).
+*/
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
         var map = new HashMap<String, List<String>>();
@@ -102,6 +118,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (cleanest version):
+- If the sorted key is not in the map, put an empty list first; then always
+  map.get(key).add(word) -> no if/else duplication (computeIfAbsent does the same in one line).
+- new ArrayList<>(map.values()) builds the answer directly from the map values.
+- Note: uses `Map`, which needs `import java.util.Map;` here.
+- Time: O(n * k log k), Space: O(n * k).
+*/
 // class Solution {
 //     public List<List<String>> groupAnagrams(String[] strs) {
 //         Map<String, List<String>> map = new HashMap<>();
