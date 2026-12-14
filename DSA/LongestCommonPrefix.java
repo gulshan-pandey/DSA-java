@@ -28,6 +28,15 @@ public class LongestCommonPrefix {
 
 
 
+/*
+NOTES & INTUITION (Sort + compare first and last):
+- After lexicographic sort, the first and last strings are the "most different"
+  pair; any prefix common to them is common to every string in between.
+- So just compare strs[0] and strs[n-1] char by char until mismatch or end.
+- Gotcha: no check for empty array (strs[0] would throw); LeetCode guarantees n>=1.
+- Time: O(n * L * log n) for the sort (L = string length) + O(L) compare,
+  Space: O(1) extra (ignoring sort internals / substring result).
+*/
 class Solution {
     public String longestCommonPrefix(String[] strs) {
         Arrays.sort(strs);
@@ -47,6 +56,15 @@ class Solution {
 }
 
 
+/*
+NOTES & INTUITION (Vertical scanning):
+- Prefix can't be longer than the shortest string -> find minLength first.
+- For each index i, take strs[0].charAt(i) and check every string has the same
+  char; first mismatch -> stop, else append to the prefix.
+- Handles null/empty input by returning "".
+- Note: the HashMap `map` is declared but never used (leftover).
+- Time: O(n * minLength) = O(total chars), Space: O(minLength) for the builder.
+*/
 // class Solution {
 //     public String longestCommonPrefix(String[] strs) {
 //         if (strs == null || strs.length == 0) {
