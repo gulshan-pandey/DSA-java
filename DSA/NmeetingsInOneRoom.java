@@ -26,6 +26,16 @@ public class NmeetingsInOneRoom {
 
 
 
+/*
+NOTES & INTUITION (greedy - activity selection, sort by end time):
+- Always pick the meeting that finishes earliest: it leaves the most room for the rest.
+  (Exchange argument: any optimal schedule can swap its first meeting for this one.)
+- Pair start/end into res[][] so sorting by end keeps each pair together.
+- Take the first meeting (count = 1), then pick the next one only if its start is
+  STRICTLY greater than the last chosen end (`>` because equal start/end is not allowed here).
+- Compare: NonoverlappingIntervals uses `>=` since touching intervals are allowed there.
+- Time: O(n log n) for sorting, Space: O(n) for the pair array.
+*/
 class Solution {
     public int maxMeetings(int n, int start[], int end[]) {
         int count =1;
