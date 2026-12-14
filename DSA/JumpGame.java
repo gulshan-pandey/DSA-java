@@ -22,6 +22,15 @@ public class JumpGame {
 
 
 
+/*
+NOTES & INTUITION (Greedy max reach, forward):
+- `max` = farthest index reachable so far. Every index <= max is reachable,
+  so at each i extend max with i + nums[i].
+- max >= last index -> true (early exit).
+- max < i+1 -> we are stuck at i (can't even step to i+1, e.g. a 0 we can't pass) -> false.
+- nums.length == 1 -> already at the end.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public boolean canJump(int[] nums) {
         if( nums.length==1 )return true;
@@ -39,6 +48,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Greedy max reach, loop only while i <= max):
+- Same idea, cleaner: the loop condition i <= max itself means "i is reachable".
+  If i passes max, we're stuck -> loop ends -> false.
+- No need for the length==1 special case (max >= 0 = len returns true at i=0).
+- No out-of-bounds: we return as soon as max >= len, so i never exceeds len.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean canJump(int[] nums) {
 //         int max = 0;
@@ -66,6 +83,15 @@ class Solution {
  *  */
 
 
+/*
+NOTES & INTUITION (Backward greedy, shifting goal):
+- Walk from the end: if index i can reach the current goal (i + nums[i] >= goal),
+  then reaching i is enough -> move goal to i.
+- At the end, goal == 0 means start can reach the last index.
+- Why it works: reachability is transitive; we only need SOME path, and the
+  closest reaching index is the easiest new target.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean canJump(int[] nums) {
 //         int goal = nums.length - 1;
