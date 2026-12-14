@@ -40,6 +40,16 @@ public class ReverseLinkedList {
 
 //using recursion
 
+/*
+NOTES & INTUITION (recursion):
+- Trust recursion: reverse(head.next) reverses the rest and returns its new
+  head (`last` = old tail), which is the final answer passed all the way up.
+- After the call, head.next is the TAIL of the reversed rest, so
+  head.next.next = head attaches head behind it; head.next = null cuts the
+  old forward link (else a 2-node cycle).
+- Base case: empty or single node is already reversed.
+- Time: O(n), Space: O(n) recursion stack (can overflow on huge lists).
+*/
 
 // class Solution {
 //     public ListNode reverseList(ListNode head) {
@@ -62,6 +72,14 @@ public class ReverseLinkedList {
 
 
 
+/*
+NOTES & INTUITION (iterative, head used as curr):
+- Walk the list once flipping each arrow backwards.
+- Save next BEFORE overwriting head.next, point head back to prev, then
+  slide prev and head one step forward.
+- When head becomes null, prev is the old tail = new head.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {                    //using 2pointers
 //     public ListNode reverseList(ListNode head) {
 //         ListNode prev = null;
@@ -79,6 +97,14 @@ public class ReverseLinkedList {
 
 
 
+/*
+NOTES & INTUITION (iterative, prev / curr / Next):
+- Exactly the same algorithm as above, just with an explicit `curr` instead
+  of reusing `head` (clearer; the 3rd pointer is the temp `Next`).
+- Order matters: save Next -> reverse link -> move prev -> move curr.
+- Empty list -> loop never runs -> returns null.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {                 //using 3 pointers
 //     public ListNode reverseList(ListNode head) {
 //         ListNode prev = null;
