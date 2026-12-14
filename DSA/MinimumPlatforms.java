@@ -34,6 +34,17 @@ public class MinimumPlatforms {
 
 
 
+/*
+NOTES & INTUITION (sort by arrival + min-heap of departure times):
+- Heap holds departure times of trains currently on platforms; its size = number
+  of platforms in use.
+- For each train (in arrival order), free every platform whose train left
+  STRICTLY before this arrival (peek < arrival). Equal times are NOT freed,
+  because the problem says same-time dep/arr needs different platforms.
+- Then occupy a platform (offer departure) and record max heap size.
+- Same idea as "Meeting Rooms II".
+- Time: O(n log n), Space: O(n).
+*/
 class Solution {
     // Function to find the minimum number of platforms required at the
     // railway station such that no train waits.
@@ -63,6 +74,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (brute force: count overlapping earlier trains):
+- Sort trains by arrival. For train i, count earlier trains j still present at
+  its arrival (arrival_i < departure_j) + 1 for itself; answer = max count.
+- Caveat: uses `<` so a train departing exactly when train i arrives is not
+  counted, but the problem says equal times need separate platforms -> should be
+  `<=`.
+- Time: O(n^2), Space: O(n) for the pairs array.
+*/
 // class Solution {
 //     // Function to find the minimum number of platforms required at the
 //     // railway station such that no train waits.
@@ -95,6 +115,16 @@ class Solution {
 
 
 // // most optimized
+/*
+NOTES & INTUITION (sort arrivals and departures separately + two pointers):
+- Only the ORDER of events matters, not which train is which -> sort arr and dep
+  independently and sweep through time like a merge.
+- Next event is an arrival (arr[i] <= dep[j]) -> +1 platform; else a departure
+  -> -1 platform. Track the max.
+- `<=` treats a tie as "arrival first", so it needs an extra platform (as required).
+- Starts with i = 1, platformsNeeded = 1 (first train already counted).
+- Time: O(n log n) for sorting, Space: O(1) extra.
+*/
 
 
 // class Solution {
@@ -127,6 +157,16 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same sweep, cleaner start from i = 0):
+- Same two-pointer sweep over sorted arr/dep, but starts at i = 0 with count = 0,
+  so the first train is handled by the loop itself.
+- Loop only on i < arr.length: after the last arrival the count can only go down,
+  so the max is already found. j never runs past dep because a departure is only
+  processed when dep[j] < arr[i] (that train must have arrived already).
+- platformsNeeded/result are unused leftovers.
+- Time: O(n log n), Space: O(1) extra.
+*/
 // class Solution {
 //     static int findPlatform(int arr[], int dep[]) {
        
