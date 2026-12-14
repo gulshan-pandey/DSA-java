@@ -36,6 +36,17 @@ public class removeDuplicates {
 
 
 
+/*
+NOTES & INTUITION (two pointers, slow writer / fast reader):
+- Array is sorted -> duplicates sit next to each other.
+- j = index of last unique element written; i scans ahead from 1.
+- When nums[i] != nums[j] it is a new unique value -> write it at j+1, j++.
+  Equal values are simply skipped (the empty if-block).
+- Answer k = j + 1 (count of uniques). Empty array -> 0.
+- Note: the public class is named `removeDuplicates` while the file is
+  RemoveDuplicatesFromSortedArray.java (class/file name mismatch).
+- Time: O(n), Space: O(1) in-place.
+*/
 // class Solution {
 //     public int removeDuplicates(int[] nums) {
 //          if (nums.length == 0) {
