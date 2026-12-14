@@ -27,6 +27,16 @@ public class MaximumPointsYouCanObtainFromCards {
 
 
 
+/*
+NOTES & INTUITION (take k from left, then swap one-by-one with right):
+- Any valid pick = some i cards from the left + (k - i) cards from the right.
+- Start with all k cards from the left (sum of first k). Then repeatedly drop the
+  innermost left card (index j = k-1 down to 0) and add the next right card
+  (rightind moving leftwards from n-1). This tries all k+1 splits.
+- Track max after each swap; the initial "all left" case is covered by maxsum = sumLeft.
+- k == n works too: swaps just rotate through the same total.
+- Time: O(k), Space: O(1).
+*/
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
         int sumLeft=0;
@@ -51,6 +61,15 @@ class Solution {
 
 
 // Another Sliding window Approach
+/*
+NOTES & INTUITION (complement: min-sum window of size n-k):
+- Taking k cards from the ends leaves a CONTIGUOUS middle block of n-k cards.
+- So maximize picked sum = total - (minimum sum of any window of size n-k).
+- Fixed-size sliding window: add nums[i], remove nums[i-size], track min.
+- Edge: k == n -> size = 0, windowSum = 0, res = 0 -> answer = total. (The loop
+  then does nums[i] - nums[i-0] = 0 each step, so it stays 0 - fine.)
+- Time: O(n), Space: O(1). Note: O(n) vs O(k) for the left/right swap approach.
+*/
 
 // class Solution {
 //     public int maxScore(int[] nums, int k) {
