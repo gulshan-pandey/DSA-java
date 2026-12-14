@@ -26,6 +26,14 @@ public class SingleNumber {
 
 
 
+/*
+NOTES & INTUITION (XOR all numbers):
+- a ^ a = 0 and a ^ 0 = a; XOR is commutative + associative, so order
+  doesn't matter -> every pair cancels out and only the single number is left.
+- Start value = 0 (identity for XOR).
+- Works for negatives too (bitwise on all 32 bits).
+- Time: O(n), Space: O(1) -> the expected optimal answer.
+*/
 // optimized
 
 // class Solution {
@@ -41,6 +49,13 @@ public class SingleNumber {
 
 
 
+/*
+NOTES & INTUITION (HashSet add/remove toggle):
+- First time a number is seen -> add; second time -> remove.
+- Pairs disappear, so at the end the set holds only the single number.
+- Label says hashmap but it actually uses a HashSet (needs java.util import).
+- Time: O(n) average, Space: O(n).
+*/
 //hashmap approach
 
 // class Solution {
@@ -62,6 +77,16 @@ public class SingleNumber {
 // }
 
 
+/*
+NOTES & INTUITION (Sort, then check pairs):
+- After sorting, duplicates sit next to each other in pairs (i-1, i).
+- Walk pairs with i += 2; first pair where nums[i] != nums[i-1] -> nums[i-1]
+  is the single one.
+- Edge cases handled first: length 1, and the single being the LAST element
+  (the pair loop never reaches it).
+- Modifies the input array; needs java.util.Arrays import.
+- Time: O(n log n), Space: O(1) extra (ignoring sort).
+*/
 //another optimized but using sorting method approach
 
 // class Solution {
