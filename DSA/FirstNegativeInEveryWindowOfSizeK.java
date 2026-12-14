@@ -40,6 +40,16 @@ public class FirstNegativeInEveryWindowOfSizeK {
 
 
 
+/*
+NOTES & INTUITION (fixed-size sliding window + list of negatives as a queue):
+- Keep the negatives of the current window, in order, in `list`; list.get(0) is the first negative.
+- Expand j; if A[j] < 0 add it. When window > K, slide i: if A[i] was negative it must be
+  list[0] (oldest negative), so remove(0).
+- When window size == K, record list.get(0) or 0 if no negative.
+- N-K+1 windows in total -> size of ans.
+- Note: ArrayList.remove(0) is O(k) shift; a Deque/LinkedList gives O(1) removal.
+- Time: O(n) (amortized, ignoring the shift), Space: O(k).
+*/
 class Compute {
     
     public long[] printFirstNegativeInteger(long A[], int N, int K)
