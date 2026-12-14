@@ -41,6 +41,13 @@ public class  OnlineStockSpan{
 
 //  Brute force Arraylist Approach
 
+/*
+NOTES & INTUITION (brute force - scan back over all prices):
+- Store every price; for a new price walk backwards until a price > today's.
+- Span = distance to that bigger price (size-1-i); if none, span = all days (size).
+- Time: O(n) per call -> O(n^2) total for decreasing-then-increasing inputs,
+  Space: O(n).
+*/
 // class StockSpanner {
 //     private ArrayList<Integer> stock;
 
@@ -64,6 +71,17 @@ public class  OnlineStockSpan{
 
 
 
+/*
+NOTES & INTUITION (monotonic stack of [price, span] pairs):
+- Span = distance to the previous GREATER price (a "previous greater element" problem).
+- Stack keeps prices strictly decreasing (bottom -> top). Each entry stores its
+  own span = how many days it already "absorbed".
+- New price: pop every entry with price <= today and add its span to ans (those days
+  are all <= today too). Then push [price, ans].
+- Popped days are never needed again: today is >= them and more recent.
+- Note: `new Stack()` is a raw type (compiler warning only).
+- Time: amortized O(1) per next() (each price pushed/popped once), Space: O(n).
+*/
 class StockSpanner {
 
     Stack<int[] > stack;          // we will put array in the stack which contains [prise,ans]
@@ -93,6 +111,13 @@ class StockSpanner {
 // using 2 stacks
 
 
+/*
+NOTES & INTUITION (two parallel stacks):
+- Same monotonic-stack idea, but price and span live in two stacks that are always
+  pushed/popped together instead of one int[] pair.
+- Pop while prices.peek() <= price, accumulating spans.pop(); then push both.
+- Time: amortized O(1) per call, Space: O(n).
+*/
 // class StockSpanner {
 //     private Stack<Integer> prices;
 //     private Stack<Integer> spans;
