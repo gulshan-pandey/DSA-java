@@ -31,6 +31,16 @@ public  class ThreeSumClosest{
 
 
 
+/*
+NOTES & INTUITION (Sort + two pointers, track closest sum):
+- Same skeleton as 3Sum: fix i, move j/k inward. sum < target -> j++, else k--,
+  because the array is sorted this always moves the sum toward the target.
+- closestSum is initialised with a real triplet (nums[0]+nums[1]+nums[2]) instead
+  of Integer.MAX_VALUE -> no overflow in Math.abs(target - closestSum).
+- sum == target -> can't do better, return immediately.
+- Duplicate skipping is just an optimization; it's not needed for correctness here.
+- Time: O(n^2), Space: O(1) extra (O(log n) for sort).
+*/
 class Solution {
     public int threeSumClosest(int[] nums, int target) {
         int n = nums.length;
