@@ -25,6 +25,16 @@ public class FacingTheSun {
 
 
 
+/*
+NOTES & INTUITION (Monotonic stack, right -> left):
+- Scan from the right; when building i arrives, pop every building to its
+  right with height <= height[i] (i hides them from the sun).
+- After the scan, the stack holds exactly the buildings strictly taller than
+  everything on their left -> stack size is the answer.
+- `<=` pop condition matches "strictly greater" rule (equal height is hidden).
+- Overkill here: a running max (next version) does it in O(1) space.
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     // Returns count buildings that can see sunlight
     public int countBuildings(int[] height) {
@@ -53,6 +63,14 @@ class Solution {
 
 
 //optimize
+/*
+NOTES & INTUITION (Running maximum, left -> right):
+- A building sees the sunrise iff it is strictly taller than the max of all
+  buildings before it.
+- Keep max seen so far (start at Integer.MIN_VALUE so the first one counts);
+  if i > max -> ans++ and update max.
+- Time: O(n), Space: O(1).
+*/
 
 
 
