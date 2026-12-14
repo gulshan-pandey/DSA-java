@@ -45,6 +45,16 @@ public class MinimumNumberOfArrowsToBurstBalloons {
 
 
 
+/*
+NOTES & INTUITION (greedy: sort by END, shoot at the earliest end):
+- Shooting at the smallest end point bursts that balloon and every balloon that
+  started before it -> it's the best possible position for the first arrow.
+- Sort by end; firstLast = end of the current arrow's balloon. Next balloon with
+  start <= firstLast is already burst (<= because touching counts). Otherwise
+  need a new arrow at this balloon's end.
+- Integer.compare (not a[1]-b[1]) avoids overflow since values go up to +-2^31.
+- Time: O(n log n), Space: O(1) extra (ignoring sort).
+*/
 class Solution {
     public int findMinArrowShots(int[][] points) {
         
@@ -71,6 +81,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same greedy, keeps the whole prev balloon):
+- Identical logic: sort by end, prev = balloon where the last arrow was shot
+  (at prev[1]). If prev[1] >= current start, it's burst too; else new arrow.
+- Storing prev[] instead of just the end value - same thing.
+- Same as "non-overlapping intervals" style greedy; count of arrows = count of
+  groups that share a common point.
+- Time: O(n log n), Space: O(1) extra.
+*/
 // class Solution {
 //     public int findMinArrowShots(int[][] arr) {
 //         int n = arr.length;
