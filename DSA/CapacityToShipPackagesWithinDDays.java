@@ -50,6 +50,18 @@ public class CapacityToShipPackagesWithinDDays {
 }
 
 
+/*
+NOTES & INTUITION (Binary search on answer, "minimize the maximum"):
+- Capacity range: low = max(weights) (must carry the heaviest package),
+  high = sum(weights) (ship everything in one day).
+- Feasibility is monotonic: if capacity c works, any bigger c works too
+  -> find the FIRST capacity that works (store result, go left: max = mid - 1).
+- minShip(): greedily load packages in order; when the next one doesn't fit,
+  start a new day (count++). Feasible if count <= days.
+- `if(i > max) return false` never triggers since low starts at max(weights).
+- Variable names min/max are the search bounds, not weights.
+- Time: O(n * log(sum - maxW)), Space: O(1).
+*/
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int min =Integer.MIN_VALUE;
