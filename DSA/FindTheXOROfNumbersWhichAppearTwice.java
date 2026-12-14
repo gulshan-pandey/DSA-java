@@ -47,6 +47,13 @@ public class FindTheXOROfNumbersWhichAppearTwice {
 }
 
 
+/*
+NOTES & INTUITION (HashSet + list of duplicates):
+- First time a number is seen -> add to set; seen again -> it is a duplicate, store in list.
+- XOR all duplicates together; 0 if the list is empty (XOR identity is 0 anyway).
+- Note: raw types `Set set = new HashSet()` compile with warnings; imports are needed.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int duplicateNumbersXOR(int[] nums) {
 //         Set set = new HashSet();
@@ -75,6 +82,13 @@ public class FindTheXOROfNumbersWhichAppearTwice {
 
 // short solution
 
+/*
+NOTES & INTUITION (set.add() return value trick):
+- set.add(x) returns false if x was already present -> that means x is a duplicate.
+- XOR it into ans directly, no extra list. ans starts at 0, so "no duplicates" -> 0.
+- Alternative O(1)-space idea: values are small (1..50), a bitmask/boolean array also works.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int duplicateNumbersXOR(int[] nums) {
         
