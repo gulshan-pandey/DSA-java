@@ -44,6 +44,18 @@ public class MinimumWindowSubstring {
 
 
 
+/*
+NOTES & INTUITION (sliding window + "need" map + matched count):
+- map[ch] = how many more of ch the window still NEEDS (starts with t's counts).
+- Expand r: if map[ch] > 0 the char is useful -> count++. Always decrement map[ch]
+  (chars not in t or extra copies go negative = surplus).
+- count == t.length() -> window has every char of t (with duplicates). Record the
+  smallest window (sind, minlen), then shrink from l: add s[l] back; if it becomes
+  > 0, the window just lost a needed char -> count--.
+- Chars not in t never go above 0, so they never decrement count.
+- sind == -1 -> no valid window -> "".
+- Time: O(m + n), Space: O(k) distinct chars (could use int[128] instead of HashMap).
+*/
 class Solution {
     public String minWindow(String s, String t) {
         HashMap<Character, Integer> map = new HashMap<>();
@@ -83,6 +95,15 @@ class Solution {
 
 
 //slightly different approach
+/*
+NOTES & INTUITION (same window, count = chars still missing):
+- count starts at t.length() and counts DOWN: each useful char (map[ch] > 0)
+  decrements it; count == 0 means the window covers all of t.
+- Shrinking: put s[l] back; if map[s[l]] > 0 we lost a needed char -> count++.
+- Mirror image of the version above (count up to t.length vs down to 0).
+- The System.out.println(map) is just debug output (slows it on LeetCode).
+- Time: O(m + n), Space: O(k) distinct chars.
+*/
 
 
 
