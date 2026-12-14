@@ -28,6 +28,16 @@ public class AssignCookies {
      */
 }
 
+/*
+NOTES & INTUITION (Greedy + sort + two pointers):
+- Sort greed g and cookie sizes s. Try to satisfy the least greedy child with
+  the smallest cookie that works -> big cookies are saved for greedier kids.
+- If cookie s[j] satisfies child g[i] -> child is content (i++).
+- Cookie pointer j moves every iteration: either used, or too small for this child
+  (and so too small for every greedier child too) -> discard it.
+- i at the end = number of content children.
+- Time: O(n log n + m log m) for sorting, Space: O(1) extra (ignoring sort).
+*/
 class Solution {
     public int findContentChildren(int[] g, int[] s) {
         Arrays.sort(g);
