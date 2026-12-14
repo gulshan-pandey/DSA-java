@@ -20,6 +20,13 @@ public class MissingNumbers {
 
 
 
+/*
+NOTES & INTUITION (HashSet lookup):
+- Put all numbers in a set, then check 0..n (note <= nums.length, since range is
+  [0, n]) and return the first one not in the set.
+- return -1 is unreachable for valid input.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int missingNumber(int[] nums) {
 //         HashSet<Integer> set = new HashSet<>();
@@ -40,6 +47,15 @@ public class MissingNumbers {
 
 
 //optimized
+/*
+NOTES & INTUITION (presence array of size n+1):
+- arr has n+1 slots for values 0..n, filled with -1 ("not seen").
+- arr[nums[i]] = nums[i] marks each present value; the index still -1 is missing.
+- Uses -1 (not 0) as the marker because 0 is a valid value.
+- Faster than HashSet in practice but still O(n) space.
+- Time: O(n), Space: O(n). Better O(1) space: sum formula n*(n+1)/2 - sum(nums),
+  or XOR of all indices 0..n with all values.
+*/
 
 // class Solution {
 //     public int missingNumber(int[] nums) {
