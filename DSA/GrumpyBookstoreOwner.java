@@ -34,6 +34,15 @@ public class GrumpyBookstoreOwner {
 
 
 
+/*
+NOTES & INTUITION (base satisfied + best fixed window of "recovered" customers):
+- Customers in non-grumpy minutes are always satisfied: satsum += c[i] * (1 - g[i]).
+- The secret technique only ADDS the grumpy customers inside a window of size m:
+  window value = sum of c[i] * g[i] over the window.
+- Build the first window (i < m), then slide: add the entering minute, subtract the one at j-m.
+- Answer = satsum + max window value.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxSatisfied(int[] customers, int[] grumpy, int m) {
 //         int un =0;
@@ -62,6 +71,15 @@ public class GrumpyBookstoreOwner {
 //next approach
 
 
+/*
+NOTES & INTUITION (same idea in a single pass):
+- grumpy[i] == 0 -> add to total (always satisfied); else add to windowSum (could be recovered).
+- Once i >= minutes, remove the customer leaving the window, but only if that minute was grumpy
+  (customers[i-minutes] * grumpy[i-minutes]).
+- maxIncrease is updated even before the first window is full; harmless since a partial
+  window's sum is <= the full first window.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxSatisfied(int[] customers, int[] grumpy, int minutes) {
 //         int total = 0;
