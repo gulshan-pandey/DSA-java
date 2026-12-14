@@ -71,6 +71,16 @@ class Node {
 
 
 
+/*
+NOTES & INTUITION (HashMap old -> new, build next first):
+- Pass 1: walk the list, create copy nodes and link their `next` while
+  storing original -> copy in the map.
+- Pass 2: copy.random = map.get(original.random) (skip when random is null).
+- The map is what lets a random pointer jump to a node that may be
+  ahead or behind; no searching needed.
+- Edge: head == null -> null.
+- Time: O(n), Space: O(n) for the map.
+*/
 // class Solution {
 //     public Node copyRandomList(Node head) {
 //         if (head == null) return null; // Handle null input case
@@ -103,6 +113,14 @@ class Node {
 
 
 //ALTERNATIVELY
+/*
+NOTES & INTUITION (HashMap, create all nodes first):
+- Pass 1: map every original node to a fresh copy (no links yet).
+- Pass 2: copy.next = map.get(orig.next), copy.random = map.get(orig.random).
+- Trick: map.get(null) returns null, so null next/random need no special case.
+- Answer is map.get(head).
+- Time: O(n), Space: O(n).
+*/
 
 // class Solution {
 //     public Node copyRandomList(Node head) {
@@ -151,6 +169,17 @@ class Node {
  */
 
 
+/*
+NOTES & INTUITION (Interleave lists, O(1) extra space):
+- After interleaving, list is A -> A' -> B -> B' -> ...; so the copy of any
+  original node X is simply X.next. That replaces the HashMap.
+- Hence A'.random = A.random.next (null if A.random is null).
+- Their version first builds a separate copy list, then weaves both via a
+  dummy node, sets randoms jumping by .next.next, then unweaves to restore
+  the original list and detach the copy.
+- Must restore original next pointers (problem requires original unchanged).
+- Time: O(n), Space: O(1) extra (besides the output nodes).
+*/
 // class Solution {
 //     public Node copyRandomList(Node head) {
 //         if (head == null) return null;
