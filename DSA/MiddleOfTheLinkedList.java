@@ -37,6 +37,16 @@ public class MiddleOfTheLinkedList {
 
 
 
+/*
+NOTES & INTUITION (slow/fast pointers):
+- fast jumps 2 nodes per step, slow jumps 1 -> when fast can't move further,
+  slow is at the middle.
+- `fast != null && fast.next != null`: for even length this stops with slow at
+  the SECOND middle, which is exactly what the problem asks for.
+  (Use fast.next != null && fast.next.next != null to get the FIRST middle.)
+- Returns the node itself (the list from middle onwards).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public ListNode middleNode(ListNode head) {
         
