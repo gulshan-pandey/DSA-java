@@ -3,6 +3,20 @@ import java.util.*;
 
 
 
+/*
+NOTES & INTUITION (Custom HashMap with separate chaining):
+- Array of buckets; each bucket is a LinkedList<Node> holding (key, value).
+- Bucket index = |key.hashCode()| % buckets.length; collisions just go into
+  the same list (chaining).
+- put: search bucket -> update value if key exists, else append + n++.
+  get/remove: same search; return null when the key is absent.
+- Average O(1) per op if keys spread well, worst O(n) (all in one bucket).
+- Gotchas in this code: searchInBucket compares keys with `==` (reference
+  equality) - should be .equals(); works in main only because string
+  literals are interned. No rehash/resize even though LOAD_FACTOR is
+  defined, so chains grow as n grows. Math.abs(Integer.MIN_VALUE) is
+  still negative. Also ll.get(i) on a LinkedList is O(i) each call.
+*/
     class MyHashMap<K, V> {
         public static final int DEFAULT_INITIAL_CAPACITY = 4;
         public static final float DEFAULT_LOAD_FACTOR = 0.75f;
