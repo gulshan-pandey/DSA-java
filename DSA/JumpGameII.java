@@ -29,6 +29,16 @@ public class JumpGameII {
 
 
 
+/*
+NOTES & INTUITION (Greedy level-BFS with window end):
+- Think of it as BFS: each "level" = range of indices reachable with `jumps` jumps.
+- furtherest = max reach from indices in the current window; when i hits
+  currJumpEnd, the current level is done -> jumps++ and window end = furtherest.
+- Loop runs to n-1 (not including last index), so we don't count an extra jump
+  when we're already standing on the end.
+- `nums[0] >= n -> return 1` is just an early exit (loop would give the same).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int jump(int[] nums) {
 //         int n = nums.length-1;
@@ -57,6 +67,17 @@ public class JumpGameII {
 
 
 
+/*
+NOTES & INTUITION (Greedy level-BFS + early break):
+- Same implicit BFS: [prev end+1 .. endOfCurrentJump] is one level; `farthest` is
+  the best reach from that level.
+- When i == endOfCurrentJump we must jump (take one more level) -> jumps++,
+  new end = farthest. Greedy picks the jump that reaches farthest, so fewest jumps.
+- Iterate i < n-1: reaching the last index doesn't need another jump.
+- Break early once endOfCurrentJump >= n-1.
+- Length 1 -> 0 jumps. Problem guarantees the end is reachable.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int jump(int[] nums) {
         if (nums.length == 1) return 0; // No jumps needed if already at the last index
