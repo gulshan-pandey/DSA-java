@@ -45,6 +45,14 @@ public class LargestRectangleInHistogram {
 
 
 
+/*
+NOTES & INTUITION (Brute force, all subarrays):
+- Every rectangle = some range [start, end]; its height is the min bar in that range,
+  width = end - start + 1. Try all ranges and keep max area.
+- Inner loop recomputes the min each time -> O(n^3). Could keep a running min while
+  extending `end` to make it O(n^2). Still TLE for large n.
+- Space: O(1).
+*/
     //BRUTE FORCE:
         
     //  class Solution {
@@ -76,6 +84,18 @@ public class LargestRectangleInHistogram {
 
 
 
+/*
+NOTES & INTUITION (NSR + NSL arrays with monotonic stack):
+- For each bar i, the widest rectangle with height heights[i] extends until the
+  next smaller bar on the right (nsr) and previous smaller on the left (nsl).
+- width = nsr[i] - nsl[i] - 1 (= leftH + rightH in the code).
+- Defaults: nsr = n (no smaller on right), nsl = -1 (none on left).
+- Stack holds indices; when the current bar is smaller than stack top, the current
+  index is the answer for the popped index. Both use strict `>`, so equal bars
+  extend over each other -> fine, max is still correct.
+- Same stack object reused, so stack.clear() between the two passes is required.
+- Time: O(n) (each index pushed/popped once per pass), Space: O(n).
+*/
 class Solution {                    // near about O(5n) ---> O(n)
 
     public int[] nsr(int[] arr, Stack<Integer> stack){
@@ -133,6 +153,16 @@ class Solution {                    // near about O(5n) ---> O(n)
 
 // generalized way
 
+/*
+NOTES & INTUITION (Classic PSE/NSE: pop >=, answer = stack top):
+- Left pass: pop while top >= current; whatever remains on top is the previous
+  smaller element (else -1). Right pass mirrors it (else n).
+- Different style from above: answer is read from stack top after popping,
+  instead of assigning to popped elements.
+- width = right[i] - left[i] - 1, area = heights[i] * width.
+- Note: the System.out.println debug lines would slow down a submission.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int largestRectangleArea(int[] heights) {
 //         int n = heights.length;
@@ -185,6 +215,16 @@ class Solution {                    // near about O(5n) ---> O(n)
  * we will do this to every element in the array and find the maximum of its area
  */
 
+/*
+NOTES & INTUITION (Single pass increasing stack):
+- When bar `element` is popped by i: nse = i, pse = new stack top (or -1),
+  so its max area = heights[element] * (nse - pse - 1) computed on the spot.
+- After the loop, remaining bars never found a smaller one on the right -> nse = n.
+- One pass + one cleanup instead of building two arrays -> less memory/time constant.
+- Edge: equal heights aren't popped (strict >); the later equal bar computes the
+  full width, so the max is still correct.
+- Time: O(n), Space: O(n) for the stack.
+*/
 
 // class Solution {
 //     public int largestRectangleArea(int[] heights) {
