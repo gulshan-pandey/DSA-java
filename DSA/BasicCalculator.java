@@ -40,6 +40,19 @@ public class BasicCalculator {
 
 // by converting infix to postfix , then calculating the expression
 
+/*
+NOTES & INTUITION (Infix -> Postfix (Shunting-yard), then evaluate with a stack):
+- Step 1: operands go straight to output; operators wait on a stack and are popped
+  while the stack top has >= precedence; '(' is pushed, ')' pops until '('.
+- Unary minus trick: if '-' comes when lastWasOperator (start of string or right
+  after '(' / another operator), append a "0" first -> "-x" becomes "0 x -".
+- Spaces separate tokens in postfix so multi-digit numbers stay intact
+  (note the `i--` after the inner digit loop to undo the extra step).
+- Step 2: scan postfix; number -> push; operator -> pop b, pop a, push a op b
+  (order matters for '-' and '/').
+- More general (supports * and /) but longer than needed for this problem.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 
 //     public int calculate(String s) {
@@ -200,6 +213,18 @@ public class BasicCalculator {
 
 
 
+/*
+NOTES & INTUITION (single pass with result, sign and a stack for brackets):
+- Only + and - exist, so the expression is just a sum of signed numbers:
+  result += sign * number whenever a number ends (at '+', '-', ')' or end of string).
+- '(' -> save the outer context: push result, then push sign; restart result = 0, sign = 1.
+- ')' -> finish the inner sum, then result = inner * poppedSign + poppedOuterResult
+  (pop order is reverse of push: sign first, then old result).
+- Unary minus works naturally: "-(2+3)" just sets sign = -1 before '('.
+- Spaces are ignored because no branch handles ' '.
+- After the loop, add the last pending number (string can end with a digit).
+- Time: O(n), Space: O(n) in the worst case of nested brackets.
+*/
 class Solution {
     public int calculate(String s) {
         var stack = new Stack<Integer>();
