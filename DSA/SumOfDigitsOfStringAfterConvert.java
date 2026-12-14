@@ -47,6 +47,15 @@ public class SumOfDigitsOfStringAfterConvert {
      */
 }
 
+/*
+NOTES & INTUITION (Simulation with StringBuilder):
+- Convert: each letter -> (ch - 'a' + 1), appended as digits. Keep it as a STRING,
+  the number can have up to 2*len digits -> way too big for int/long.
+- Transform k times: sum the digits, then rebuild the string from the sum.
+- After the 1st transform the number is tiny (<= 9 * 200), so later rounds are cheap.
+- Possible shortcut: do the 1st digit-sum directly while converting (value/10 + value%10).
+- Time: O(n + k * digits), Space: O(n) for the string.
+*/
 class Solution {
     public int getLucky(String s, int k) {
         // Convert each character in the string to its 1-based alphabetical position
