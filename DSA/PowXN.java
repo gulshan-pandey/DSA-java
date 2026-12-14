@@ -27,6 +27,16 @@ public class PowXN {
 
 
 
+/*
+NOTES & INTUITION (recursive fast power / binary exponentiation):
+- x^n = (x^(n/2))^2 if n even, (x^(n/2))^2 * x if n odd -> halve n each call.
+- Compute `half` ONCE and reuse it; calling pow(x, n/2) twice would be O(n) again.
+- Negative n: x^-n = (1/x)^n, so flip x and negate n.
+- Gotcha: n = Integer.MIN_VALUE -> -n overflows and stays negative! It still works
+  here only because n/2 and n%2 != 0 behave symmetrically for negatives (so pow
+  computes x^|n|) - safer to copy n into a long first.
+- Time: O(log n), Space: O(log n) recursion stack.
+*/
 class Solution {
     public double myPow(double x, int n) {
         // Handle the case when n is negative
@@ -58,6 +68,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (iterative binary exponentiation with bits):
+- Read n in binary: for every set bit (power & 1) multiply result by the current x;
+  square x and shift power right each step. e.g. x^13 = x^8 * x^4 * x^1.
+- Negative n handled in neg(): x = 1/x, then use -n.
+- Integer.MIN_VALUE special case: -MIN_VALUE overflows, so use -(n+1) = MAX_VALUE
+  and multiply one extra (1/x) at the end.
+- Time: O(log n), Space: O(1) (plus one level of indirection via neg()).
+*/
 // class Solution {
 //     public double myPow(double x, int n) {
 //         if (n == 0) return 1.0;
