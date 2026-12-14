@@ -53,6 +53,17 @@ public class SlidingWindowMaximum {
 
 
 
+/*
+NOTES & INTUITION (Monotonic decreasing deque of VALUES, i/j window):
+- Deque front always holds the max of the current window.
+- Before adding nums[j], pop from back every value < nums[j]: they can never be
+  a max again while nums[j] (newer and bigger) is in the window.
+- Strict `<` keeps equal values, so duplicates of the max are not lost.
+- When window size hits k: record front; if the outgoing nums[i] equals the
+  front, poll it (it's leaving the window), then slide i++, j++.
+- Each element added/removed at most once.
+- Time: O(n), Space: O(k) for the deque + O(n-k+1) for output.
+*/
 // class Solution {
 //     public int[] maxSlidingWindow(int[] nums, int k) {
 //         int n = nums.length; int index=0;
@@ -93,6 +104,14 @@ public class SlidingWindowMaximum {
 
 
 
+/*
+NOTES & INTUITION (Same monotonic deque, concise l/r version):
+- r always moves forward; l moves only after a full window is recorded.
+- Removes the "if size < k" branch: just check r-l+1 == k.
+- Storing indices instead of values is the more common variant
+  (pop front when index <= r-k) - avoids the value-equality check.
+- Time: O(n), Space: O(k).
+*/
 // public class Solution {                                  // same solution but changed few lines and made concize
 //     public int[] maxSlidingWindow(int[] nums, int k) {
 //         int n = nums.length;
@@ -129,6 +148,17 @@ public class SlidingWindowMaximum {
 // https://www.youtube.com/watch?v=tCVOQX3lWeI    ----> for explanation
 
 
+/*
+NOTES & INTUITION (Next Greater Element array + jumping):
+- Step 1: monotonic stack from the right builds arr[i] = index of next strictly
+  greater element (n if none). `<=` pop makes it strictly greater.
+- Step 2: for window starting at i, start at i and keep jumping to the next
+  greater index while it is still inside the window (<= i+k-1). Where the
+  jumps stop is the window max.
+- Caveat: jumping can take up to k steps per window (e.g. increasing array),
+  so worst case is O(n*k), not O(n) like the deque approach.
+- Time: O(n) for NGE + O(n*k) worst for jumps, Space: O(n).
+*/
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
 
