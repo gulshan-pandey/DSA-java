@@ -27,6 +27,16 @@ public class FindKthRotation {
 
 
 
+/*
+NOTES & INTUITION (binary search for index of minimum):
+- Number of right rotations k == index of the smallest element.
+- If arr[l] <= arr[h], the range [l..h] is already sorted -> min is at l (also the k = 0 case).
+- mid is the min if it is <= both neighbours; prev/next use % n to wrap around.
+- If arr[m] >= arr[l], left half is sorted so the min (the "drop") is on the right -> l = m+1,
+  else the min is in the left part -> h = m-1.
+- Works only for DISTINCT values (duplicates can break the half-sorted check).
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     public int findKRotation(List<Integer> arr) {
         int n = arr.size();
@@ -58,6 +68,15 @@ class Solution {
 
 // another approach    --->  https://youtu.be/W9QJ8HaRvJQ?si=Mz-WnF7_41MMu6YB&t=12460
 
+/*
+NOTES & INTUITION (find the "break point" around mid):
+- The rotation point is the only place where arr[i] > arr[i+1].
+- If arr[mid] > arr[mid+1] -> min is at mid+1; if arr[mid] < arr[mid-1] -> min is at mid.
+  Guards mid<h and mid>l avoid going out of the current range.
+- Otherwise, if arr[mid] <= arr[l] the break is on the left (h = mid-1), else on the right.
+- arr[0] <= arr[n-1] up front means not rotated -> 0.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //     public int findKRotation(List<Integer> arr) {
 //         int n = arr.size();
