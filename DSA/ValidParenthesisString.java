@@ -34,6 +34,15 @@ public class ValidParenthesisString {
 // Using DP
 
 
+/*
+NOTES & INTUITION (Recursion + memoization on (idx, open)):
+- State = (current index, number of unmatched '(' so far). '(' -> open+1,
+  ')' -> open-1 (only if open > 0), '*' -> try all 3: '(' , ')' , empty.
+- Valid only if at the end open == 0. Memo t[idx][open]: -1 unknown, 1 true, 0 false.
+- open never exceeds idx, so an n x n table is enough.
+- Needs `import java.util.Arrays;` if uncommented.
+- Time: O(n^2) states * O(1), Space: O(n^2) memo + O(n) recursion stack.
+*/
 // class Solution {
 //     public boolean checkValidString(String s) {
 //         int n = s.length();
@@ -76,6 +85,15 @@ public class ValidParenthesisString {
 //Optimized
 
 
+/*
+NOTES & INTUITION (Greedy range of possible open counts [min, max]):
+- min = fewest open '(' possible (every '*' used as ')'), max = most possible
+  (every '*' used as '(').  '(' -> both +1, ')' -> both -1, '*' -> min-1, max+1.
+- max < 0 -> even treating all '*' as '(' can't cover the ')' -> false.
+- min < 0 -> clamp to 0 (we never actually need a negative count; that '*' becomes empty).
+- End: valid iff min == 0 (some choice closes everything).
+- Time: O(n), Space: O(1) -> best approach.
+*/
 // class Solution {
 //     public boolean checkValidString(String s) {
 
@@ -106,6 +124,13 @@ public class ValidParenthesisString {
 
 // Another Simplified approach
 
+/*
+NOTES & INTUITION (Two passes: left->right and right->left):
+- L->R: treat '*' as '(' ; if open ever < 0 there are too many ')' -> false.
+- R->L: treat '*' as ')' ; if close ever < 0 there are too many '(' -> false.
+- Passing both means every ')' can be matched from the left and every '(' from the right.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean checkValidString(String s) {
 //         int open = 0;
@@ -151,6 +176,15 @@ public class ValidParenthesisString {
 // using stack
 
 
+/*
+NOTES & INTUITION (Two stacks of INDICES: '(' and '*'):
+- On ')': match with a '(' first (prefer real brackets), else with a '*', else false.
+- Leftover '(' must each be closed by a '*' that comes AFTER it -> compare the
+  stack tops' indices; openSt.peek() > asterisksSt.peek() -> that '(' can't close.
+- Indices (not chars) are stored exactly so this order check is possible.
+- Needs `import java.util.Stack;` if uncommented.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public boolean checkValidString(String s) {
 //         Stack<Integer> openSt = new Stack<>();
