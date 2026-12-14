@@ -28,6 +28,17 @@ public class CountOccurencesOfAnagrams {
 
 
 
+/*
+NOTES & INTUITION (Fixed-size sliding window + "fill" counter):
+- Map holds needed counts of pat's chars; `fill` = chars still needed.
+- Add right char: decrement its need; if it is still >= 0 it was a needed
+  char -> fill--. (Negative = extra copy, does not reduce fill.)
+- When window exceeds pat length, remove left char: if its count is >= 0
+  before adding back, it was a needed char -> fill++; then count + 1.
+- Window size == pat length and fill == 0 -> one anagram found.
+- Chars not in pat are ignored (never in the map).
+- Time: O(|txt| + |pat|), Space: O(distinct chars in pat).
+*/
 class Solution {
 
     int search(String pat, String txt) {
