@@ -17,6 +17,13 @@ public class SquaresOfASortedArray {
 
 
 
+/*
+NOTES & INTUITION (Square everything, then sort):
+- Negatives become positive after squaring, so the order breaks -> just sort.
+- Math.pow returns double -> cast to int (nums[i]*nums[i] is simpler/faster).
+- Needs java.util.Arrays import if uncommented.
+- Time: O(n log n), Space: O(n) for the output.
+*/
 // nlog(n) approach
 
 // class Solution {
@@ -36,6 +43,15 @@ public class SquaresOfASortedArray {
 
 
 
+/*
+NOTES & INTUITION (Two pointers from both ends, fill from the back):
+- Largest square is always at one of the two ends (most negative or most
+  positive), never in the middle.
+- Compare |nums[left]| vs |nums[right]|, put the bigger square at arr[i],
+  move that pointer inward, and i-- (fill result right to left).
+- `right >= left` so the last remaining element is also placed.
+- Time: O(n), Space: O(n) for the output.
+*/
 //O(n) approach
 //
 //class Solution {
