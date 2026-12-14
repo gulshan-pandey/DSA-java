@@ -57,6 +57,16 @@ public class FindInMountainArray {
 
 
  
+/*
+NOTES & INTUITION (3 binary searches, all inline):
+- Step 1: find the peak. If arr[mid-1] > arr[mid], mid is on the falling side
+  -> peak is to the left (high = mid-1); else go right. Loop ends with high = peak.
+- Step 2: normal ascending binary search on [0..peak] -> first hit is the minimum index.
+- Step 3: only if not found, search [peak..n-1] with REVERSED comparisons (descending).
+- Note: `idx` is never updated, so `if(idx != -1)` is dead code (left search returns directly).
+- Each m.get() is an API call; limit is 100 -> ~3*log2(n) iterations keeps it safe.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //     public int findInMountainArray(int target, MountainArray m) {
 //         int low=0;
@@ -115,6 +125,15 @@ public class FindInMountainArray {
 
 // In terms of functions
 
+/*
+NOTES & INTUITION (same idea, split into helper functions):
+- findPeakIndex: low < high loop; if arr[mid] < arr[mid+1] we are climbing -> low = mid+1,
+  else high = mid (mid may be the peak). Ends at low == high == peak.
+- binarySearch takes an `ascending` flag so one function handles both halves.
+- Search left half first so the MINIMUM index is returned when target appears twice.
+- Cache mountainArr.get(mid) in midVal to save API calls.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //    public int findInMountainArray(int target, MountainArray mountainArr) {
 //        int n = mountainArr.length();
