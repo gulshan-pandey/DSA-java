@@ -32,6 +32,15 @@ public class CountCompleteSubarraysInAnArray {
 
 
 //O(n^2) solution
+/*
+NOTES & INTUITION (Brute force with HashSet):
+- First count total distinct elements `size` of the whole array.
+- For every start i, extend j and add to a fresh set; whenever set.size()
+  equals `size`, subarray [i..j] is complete -> count++.
+- Could break early: once complete, all longer j are also complete
+  (count += n - j), but their code just keeps counting one by one.
+- Time: O(n^2), Space: O(d) distinct values.
+*/
 
 // class Solution {
 //     public int countCompleteSubarrays(int[] nums) {
@@ -57,6 +66,16 @@ public class CountCompleteSubarraysInAnArray {
 
 
 //optimized way
+/*
+NOTES & INTUITION (Sliding window, count by left boundary):
+- Window [l..r] with freq map. When the window has all distinct values,
+  shrink l while nums[l] occurs more than once (still complete after removal).
+- Now l is the LARGEST start for which [l..r] is complete, so every start
+  0..l works for this r -> ans += l + 1.
+- Note: l never moves backward and freq of nums[l] is never removed to 0,
+  so once complete the window stays complete for all later r.
+- Time: O(n) (each pointer moves at most n), Space: O(d).
+*/
 
 class Solution {
     public int countCompleteSubarrays(int[] nums) {
