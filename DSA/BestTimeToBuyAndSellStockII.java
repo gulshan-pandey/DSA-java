@@ -38,6 +38,15 @@ public class BestTimeToBuyAndSellStockII {
 
 
 
+/*
+NOTES & INTUITION (peak-valley: buy at valley, sell at peak):
+- `curr` = buy price. When the price drops (p[i] < p[i-1]) the previous day was
+  a peak -> sell there (add p[i-1] - curr) and buy again at p[i].
+- After the loop, the last rising run is never closed, so sell on the last day
+  if p[n-1] > curr.
+- Variable is named `cost` but it actually stores total profit.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxProfit(int[] p) {
 //         int n = p.length;
@@ -63,6 +72,15 @@ public class BestTimeToBuyAndSellStockII {
 
 
 
+/*
+NOTES & INTUITION (Greedy: add every positive day-to-day difference):
+- Unlimited transactions -> any rising segment a<b<c gives profit c-a = (b-a)+(c-b),
+  so summing each positive p[i]-p[i-1] equals buying at every valley and selling
+  at every peak.
+- Never add negative differences (just don't hold the stock on those days).
+- Simpler than peak-valley, no end-of-array special case.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int maxProfit(int[] p) {
         int n = p.length;
