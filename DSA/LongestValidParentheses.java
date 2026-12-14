@@ -25,6 +25,18 @@ public class LongestValidParentheses {
 
 
 
+/*
+NOTES & INTUITION (Stack of '(' indices + lastInvalid boundary):
+- Push the index of every '('. On ')': if the stack is empty this ')' can
+  never be matched -> it becomes the new boundary `lastInvalid = i`.
+- Otherwise pop its matching '(':
+  - stack empty -> valid run reaches back to the last bad ')': i - lastInvalid
+    (lastInvalid = -1 initially covers runs starting at index 0).
+  - stack not empty -> valid run starts right after the unmatched '(' on
+    top: i - stack.peek().
+- Handles "()()" (consecutive pairs) and "(())" (nesting) the same way.
+- Time: O(n), Space: O(n) for the stack.
+*/
 class Solution{
     static int maxLength(String S){
         // code here
