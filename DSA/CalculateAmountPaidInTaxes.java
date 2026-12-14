@@ -24,6 +24,16 @@ public class CalculateAmountPaidInTaxes {
 
 
 
+/*
+NOTES & INTUITION (walk the brackets, tax each slice):
+- Bracket i covers income in (prev, upper_i]; the money in that slice is
+  upper_i - prev, taxed at percent_i.
+- If upper_i >= income, only (income - prev) is left -> tax it and break.
+- Otherwise tax the full slice and move prev = upper_i.
+- Divide by 100.0 (not 100) to avoid integer division.
+- income = 0 -> first bracket adds (0 - 0) * rate = 0.
+- Time: O(n) brackets, Space: O(1).
+*/
 class Solution {
     public double calculateTax(int[][] brackets, int income) {
 
