@@ -23,6 +23,17 @@ public class KthElementOfTwoArrays {
 
 
 
+/*
+NOTES & INTUITION (Merge step of merge sort, stop at k):
+- Two pointers like merging two sorted arrays, but don't build the merged array;
+  just count i and remember the last picked element.
+- After k picks, lastElement is the kth smallest (1-indexed).
+- Leftover loops handle when one array runs out before k picks.
+- k > n1 + n2 -> i < k -> returns -1.
+- Time: O(k) (worst O(n + m)), Space: O(1).
+- Note: expected O(log(min(n, m))) is via binary search on how many elements
+  to take from arr1 (partition like Median of Two Sorted Arrays).
+*/
 class Solution {
     public long kthElement(int k, int arr1[], int arr2[]) {
         // code here
