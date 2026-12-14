@@ -32,6 +32,15 @@ public class TheKthFactorOfN {
 }
 
 
+/*
+NOTES & INTUITION (Linear scan of divisors):
+- Iterate i = 1..n in ascending order, so factors come out already sorted;
+  count them and return the k-th one (`count+1 == k` check before incrementing).
+- Fewer than k factors -> return -1.
+- Faster idea: factors come in pairs (i, n/i), so scanning up to sqrt(n)
+  gives O(sqrt n) (careful with perfect squares).
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int kthFactor(int n, int k) {
         int count = 0;
