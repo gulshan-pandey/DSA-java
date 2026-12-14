@@ -15,6 +15,14 @@ public class FindPivotIndex {
 
 
 
+/*
+NOTES & INTUITION (total sum + running left sum):
+- right sum at i = total - left - nums[i], so no separate suffix array is needed.
+- Check left == right BEFORE adding nums[i] to left (the pivot itself is in neither side).
+- Scanning from i = 0 returns the LEFTMOST pivot; index 0 works when the rest sums to 0.
+- Method is named findMiddleIndex (LC 1991) - same logic as LC 724 Find Pivot Index.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int findMiddleIndex(int[] nums) {
 //         int sum = 0;
