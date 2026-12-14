@@ -23,6 +23,13 @@ public class contiguousArray {
 
 // BRUTE FORCE`
 
+/*
+NOTES & INTUITION (Brute force - all subarrays with counters):
+- Fix start, extend end, keep count0 / count1; whenever they are equal the
+  subarray [start..end] is balanced -> update maxLength.
+- Simple but TLE for n = 10^5.
+- Time: O(n^2), Space: O(1).
+*/
 class Solution {
     public int findMaxLength(int[] nums) {
         int maxLength = 0;
@@ -53,6 +60,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Prefix sum with 0 -> -1, HashMap of first index):
+- Treat 0 as -1 and 1 as +1. Equal 0s and 1s in a subarray <=> its sum is 0.
+- If the running sum at i equals the running sum at an earlier index j, then
+  (j..i] sums to 0 -> length i - j.
+- Store only the FIRST index of each sum (don't overwrite) -> longest length.
+- map.put(0, -1) handles balanced subarrays that start at index 0.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int findMaxLength(int[] nums) {
 //         Map<Integer,Integer> map = new HashMap<>();
