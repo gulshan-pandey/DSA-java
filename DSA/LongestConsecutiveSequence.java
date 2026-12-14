@@ -30,6 +30,16 @@ public class LongestConsecutiveSequence {
 
 // Naive approach
 
+/*
+NOTES & INTUITION (Sort + linear scan):
+- After sorting, a consecutive sequence becomes a contiguous run where
+  nums[i+1] == nums[i] + 1.
+- Duplicates (nums[i] == nums[i+1]) are skipped with `continue` so they don't
+  break the streak; any other gap resets count to 1.
+- max starts at 1 so a single element / all-gaps array returns 1; empty -> 0.
+- Time: O(n log n) due to sort (violates the O(n) requirement), Space: O(1)
+  (sort is in place; mutates input).
+*/
 // class Solution {
 //     public int longestConsecutive(int[] nums) {
 //         if (nums.length == 0) return 0;
@@ -57,6 +67,16 @@ public class LongestConsecutiveSequence {
 // O(n) solution
 
 
+/*
+NOTES & INTUITION (HashSet + start-of-sequence check):
+- Put all numbers in a set for O(1) lookups (also removes duplicates).
+- Only start counting from a number `num` if (num - 1) is NOT in the set ->
+  num is the beginning of a sequence. Then walk num+1, num+2, ... while present.
+- Key trick: because we only expand from sequence starts, each number is
+  visited by the inner while-loop at most once overall -> O(n) total.
+- Iterate over `set` (not nums) so duplicates don't redo work.
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public int longestConsecutive(int[] nums) {
         if (nums.length == 0) return 0;
