@@ -45,6 +45,16 @@ public class AsteroidCollision {
 
 // SIMPLEST APPROACH
 
+/*
+NOTES & INTUITION (Stack, sum of top + incoming):
+- Stack holds survivors so far. A collision only happens when top > 0 (moving right)
+  and incoming ast < 0 (moving left). (-, +) never collide.
+- Compare by sum: top + ast > 0 -> top wins, incoming destroyed (ast = 0);
+  < 0 -> top destroyed (pop) and keep checking deeper; == 0 -> both destroyed.
+- ast = 0 acts as a "destroyed" flag that also stops the while loop.
+- Build answer by popping into the array from the back to keep original order.
+- Time: O(n) (each asteroid pushed/popped once), Space: O(n).
+*/
 // class Solution {
 //     public int[] asteroidCollision(int[] asteroids) {
 //         Stack<Integer> stack = new Stack<>();
@@ -81,6 +91,14 @@ public class AsteroidCollision {
 
 
 
+/*
+NOTES & INTUITION (Stack, compare absolute sizes):
+- Same idea as above but compares Math.abs(nums[i]) vs Math.abs(stack.peek()).
+- Incoming bigger -> pop and keep colliding; top bigger -> nums[i] = 0 (destroyed);
+  equal -> pop AND nums[i] = 0.
+- Modifies the input array (sets destroyed asteroid to 0) - side effect on input.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[] asteroidCollision(int[] nums ){
 //         var stack = new Stack<Integer>();
@@ -116,6 +134,15 @@ public class AsteroidCollision {
 
 
 
+/*
+NOTES & INTUITION (Stack, compact condition version):
+- While loop pops every right-moving top that is strictly SMALLER than |ast|.
+- After that, push ast if: stack empty, or ast moves right, or top moves left
+  (no collision possible).
+- Else if top == -ast -> equal sizes, both explode (pop, don't push).
+- Remaining else case (top bigger) -> ast simply dies, nothing to do.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[] asteroidCollision(int[] asteroids) {
 //         Stack<Integer> stack = new Stack<>();
