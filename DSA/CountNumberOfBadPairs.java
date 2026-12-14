@@ -51,6 +51,16 @@ public class CountNumberOfBadPairs {
 //total number of pairs =n*((n-1)/2)
 //we need to find the good pairs then substract with total number ot pairs
 //
+/*
+NOTES & INTUITION (Complement counting + HashMap of nums[i] - i):
+- Good pair: j - i == nums[j] - nums[i]  <=>  nums[i] - i == nums[j] - j.
+  So group indices by key diff = nums[i] - i.
+- Bad = total pairs - good pairs; total = n*(n-1)/2 (cast to long first!).
+- While scanning, each index pairs as "good" with every earlier index of the
+  same diff -> goodpair += map.get(diff), then increment that diff's count.
+- Use long for counts: n up to 1e5 -> ~5e9 pairs overflows int.
+- Time: O(n), Space: O(n).
+*/
 //class Solution {
 //    public long countBadPairs(int[] nums) {
 //        Map<Integer, Integer> map = new HashMap<>();
