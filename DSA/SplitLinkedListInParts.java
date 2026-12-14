@@ -48,6 +48,16 @@ public class SplitLinkedListInParts {
 
 
  
+/*
+NOTES & INTUITION (Count length, then cut into size/k (+1) parts):
+- base = size / k nodes per part; the first size % k parts get 1 extra node
+  (so earlier parts are >= later parts). (APPROACH step 2 above wording is
+  loose - it's base + 1 for the first `mod` parts, not base + mod.)
+- For each part: store current head, walk partSize-1 nodes, then cut by
+  saving next, setting tail.next = null, and moving on.
+- If k > size, temp1 becomes null -> remaining arr[i] stay null (empty parts).
+- Time: O(n + k), Space: O(k) for the result array (nodes reused, no copies).
+*/
 //  class Solution {
 //     public ListNode[] splitListToParts(ListNode head, int k) {
         
