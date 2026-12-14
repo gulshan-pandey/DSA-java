@@ -27,6 +27,16 @@ public class MaximumAverageSubarrayI {
 
 
 
+/*
+NOTES & INTUITION (Fixed-size sliding window):
+- Sum the first k elements, then slide: add nums[r], drop nums[l] (l = r - k),
+  so each window sum is O(1) to update.
+- Max average = max sum / k (k is constant), so dividing every step is
+  optional - could track max sum and divide once at the end.
+- Cast to double before dividing ((double) sum / k) to avoid integer division.
+- int sum is safe here (|nums[i]| <= 1e4, n <= 1e5 -> <= 1e9).
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
         int sum =0;
@@ -54,6 +64,14 @@ class Solution {
 
 // Using java 8
 
+/*
+NOTES & INTUITION (Java 8 stream for first window + sliding):
+- Arrays.stream(nums).limit(k).reduce(...) sums the first k elements.
+- Slide with sum += nums[i] - nums[i - k], track max SUM, divide by k once
+  at the end (cleaner than dividing each step).
+- Needs `import java.util.Arrays`.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public double findMaxAverage(int[] nums, int k) {
 //         double sum = Arrays.stream(nums)
