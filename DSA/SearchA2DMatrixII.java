@@ -22,6 +22,13 @@ public class SearchA2DMatrixII {
 }
 
 
+/*
+NOTES & INTUITION (Brute force - scan every cell):
+- Ignores the sorted property completely; just checks each m[i][j] == target.
+- Works for jagged rows too since it uses m[i].length.
+- Good baseline only; interviewer expects using the sorted rows/cols.
+- Time: O(m*n), Space: O(1).
+*/
 //Bruete force
 
 // class Solution {
@@ -39,6 +46,14 @@ public class SearchA2DMatrixII {
 
 
 
+/*
+NOTES & INTUITION (Binary search on each row):
+- Every row is sorted ascending -> run a normal binary search on each row.
+- Return true as soon as any row finds it; otherwise false after all rows.
+- Uses only the row-sorted property (column sorting is wasted).
+- Small improvement idea: skip a row if target < row[0] or target > row[last].
+- Time: O(m * log n), Space: O(1).
+*/
 // efficient binary search    O(m*log(n))
 
 // class Solution {
@@ -74,6 +89,16 @@ public class SearchA2DMatrixII {
 
 
 
+/*
+NOTES & INTUITION (Staircase search from top-right corner):
+- Start at top-right: it's the max of its row and the min of its column.
+- If value < target -> whole current row (to the left) is smaller -> row++.
+- If value > target -> whole current column (below) is bigger -> col--.
+- Each step eliminates one row or one column, like walking down a staircase.
+- (Bottom-left corner works the same way with mirrored moves.)
+- Guards null / empty matrix / empty row before reading m[0].length.
+- Time: O(m + n), Space: O(1).
+*/
 // Most optimized  O(m+n)
 
 
