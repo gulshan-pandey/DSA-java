@@ -29,6 +29,15 @@ public class AlternatePositiveAndNegativeNumbers {
 
 
 
+/*
+NOTES & INTUITION (split into pos / neg lists, then merge alternately):
+- Collect positives (0 counts as positive) and negatives separately in their
+  original order -> relative order is preserved automatically.
+- Refill arr: each while-iteration writes one positive (if left) then one negative
+  (if left). When one list runs out, the other one just keeps filling the rest.
+- Result always starts with a positive if any exists.
+- Time: O(n), Space: O(n) for the two extra lists.
+*/
 class Solution {
     void rearrange(ArrayList<Integer> arr) {
         List<Integer> pos = new ArrayList<>(), neg = new ArrayList<>();
