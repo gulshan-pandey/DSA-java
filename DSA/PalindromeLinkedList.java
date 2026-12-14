@@ -39,6 +39,15 @@ public class PalindromeLinkedList {
 // Brute force   --> by revesing the LL and comparing with the original LL
 
 
+/*
+NOTES & INTUITION (brute force - reversed copy):
+- A list is a palindrome iff it equals its own reverse.
+- Make a full copy (dummy node trick), reverse the copy, then compare node by node
+  with the original.
+- 0 or 1 node -> true immediately.
+- (Another brute force: push all values to a stack / ArrayList and compare.)
+- Time: O(n), Space: O(n) for the copy.
+*/
 // class Solution {
 //     public boolean isPalindrome(ListNode head) {
 //         // If list is empty or has single node, it's a palindrome
@@ -95,6 +104,17 @@ public class PalindromeLinkedList {
 
 
  
+/*
+NOTES & INTUITION (middle via slow/fast + reverse second half - optimal):
+- slow/fast pointers: when fast reaches the end, slow is at the middle
+  (2nd middle for even length).
+- Reverse from mid to end, then compare from both ends: head..  vs  reversed..
+- Loop on `last != null`: the reversed half is the shorter/equal one. For odd length
+  the first half still points to the middle node, so the middle compares with itself.
+- Gotchas: input list is modified (second half stays reversed - restore it if needed);
+  the println calls are debug only.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean isPalindrome(ListNode head) {
 //         if(head==null) return true;
@@ -149,6 +169,14 @@ public class PalindromeLinkedList {
 
 
 
+/*
+NOTES & INTUITION (same optimal idea, compact version):
+- Find middle with slow/fast inline, reverse from slow, compare while both
+  pointers are non-null.
+- Empty list: slow = null, reverse(null) = null -> loop skipped -> true.
+- Moves `head` itself while comparing (fine, it's a local copy of the reference).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
     
 //     public boolean isPalindrome(ListNode head) {
