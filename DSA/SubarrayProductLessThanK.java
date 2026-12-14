@@ -28,6 +28,18 @@ public class SubarrayProductLessThanK {
 
 
 
+/*
+NOTES & INTUITION (Sliding window on product):
+- All nums are positive, so extending the window only grows the product and
+  shrinking only reduces it -> classic variable-size sliding window.
+- Expand r, multiply; while product >= k, divide out nums[l] and l++.
+- count += r - l + 1: number of valid subarrays ENDING at r
+  ([l..r], [l+1..r], ..., [r..r]).
+- k <= 1 -> return 0 (product of positives is always >= 1); also keeps the
+  while loop from running l past r.
+- No overflow: mul < k <= 1e6 before multiplying by nums[r] <= 1000.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int numSubarrayProductLessThanK(int[] nums, int k) {
 
