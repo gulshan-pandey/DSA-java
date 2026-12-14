@@ -24,6 +24,13 @@ public class  MajorityElement {
 
 
 
+/*
+NOTES & INTUITION (Sorting, pick middle):
+- Majority element appears > n/2 times, so after sorting it must cover the
+  middle index n/2 whatever its position in the array.
+- Relies on the guarantee that a majority element exists.
+- Time: O(n log n), Space: O(1) extra (mutates input; sort may use O(log n)).
+*/
 // class Solution {                              //  sorting    ---->   nlogn --- O(1)
 //     public int majorityElement(int[] nums) {
 //         Arrays.sort(nums);
@@ -34,6 +41,14 @@ public class  MajorityElement {
 
 
 
+/*
+NOTES & INTUITION (HashMap counting with early return):
+- Count frequencies; the moment some count exceeds n/2, return that element.
+- Early exit means we may not scan the whole array.
+- -1 is unreachable given the "majority always exists" guarantee.
+- Note: the inline comment says nlogn, but a HashMap gives O(n) average time
+  and O(n) space.
+*/
 // class Solution {                   //    hashmap  ----> nlongn --- nlogn
 //     public int majorityElement(int[] nums) {
 //         var map = new HashMap<Integer, Integer>();
@@ -52,6 +67,17 @@ public class  MajorityElement {
 
 // O(n) time and O(1) space
 
+/*
+NOTES & INTUITION (Boyer-Moore voting):
+- Think of it as pairing off: every non-majority element can cancel at most one
+  majority element, and majority has > n/2 votes, so it survives as `num`.
+- Same value -> count++, different -> count--; when count hits 0, the current
+  element becomes the new candidate with count = 1.
+- `count>0` check is always true here (count is reset to 1 right after it
+  hits 0), so this is equivalent to the generalized version below.
+- Only valid because majority is guaranteed; otherwise a 2nd pass must verify.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int majorityElement(int[] nums) {
         int num =nums[0];
@@ -71,6 +97,14 @@ class Solution {
 
 //generalized way of moore's vote algorithm
 
+/*
+NOTES & INTUITION (Boyer-Moore voting, clean form):
+- if nums[i] == candidate -> count++, else count--; at count == 0 switch the
+  candidate to nums[i] and reset count to 1.
+- Simpler condition than the version above, same behaviour.
+- Edge: single element array -> returns nums[0].
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int majorityElement(int[] nums) {
 //         int num = nums[0];
