@@ -58,6 +58,18 @@ public class DesignCircularQueue {
 // naieve soltion is to use array and keep track of front and rear pointer, and loop into the array in almost every operation, but that will be O(n) time complexity for every operation, we can do better than that by using linked list and keep track of front and rear pointer, and loop into the linked list in almost every operation, but that will be O(n) time complexity for every operation, we can do better than that by using circular linked list and keep track of front and rear pointer, and loop into the circular linked list in almost every operation, but that will be O(1) time complexity for every operation.
 
 
+/*
+NOTES & INTUITION (Array ring buffer, -1 as "empty slot" marker):
+- front/rear indices move forward with (idx + 1) % n -> wraps to the start,
+  reusing the space freed by deQueue.
+- front == -1 means empty; on first insert front = rear = 0; when the last
+  element is removed (front == rear) both reset to -1.
+- Empty/full is detected by scanning the array for -1 slots - works only
+  because values are guaranteed in [0, 1000] (never -1).
+- Caveat: these scans make enQueue/deQueue/isEmpty/isFull O(k); a size
+  counter (next version) makes everything O(1).
+- Time: O(k) for enQueue/deQueue/isEmpty/isFull, O(1) Front/Rear; Space: O(k).
+*/
 class MyCircularQueue {
     int[] queue;
     int front =-1;
@@ -159,6 +171,14 @@ class MyCircularQueue {
 
 
 
+/*
+NOTES & INTUITION (Array ring buffer + size counter):
+- size == 0 -> empty, size == n -> full; no array scans, no sentinel values.
+- enQueue: first element sets front = rear = 0, otherwise rear = (rear+1) % n.
+- deQueue: if it was the only element reset both to -1, else
+  front = (front+1) % n. Old values are just left in the array (overwritten later).
+- Time: O(1) for every operation, Space: O(k).
+*/
 // class MyCircularQueue {
 //     int[] queue;
 //     int front = -1;
@@ -227,6 +247,15 @@ class MyCircularQueue {
 
 
 // one another simplest approach, and redable as well
+/*
+NOTES & INTUITION (Ring buffer with front = 0, rear = -1, len):
+- Starting rear at -1 means the first enQueue lands at index 0 with the same
+  formula rear = (rear + 1) % len - no special "first element" case.
+- deQueue just moves front forward; no reset needed because emptiness is
+  tracked only by len (front/rear can be anywhere when empty).
+- Front/Rear check isEmpty() first -> return -1 when empty.
+- Time: O(1) per operation, Space: O(k).
+*/
 
 
 
@@ -267,6 +296,17 @@ class MyCircularQueue {
 
 
 // Linked List solution
+/*
+NOTES & INTUITION (Circular singly linked list + size/capacity):
+- Node helper class: just val + next.
+- Keep front and rear; rear.next always points back to front (circular).
+- enQueue: append after rear, new node's next = front, move rear.
+- deQueue: move front forward and re-link rear.next = front; if only one
+  node, set both to null.
+- size vs capacity gives O(1) isEmpty/isFull. Extra memory per node for
+  `next` compared to the array version, but no fixed array.
+- Time: O(1) per operation, Space: O(k).
+*/
 
 
 // class Node {
