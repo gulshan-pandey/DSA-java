@@ -26,6 +26,12 @@ public class FindTheIndexOfTheFirstOccurrenceInString {
 
 
 
+/*
+NOTES & INTUITION (built-in indexOf):
+- String.indexOf(needle) already returns the first index or -1.
+- Fine for LeetCode but interviewers usually want the manual version below.
+- Time: O(n*m) worst case (naive search internally), Space: O(1).
+*/
 // class Solution {
 //     public int strStr(String haystack, String needle) {
 //         return haystack.indexOf(needle);
@@ -34,6 +40,14 @@ public class FindTheIndexOfTheFirstOccurrenceInString {
 
 
 
+/*
+NOTES & INTUITION (brute force sliding comparison):
+- Try every start i where needle still fits: i <= n - m (avoids index out of bounds).
+- Inner loop compares char by char and breaks on first mismatch.
+- `j` is declared outside the inner loop so we can check j == needle.length() -> full match.
+- Edge cases: empty needle -> 0, haystack shorter than needle -> -1.
+- Time: O((n-m+1)*m) worst case, Space: O(1). (KMP would make it O(n+m).)
+*/
  class Solution {
     public static int strStr(String haystack, String needle) {
         if (needle == null || needle.isEmpty()) {
