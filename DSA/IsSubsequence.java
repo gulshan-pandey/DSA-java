@@ -24,6 +24,15 @@ public class IsSubsequence {
 
 
 
+/*
+NOTES & INTUITION (For each char of s, scan forward in t):
+- `i` is a shared pointer into t that only moves forward, so order is preserved.
+- For each ch of s, advance i until t[i] == ch, then len-- and stop (break).
+- `len` counts chars of s still unmatched; len == 0 -> every char matched in order.
+- If a char is never found, i hits the end and later chars can't match -> len > 0 -> false.
+- s empty -> len = 0 -> true.
+- Time: O(n + m) (i moves over t once), Space: O(n) for toCharArray.
+*/
 class Solution {
     public boolean isSubsequence(String s, String t) {
         int len = s.length();
@@ -46,6 +55,14 @@ class Solution {
 
 // straight forward code
 
+/*
+NOTES & INTUITION (Two pointers):
+- si over s, ti over t. ti always moves; si moves only on a match.
+- Greedy: matching the earliest possible char in t never hurts later matches.
+- Answer: si reached s.length() -> all chars of s found in order.
+- Time: O(m) where m = t.length(), Space: O(1).
+- Follow-up (many s queries): store index lists per char of t + binary search.
+*/
 // class Solution {
 //     public boolean isSubsequence(String s, String t) {
 //         int si=0;
