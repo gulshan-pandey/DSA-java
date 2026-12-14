@@ -39,6 +39,15 @@ public class LemonadeChange {
 
 //greedy approach
 
+/*
+NOTES & INTUITION (Greedy, count $5 and $10 bills):
+- Only $5 and $10 are useful as change ($20 is never given back), so track counts.
+- $10 -> need one $5. $20 -> prefer $10 + $5 (save $5s, they are more flexible),
+  else three $5s. Anything else -> false.
+- Combined conditions in one if-else chain: e.g. a $10 with no $5 falls through
+  to the final `else return false`.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean lemonadeChange(int[] bills) {
         
@@ -70,6 +79,14 @@ public class LemonadeChange {
 
 
 
+/*
+NOTES & INTUITION (Same greedy, nested by bill type):
+- Branch on the bill first (5 / 10 / else 20), then check available change inside.
+- Key greedy choice for $20: use $10 + $5 before 5+5+5, because $5 is needed
+  for both $10 and $20 customers while $10 only helps $20 ones.
+- Same logic as above, just clearer structure.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public boolean lemonadeChange(int[] bills) {
      int five = 0,ten = 0;
