@@ -40,6 +40,16 @@ public class MaxNumberOfKSumPairs {
 
 // Naive approach 
 
+/*
+NOTES & INTUITION (HashMap of unmatched numbers - "two sum" style):
+- map holds numbers seen so far that are still waiting for a partner
+  (value -> how many copies are unpaired).
+- For nums[i], if (k - nums[i]) is waiting -> form a pair, count++, consume one
+  copy (remove key at 0 so containsKey stays accurate), and `continue` so the
+  current number is NOT added (it was used).
+- Otherwise add nums[i] as unmatched.
+- `sum` is unused. Despite the "Naive" label this is O(n) time, O(n) space.
+*/
 // class Solution {
 //     public int maxOperations(int[] nums, int k) {
         
@@ -65,6 +75,15 @@ public class MaxNumberOfKSumPairs {
 
 
 
+/*
+NOTES & INTUITION (HashMap, cleaner version):
+- Same idea: getOrDefault(k - num, 0) > 0 means a partner is available ->
+  pair them and decrement; else store num as unmatched.
+- No need to remove zero-count keys because the check is "> 0", not
+  containsKey.
+- Works for k - num == num too (needs a previous copy of num in the map).
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int maxOperations(int[] nums, int k) {
 //         var map = new HashMap<Integer, Integer>();
@@ -102,6 +121,17 @@ public class MaxNumberOfKSumPairs {
  */
 
 
+/*
+NOTES & INTUITION (Sort + two pointers):
+- In sorted order, the smallest and largest are the only candidates to fix:
+  sum too small -> only l++ can increase it; too big -> only r-- can decrease
+  it; equal -> greedily pair them (pairing them never hurts the answer).
+- Caveat: the three checks are separate `if`s (not else-if), so after a match
+  the next checks run with the new l/r without re-checking l < r. It still
+  works because count++ only happens after the while(l<r) check, and indices
+  stay in bounds - but if / else if / else is cleaner.
+- Time: O(n log n), Space: O(1) extra (sort mutates input).
+*/
 class Solution {
     public int maxOperations(int[] nums, int k) {
         int count =0;
