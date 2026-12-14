@@ -55,6 +55,14 @@ public class DeleteNodeInLinkedList {
  */
 
 
+/*
+NOTES & INTUITION (Copy next value, skip next node):
+- No access to head/previous node, so we can't unlink `node` itself.
+- Instead make `node` look like its next node (copy val), then unlink the
+  next node: node.next = node.next.next.
+- Works only because the node is guaranteed NOT to be the tail.
+- Time: O(1), Space: O(1).
+*/
 // class Solution {
 //     public void deleteNode(ListNode node) {
 //         node.val = node.next.val;
