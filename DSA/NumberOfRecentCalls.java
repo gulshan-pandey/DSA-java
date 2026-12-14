@@ -36,6 +36,16 @@ public class NumberOfRecentCalls {
 }
 
 
+/*
+NOTES & INTUITION (sliding time window with a queue):
+- Keep only the pings inside [t-3000, t]. Since t is strictly increasing, the oldest
+  ping is always at the head -> pop from the head while head < t-3000.
+- Answer = queue size after cleanup (includes the new ping).
+- Uses PriorityQueue (min-heap): works since head = smallest = oldest, but add is
+  O(log n). A plain FIFO LinkedList/ArrayDeque is enough and O(1) (see below).
+- q.remove(q.peek()) removes by object; q.poll() is the simpler/cheaper equivalent.
+- Time: amortized O(1) per ping for FIFO (O(log n) with PQ), Space: O(3000) max window.
+*/
 class RecentCounter {
  Queue<Integer> q ;
     public RecentCounter() {
@@ -56,6 +66,14 @@ class RecentCounter {
 // Alternatively
 
 
+/*
+NOTES & INTUITION (plain FIFO queue - the standard solution):
+- Pings arrive in increasing order, so a normal queue is already sorted.
+- add t, then poll() all pings older than t-3000; size() is the answer.
+- Each ping is added once and polled at most once -> amortized O(1).
+- Note: would need `import java.util.LinkedList;` if uncommented.
+- Space: O(W), W = pings within any 3000 ms window.
+*/
 // class RecentCounter {
 //     private Queue<Integer> queue;
 
