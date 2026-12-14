@@ -36,6 +36,15 @@ public class InsertInterval {
 
 
 
+/*
+NOTES & INTUITION (Single pass, List<List<Integer>> + inserted flag):
+- Three cases per interval: ends before new start -> add as is;
+  starts after new end -> add merged new interval once (flag), then this one;
+  otherwise overlaps -> stretch nf = min, nl = max.
+- After the loop, if never inserted (new interval goes last) -> add it.
+- Converting List<List<Integer>> back to int[][] is extra boilerplate/boxing.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[][] insert(int[][] intervals, int[] newInterval) {
 
@@ -79,6 +88,14 @@ public class InsertInterval {
 
 
 
+/*
+NOTES & INTUITION (Same 3-case logic, List<int[]>):
+- Identical idea to the previous one, but stores int[] directly -> no boxing.
+- `found` flag ensures merged interval is added exactly once, before the first
+  interval that starts after it; leftover case handled after the loop.
+- ans.toArray(new int[ans.size()][]) converts the list to int[][] in one line.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[][] insert(int[][] intervals, int[] newInterval) {
 //         var ans = new ArrayList<int[]>();
@@ -118,6 +135,17 @@ public class InsertInterval {
 
 // Most optimal
 
+/*
+NOTES & INTUITION (Three while-loops: left / overlap / right):
+- Intervals are sorted & non-overlapping, so the answer is:
+  1) all intervals ending before new start (intervals[i][1] < arr[0]),
+  2) one merged interval: while intervals[i][0] <= arr[1] keep widening arr,
+  3) all remaining intervals.
+- `<=` in the overlap check merges touching intervals like [1,5] + [5,7].
+- Note: it mutates the input `arr` (newInterval) - fine for LeetCode.
+- Empty intervals -> just [arr].
+- Time: O(n), Space: O(n) for output.
+*/
 class Solution {
     public int[][] insert(int[][] intervals, int[] arr) {
         List<int[]> l = new ArrayList<>();
