@@ -31,6 +31,16 @@ public class JobSequencingProblem {
 
 
 
+/*
+NOTES & INTUITION (Greedy: highest profit first, latest free slot):
+- Sort jobs by profit descending. Each job takes 1 unit, so put it in the LATEST
+  free slot <= its deadline -> keeps earlier slots open for jobs with tighter deadlines.
+- ans[] = timeline of size maxDeadline+1 (slot 0 unused), -1 = free, else job index.
+- If no free slot found for a job, it's skipped.
+- `Job` class is provided by the GFG driver (not defined in this file).
+- Time: O(n log n + n * maxDeadline), Space: O(maxDeadline).
+- Faster: DSU (disjoint set) to find the latest free slot in ~O(1).
+*/
 // class Solution
 // {
 //     //Function to find the maximum profit and the number of jobs done.
@@ -72,6 +82,13 @@ public class JobSequencingProblem {
 
 // more optimized
 
+/*
+NOTES & INTUITION (Same greedy, boolean[] timeline):
+- Identical logic; boolean[] scheduled replaces the int[] + fill(-1) (we never
+  needed which job sits in a slot, only whether it's taken).
+- Saves the Arrays.fill pass and memory; complexity is the same.
+- Time: O(n log n + n * maxDeadline), Space: O(maxDeadline).
+*/
 // class Solution {
 //     // Function to find the maximum profit and the number of jobs done.
 //     int[] JobScheduling(Job arr[], int n) {
