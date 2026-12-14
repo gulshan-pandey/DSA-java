@@ -34,6 +34,16 @@ public class FindFirstAndLastPositionOfElementInSortedArray {
  */
 
 
+/*
+NOTES & INTUITION (Two binary searches - lower and upper bound):
+- One helper findOcc with a flag: on a match, record ans = mid and keep
+  searching LEFT (findStart) or RIGHT (end) instead of stopping.
+- The last recorded match is the first / last occurrence.
+- If target never matches, ans stays -1 -> [-1, -1]; empty array works
+  since high = -1 and the loop never runs.
+- mid = low + (high - low) / 2 avoids int overflow.
+- Time: O(log n) (2 searches), Space: O(1).
+*/
 class Solution {
     public int[] searchRange(int[] nums, int target) {
      
