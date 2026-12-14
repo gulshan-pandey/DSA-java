@@ -30,6 +30,15 @@ public class FindSmallestLetterGreaterThanTarget {
 
 
 
+/*
+NOTES & INTUITION (binary search for upper bound / ceiling strictly greater):
+- If target < letters[mid], mid is a candidate -> search left (high = mid-1);
+  else (letters[mid] <= target) the answer must be to the right (low = mid+1).
+- Equal goes RIGHT because we need strictly greater, so duplicates are skipped.
+- After the loop `low` = first index with letters[low] > target.
+- If no such letter, low == letters.length -> `low % letters.length` wraps to index 0.
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     public char nextGreatestLetter(char[] letters, char target) {
         int low = 0;
