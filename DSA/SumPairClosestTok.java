@@ -26,6 +26,17 @@ public class SumPairClosestTok {
 
 
 
+/*
+NOTES & INTUITION (Two pointers on sorted array):
+- left at start, right at end. sum < target -> need bigger -> left++,
+  else -> need smaller -> right--. Track the sum with the smallest |target - sum|.
+- Tie rule (max absolute difference): pointers only move inward, so the first
+  pair found is the widest; strict `<` keeps that earlier/wider pair on ties.
+- GOTCHA: closestSum starts at Integer.MAX_VALUE, so target - closestSum may
+  overflow for a negative target. If arr has < 2 elements it returns [0, 0]
+  (GfG expects an empty result).
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     int[] sumClosest(int[] arr, int target) {
         // code here
