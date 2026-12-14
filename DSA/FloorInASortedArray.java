@@ -24,6 +24,13 @@ public class FloorInASortedArray {
 
 
 
+/*
+NOTES & INTUITION (binary search, answer ends at r):
+- If arr[m] <= x, m could be the floor but a larger one may exist -> l = m+1; else r = m-1.
+- When the loop ends, r is the last index with arr[r] <= x (l crossed over it).
+- If every element > x, r becomes -1, which is exactly the required "no floor" answer.
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
 
     // Function to find floor of x
