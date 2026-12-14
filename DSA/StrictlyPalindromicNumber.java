@@ -33,6 +33,17 @@ public class StrictlyPalindromicNumber {
 
 
 
+/*
+NOTES & INTUITION (Simulate: convert to every base, check palindrome):
+- For each base b in [2, n-2]: build digits with n % b, n /= b, reverse,
+  then two-pointer palindrome check. Any failure -> false.
+- convert() appends digits as numbers, so a digit >= 10 becomes 2 chars;
+  could break the palindrome check for big bases, but it never matters here
+  because of the trick below.
+- Math trick: in base n-2, n = "12" for every n >= 5 (and n = 4 is "100" in
+  base 2), so the answer is ALWAYS false -> `return false;` is O(1).
+- Time (simulation): O(n * log n), Space: O(log n) per conversion.
+*/
 class Solution {
     public boolean isStrictlyPalindromic(int n) {
         for (int b = 2; b <= n - 2; b++) {
