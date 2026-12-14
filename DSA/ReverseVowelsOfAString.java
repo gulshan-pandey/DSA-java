@@ -34,6 +34,16 @@ public class ReverseVowelsOfAString {
 
 
 
+/*
+NOTES & INTUITION (two pointers skipping non-vowels):
+- Like reversing a string, but only vowel positions take part.
+- i moves right until a vowel, j moves left until a vowel, then swap and step
+  both inward. `i < j` inside the inner whiles stops them crossing.
+- If they meet (i == j) the swap is with itself -> harmless.
+- isVovel uses "aeiouAEIOU".indexOf(ch) -> handles both cases.
+- Strings are immutable -> work on a char[] and build a new String.
+- Time: O(n), Space: O(n) for the char array.
+*/
 class Solution {
     public String reverseVowels(String s) {
         var arr = s.toCharArray();
