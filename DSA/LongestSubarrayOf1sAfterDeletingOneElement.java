@@ -36,6 +36,15 @@ public class LongestSubarrayOf1sAfterDeletingOneElement {
 
 
 
+/*
+NOTES & INTUITION (Sliding window with at most one zero, counting ones):
+- Reframe: longest window containing at most ONE zero; deleting that zero (or
+  any element if there is none) leaves (windowLen - 1) ones.
+- zeros in window = (r - l + 1) - ones; shrink while that is > 1.
+- Answer uses r - l (= windowLen - 1) because exactly one element must be
+  deleted -> all-ones array [1,1,1] correctly gives 2, all zeros gives 0.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int longestSubarray(int[] nums) {
         int ones =0;
@@ -62,6 +71,14 @@ class Solution {
 // MOre Optimised
 
 
+/*
+NOTES & INTUITION (Sliding window counting zeros directly):
+- Same idea, but track zeroCount explicitly: while zeroCount > 1, move i and
+  decrement when nums[i] was 0.
+- result = j - i (window length minus the one deleted element).
+- Not asymptotically better than the version above - just a more direct
+  condition. Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int longestSubarray(int[] nums) {
 
