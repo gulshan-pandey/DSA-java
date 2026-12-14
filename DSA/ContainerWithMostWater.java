@@ -34,6 +34,15 @@ public class ContainerWithMostWater {
  *  in the end return that maximum value
  */
 
+/*
+NOTES & INTUITION (Two pointers from both ends, move the shorter wall):
+- Area = min(h[l], h[r]) * (r - l). Start with the widest container.
+- Moving the TALLER wall inward can never help: width shrinks and the height is
+  still capped by the shorter wall. So the shorter wall is useless now -> move it.
+- In this version, the shorter side's height IS the min, so area = h[short] * gap.
+- On a tie (<=) moving either side is fine.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int maxArea(int[] h) {
         int max =0;
@@ -58,6 +67,13 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same two pointers, compact form):
+- Compute area with Math.min(height[left], height[right]) every step, then move
+  the pointer with the smaller height (right moves on ties).
+- Brute force (all pairs) would be O(n^2).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int maxArea(int[] height) {
 //         int maxArea = 0;
