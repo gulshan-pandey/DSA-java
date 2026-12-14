@@ -35,6 +35,17 @@ public class KokoEatingBananas {
 
 // similar to https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/
 
+/*
+NOTES & INTUITION (Binary search on answer k):
+- Hours needed is monotonic: bigger speed k -> fewer hours. So search k in
+  [1, max(pile)] for the smallest k with hours <= h.
+- canBe(mid) true -> try smaller (high = mid-1), else low = mid+1; `low` ends at
+  the first feasible k.
+- ceil(pile/mid) via integer trick (pile + mid - 1) / mid, no doubles.
+- Early return when total > h avoids extra work and int overflow of total.
+- Note: low = min(low, i) is a no-op (low starts at 1, piles >= 1).
+- Time: O(n log maxPile), Space: O(1).
+*/
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
 
