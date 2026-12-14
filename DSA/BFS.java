@@ -1,5 +1,25 @@
 package DSA;
 /*
+NOTES & INTUITION (BFS template 1 - tree, no visited set; see pseudo-code below):
+- BFS explores level by level using a Queue (FIFO), so the first time the target
+  is reached, `step` = shortest path length (in an unweighted graph/tree).
+- `size = queue.size()` freezes the current level count; after processing that
+  many nodes, step++ moves to the next level.
+- Works without visited only when there are NO cycles (pure tree); otherwise nodes
+  get re-enqueued forever.
+- Note: in real Java use queue.poll() at the start of the loop (pseudo-code removes
+  the node at the end, same effect).
+- Time: O(V + E), Space: O(w) where w = max width of a level.
+*/
+/*
+NOTES & INTUITION (BFS template 2 - graph with visited set; see pseudo-code below):
+- Add a Set<Node> visited to avoid revisiting nodes when the graph has cycles.
+- Mark a node visited WHEN IT IS ENQUEUED (not when dequeued) so the same node
+  is never added to the queue twice.
+- Same level-by-level step counting; return -1 if the target is unreachable.
+- Time: O(V + E), Space: O(V) for queue + visited.
+*/
+/*
 
 class BFS{
     
