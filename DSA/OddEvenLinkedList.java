@@ -31,6 +31,14 @@ public class OddEvenLinkedList {
 //Brute force
 
 
+/*
+NOTES & INTUITION (brute force - copy values, then rewrite):
+- Walk odd positions (head, jump by 2) and store values, then even positions
+  (head.next, jump by 2) and store values -> list = [odds..., evens...].
+- Overwrite the node values in order with this list (links never change).
+- Changes data, not links; violates the O(1) extra space requirement.
+- Time: O(n), Space: O(n) for the ArrayList.
+*/
 // class Solution {
 //     public ListNode oddEvenList(ListNode head) {
 //         if (head == null || head.next == null) return head;
@@ -81,6 +89,18 @@ public class OddEvenLinkedList {
    4 add the odd's next to the even at the last
   */
 
+/*
+NOTES & INTUITION (two pointers odd/even, relink in place - optimal):
+- odd starts at node 1, even at node 2; save evenstart = head of the even chain.
+- Each step: odd.next = even.next (skip the even node), even.next = even.next.next
+  (skip the odd node), then advance both. Order of these lines matters.
+- Loop condition `even != null && even.next != null` covers both odd/even lengths,
+  and guarantees odd ends on the LAST odd node.
+- Finally attach the even chain after the odd chain: odd.next = evenstart.
+- head == null check happens after `odd = head` - fine, but head.next would NPE if
+  the check were missing.
+- Time: O(n), Space: O(1).
+*/
 //   class Solution {
 //    public ListNode oddEvenList(ListNode head) {
 //        ListNode odd = head;
@@ -111,6 +131,16 @@ public class OddEvenLinkedList {
 
 
 
+/*
+NOTES & INTUITION (two dummy heads, distribute nodes alternately):
+- Dummy `odd` and `even` heads + tails (tempo, tempe); walk the list once and append
+  nodes alternately: first to the odd tail, next to the even tail.
+- `if(temp == null) break` handles odd-length lists (no even node left);
+  tempe.next = temp (null) there also terminates the even chain.
+- Join: odd tail -> first real even node; return odd.next (skip dummy).
+- Dummy nodes remove all null/edge-case checks (empty list works too).
+- Time: O(n), Space: O(1) (only 2 dummy nodes).
+*/
 // class Solution {
 //   public ListNode oddEvenList(ListNode head) {
 //       ListNode odd = new ListNode(0);
