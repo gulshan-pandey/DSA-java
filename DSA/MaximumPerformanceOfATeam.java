@@ -57,6 +57,17 @@ we ensure we don't miss the optimal combination.
 */
 
 
+/*
+NOTES & INTUITION (sort by efficiency desc + min-heap of speeds):
+- Fix each engineer as the "minimum efficiency" of the team. Sorting desc means
+  everyone processed before p has efficiency >= p[0], so p[0] is the team min.
+- Given that min, we want the largest sum of at most k speeds -> keep a min-heap
+  of size k; when it overflows, poll the slowest and subtract it from speedSum.
+- "At most k": teams smaller than k are also evaluated (heap size < k early on).
+- Use long for speedSum and product (overflow); take % MOD only at the very end,
+  since we must compare real values, not modded ones.
+- Time: O(n log n) sort + O(n log k) heap, Space: O(n) for pairs + O(k) heap.
+*/
 class Solution {
     public int maxPerformance(int n, int[] s, int[] e, int k) {
         
