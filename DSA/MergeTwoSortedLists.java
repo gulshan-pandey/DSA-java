@@ -51,6 +51,15 @@ public class MergeTwoSortedLists {
  * }
  */
 
+/*
+NOTES & INTUITION (iterative, head/tail without dummy node):
+- If either list is empty, return the other.
+- Pick the smaller first node as head (and tail), then repeatedly attach the
+  smaller of a/b to tail.next and advance - relinks existing nodes, no new nodes.
+- When one list runs out, attach the remainder of the other in O(1) (already sorted).
+- Without a dummy node you need the special "pick head" block before the loop.
+- Time: O(n + m), Space: O(1).
+*/
 // class Solution {
 //     public ListNode mergeTwoLists(ListNode a, ListNode b) {
 //         //if one of the ll is empty
@@ -93,6 +102,15 @@ public class MergeTwoSortedLists {
 
 
 
+/*
+NOTES & INTUITION (iterative with dummy node):
+- Dummy node (temp = new ListNode(0)) removes the special case of choosing the
+  head; returnhead keeps a reference to it so the answer is returnhead.next.
+- Attach the smaller node, advance that list, move temp forward.
+- After the loop, at most one list is non-empty -> link it directly.
+- Handles empty inputs naturally (returns dummy.next = the other list or null).
+- Time: O(n + m), Space: O(1).
+*/
 // class Solution {
 //     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
 //         ListNode temp = new ListNode(0);                // 0 is the dummy node
@@ -120,6 +138,14 @@ public class MergeTwoSortedLists {
 
 
 
+/*
+NOTES & INTUITION (recursive):
+- Base cases: one list empty -> return the other.
+- The smaller head becomes the result; its next = merge of the rest (recursion
+  solves the smaller subproblem).
+- Very short and clean, but each node adds a stack frame.
+- Time: O(n + m), Space: O(n + m) recursion stack (can overflow for huge lists).
+*/
 // class Solution {                    // recursive way
 //     public ListNode mergeTwoLists(ListNode a, ListNode b) {
 //         if (a == null)
