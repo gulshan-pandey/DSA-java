@@ -36,6 +36,16 @@ public class MaximumUnitsOnATruck {
 // O(log(n))
 
 
+/*
+NOTES & INTUITION (greedy: sort by units per box desc, add box by box):
+- Every box costs 1 slot of truckSize, so greedily fill with the boxes that carry
+  the most units first (exchange argument: swapping in a higher-unit box never hurts).
+- Sorts by b[1] vs a[1] (descending units), then adds one box at a time.
+- Two breaks: inner break stops the box loop, outer break stops the type loop.
+- Note: the "O(log(n))" label above is wrong -> sorting is O(n log n), and the
+  inner per-box loop adds O(truckSize) more. Time: O(n log n + truckSize), Space: O(1)
+  (ignoring sort's internal space).
+*/
 // class Solution {
 //     public int maximumUnits(int[][] boxTypes, int truckSize) {
 //          Arrays.sort(boxTypes, new Comparator<int[]>() {
@@ -68,6 +78,14 @@ public class MaximumUnitsOnATruck {
 // O(log(n))
 
 
+/*
+NOTES & INTUITION (greedy sort, take whole chunks with min):
+- Same greedy as above (highest units per box first), but instead of adding boxes
+  one at a time, take boxesToTake = min(available, remaining capacity) in one step.
+- Removes the per-box inner loop -> faster when box counts are large.
+- Note: the "O(log(n))" label is wrong -> Time: O(n log n) for the sort, Space: O(1)
+  extra (ignoring sort's internal space).
+*/
 // class Solution {
 //     public int maximumUnits(int[][] boxTypes, int truckSize) {
 
@@ -98,6 +116,15 @@ public class MaximumUnitsOnATruck {
 // Counting sort(O(n)) approach   most optimized
 
 
+/*
+NOTES & INTUITION (counting sort / bucket by units per box):
+- Constraint: unitsPerBox <= 1000, so use an array of 1001 buckets where
+  unitCount[u] = total number of boxes that have u units each (+= merges same-u types).
+- Walk buckets from 1000 down to 0 = same greedy order as sorting desc, no sort needed.
+- num = min(truckSize, unitCount[i]); add num * i units; stop when truck is full.
+- Skips empty buckets with continue.
+- Time: O(n + 1000) = O(n), Space: O(1000) = O(1) fixed-size buckets.
+*/
 class Solution {
     public int maximumUnits(int[][] boxTypes, int truckSize) {
         int[] unitCount = new int[1001];
