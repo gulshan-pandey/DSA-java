@@ -22,6 +22,12 @@ public class SubarraySumsDivisiblebyK {
 
 
 
+/*
+NOTES & INTUITION (Brute force - every subarray sum):
+- Fix i, extend j with a running sum, count when sum % k == 0.
+- Negative sums are fine here: e.g. -5 % 5 == 0 in Java.
+- Time: O(n^2) -> TLE for n = 3*10^4, Space: O(1).
+*/
 // class Solution {             // brute force --- exceeds time
 //     public int subarraysDivByK(int[] nums, int k) {
 //         int count=0;
@@ -46,6 +52,16 @@ public class SubarraySumsDivisiblebyK {
 
 
 
+/*
+NOTES & INTUITION (Prefix sum remainders + HashMap of frequencies):
+- (prefix[j] - prefix[i]) % k == 0  <=>  prefix[j] % k == prefix[i] % k.
+  So two prefixes with the same remainder form a divisible subarray.
+- map.put(0, 1): empty prefix, so prefixes already divisible by k count.
+- Java % can be negative (-2 % 5 == -2) -> add k to normalize to [0, k-1];
+  otherwise -2 and 3 would wrongly be treated as different remainders.
+- Since keys are 0..k-1, an int[k] array can replace the HashMap.
+- Time: O(n), Space: O(k).
+*/
 // class Solution {                     // optimized
 //     public int subarraysDivByK(int[] nums, int k) {
         
