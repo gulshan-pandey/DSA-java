@@ -25,6 +25,18 @@ public class ReverseLinkedListII {
 
 
 
+/*
+NOTES & INTUITION (dummy + reverse the sublist in place):
+- Dummy node so left == 1 (reversing from the head) needs no special case.
+- Walk prev to the node just BEFORE position left; save it as `tail`.
+- Reverse right-left+1 nodes with the usual prev/curr/Next loop. The first
+  reversed node temporarily points back to `tail` - fixed later.
+- After the loop: prev = new sublist head, curr = node after `right`.
+  tail.next is still the OLD first node (now the sublist's end), so
+  tail.next.next = curr reconnects the end, then tail.next = prev hooks the front.
+- Order of those two lines matters (use tail.next before overwriting it).
+- Time: O(n), Space: O(1), one pass.
+*/
 //  class Solution {
 //     public ListNode reverseBetween(ListNode head, int left, int right) {
 //         if (head == null || left == right) return head;
@@ -61,6 +73,17 @@ public class ReverseLinkedListII {
 
 //Tutorial --> https://www.youtube.com/watch?v=oDL8vuu2Q0E
 
+/*
+NOTES & INTUITION (leftPre + subListHead markers):
+- leftPre = node before the segment, subListHead = first node of the segment
+  (it will become the segment's LAST node after reversing).
+- Reverse right-left+1 nodes starting with preNode = null (segment is
+  reversed as a standalone list).
+- Join: leftPre.next = preNode (new segment head) and
+  subListHead.next = currNode (first node after the segment).
+- Same idea as the first approach but clearer naming; dummy handles left == 1.
+- Time: O(n), Space: O(1).
+*/
 
 
 // class Solution {
