@@ -45,6 +45,14 @@ public class IsomorphicStrings {
 
 
 
+/*
+NOTES & INTUITION (Two HashMaps, s->t and t->s):
+- Isomorphic = one-to-one mapping (bijection). One map alone only checks
+  s->t consistency; "ab" -> "aa" would pass, so also keep map2 for t->s.
+- For each position: if mapping exists it must match, else create it. Mismatch -> false.
+- .equals() used to compare Character objects (safe, avoids == on boxed values).
+- Time: O(n), Space: O(k) distinct chars.
+*/
 // class Solution {
 //     public boolean isIsomorphic(String s, String t) {
 //         HashMap<Character, Character> map = new HashMap<>();
@@ -79,6 +87,15 @@ public class IsomorphicStrings {
 // optimized approach
 
 
+/*
+NOTES & INTUITION (One HashMap + values().contains):
+- Fail if c1 already maps to something else, OR c1 is new but c2 is already
+  used as a value by another char (enforces one-to-one with a single map).
+- map.get(c1)!=c2 compares Character with char -> auto-unboxing, so it's a value compare.
+- Caveat: map.values().contains(c2) is a linear scan, so this is not really faster
+  than two maps: O(n * k) worst case (k <= 256, so fine in practice).
+- Space: O(k).
+*/
 // class Solution {
 //     public boolean isIsomorphic(String s, String t) {
 //         HashMap<Character, Character> map = new HashMap<>();
@@ -110,6 +127,15 @@ public class IsomorphicStrings {
 
 
 
+/*
+NOTES & INTUITION (Two int[256] arrays as maps):
+- c1[s char] = mapped t char, c2[t char] = mapped s char; -1 = not mapped yet.
+- Both unmapped -> create the pair. Mappings are only ever set together, so
+  c1[st]==ts iff c2[ts]==st; any mismatch makes both != true -> return false.
+- Arrays instead of HashMap -> no boxing, O(1) direct index by char code.
+- Assumes chars are ASCII (< 256), which LeetCode guarantees.
+- Time: O(n), Space: O(1) (fixed 256-size arrays).
+*/
 class Solution {
     public boolean isIsomorphic(String s, String t) {
 
