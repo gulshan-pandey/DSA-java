@@ -28,6 +28,18 @@ public class RemoveDuplicatesFromSortedListII {
 /**
  * Using count variable to avoid duplicacy
  */
+/*
+NOTES & INTUITION (dummy + count of repeats):
+- Goal differs from part I: remove EVERY copy of a duplicated value, keep only
+  values that appear exactly once.
+- temp = tail of the result list (starts at dummy), temp2 = scanner.
+- count > 0 means temp2's value repeated; when the value changes, attach temp2
+  to the result only if count < 1 (it was unique), then reset count.
+- After the loop the last node still needs the same check; finally
+  temp.next = null cuts off any trailing duplicates.
+- Dummy node handles the case where the head itself must be removed.
+- Time: O(n), Space: O(1).
+*/
 
 // class Solution {
 //     public ListNode deleteDuplicates(ListNode head) {
@@ -68,6 +80,16 @@ public class RemoveDuplicatesFromSortedListII {
 
 
 //     Using Loop within loop to eleminate duplicates
+/*
+NOTES & INTUITION (dummy + prev, inner loop skips the whole run):
+- prev = last node known to be unique (starts at dummy), curr = scanner.
+- If curr.val == curr.next.val -> inner while moves curr to the LAST copy,
+  then one more step past it; prev.next = curr drops the entire run.
+  prev does NOT move (the new curr might also start a duplicate run).
+- Else curr is unique -> prev = curr, curr = curr.next.
+- Dummy needed because the head may be deleted (e.g. [1,1,1,2,3]).
+- Time: O(n) (each node visited once overall), Space: O(1).
+*/
 
 
 // class Solution {
