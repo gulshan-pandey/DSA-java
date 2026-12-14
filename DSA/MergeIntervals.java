@@ -30,6 +30,19 @@ public class MergeIntervals {
 
 
 
+/*
+NOTES & INTUITION (sort by start + extend current interval):
+- After sorting by start, any interval that overlaps the current one must come
+  right after it, so one linear pass is enough.
+- Keep current [fi, fl]. Next start sf <= fl -> overlap -> fl = max(fl, end)
+  (max matters for nested intervals like [1,10],[2,3]). Else push [fi,fl] and
+  start a new current interval.
+- Don't forget to add the last interval after the loop.
+- `<=` means touching intervals ([1,4],[4,5]) are merged, as required.
+- Converts List<List<Integer>> back to int[][] at the end (could use List<int[]>
+  + list.toArray(new int[0][]) instead).
+- Time: O(n log n), Space: O(n) for output. (Same code as the active solution below.)
+*/
 // class Solution {
 //     public int[][] merge(int[][] intervals) {
 //         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
@@ -66,6 +79,14 @@ public class MergeIntervals {
 
 
 
+/*
+NOTES & INTUITION (active version, identical to the commented one above):
+- Sort by start -> walk once, merging while next.start <= current.end.
+- fl = Math.max(...) handles an interval fully contained in the current one.
+- Assumes intervals.length >= 1 (intervals[0] accessed directly) - LeetCode guarantees it.
+- `var` needs Java 10+.
+- Time: O(n log n) sort + O(n) scan, Space: O(n) for the list/result.
+*/
 class Solution {
     public int[][] merge(int[][] intervals) {
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
