@@ -45,6 +45,16 @@ public class CountVowelSubstringsOfAString {
 
 
 
+/*
+NOTES & INTUITION (Brute force over starts, 5 vowel counters):
+- Only start from a vowel; extend `end` while chars are vowels.
+- Stop (break) at the first consonant - any longer substring is invalid.
+- After each extension, if all 5 counters > 0 -> count++ (every longer
+  vowel-only extension is also valid, so it keeps counting).
+- Fine since word length <= 100. An O(n) version exists:
+  atMost/sliding-window on vowel-only segments.
+- Time: O(n^2), Space: O(1).
+*/
 class Solution {
     public int countVowelSubstrings(String s) {
         int count = 0;
@@ -88,6 +98,14 @@ class Solution {
 
 
 // smaller and concise solution
+/*
+NOTES & INTUITION (Same brute force, compact form):
+- Identical logic to the active solution, just one-line if/else-if chain.
+- Key point: `else break` on a consonant, since a vowel substring can't
+  contain one.
+- Could use an int[5] or a Set of seen vowels instead of 5 variables.
+- Time: O(n^2), Space: O(1).
+*/
 
 // class Solution {
 //     public int countVowelSubstrings(String word) {
