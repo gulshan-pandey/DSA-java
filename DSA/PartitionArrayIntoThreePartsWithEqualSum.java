@@ -29,6 +29,18 @@ public class PartitionArrayIntoThreePartsWithEqualSum {
 
 
 
+/*
+NOTES & INTUITION (total sum / 3 + greedy prefix counting):
+- If total % 3 != 0 -> impossible. Otherwise each part must sum to target = total / 3.
+- Greedily scan with a running sum; every time it hits target, cut (parts++) and
+  reset currentsum to 0. Greedy earliest cut is safe.
+- `parts >= 3` (not == 3): after 3 cuts the leftover sums to 0 (total - 3*target),
+  so extra parts can be merged into the 3rd one. Happens e.g. with target 0
+  ([0,0,0,0]) or [1,1,1,1,-1].
+- Each counted part is non-empty, since a cut needs at least one element.
+- Note: the whole solution is commented out (no active Solution class).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean canThreePartsEqualSum(int[] arr) {
 //         int sum = 0;
