@@ -31,6 +31,14 @@ public class RemoveElement {
 }
 
 
+/*
+NOTES & INTUITION (two pointers, write index):
+- `count` is both the number of kept elements and the next write position.
+- Scan with i; whenever nums[i] != val copy it to nums[count] and count++.
+  Elements equal to val are just skipped and get overwritten later.
+- Keeps the relative order of kept elements; anything after index k is junk.
+- Time: O(n), Space: O(1) in-place.
+*/
 class Solution {
     public int removeElement(int[] nums, int val) {
         int count = 0; // Count of elements not equal to val
@@ -47,6 +55,14 @@ class Solution {
 }
 
 
+/*
+NOTES & INTUITION (same approach, compact):
+- Identical logic; `nums[count++] = nums[i]` writes first, then increments
+  (post-increment), so it is the same as the two-line version above.
+- Alternative when order doesn't matter: swap val with the last element and
+  shrink n - fewer writes when val is rare.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int removeElement(int[] nums, int val) {
 //         int count = 0; // Count of elements not equal to val
