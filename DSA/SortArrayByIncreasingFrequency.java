@@ -32,6 +32,18 @@ public class SortArrayByIncreasingFrequency {
 
 
 
+/*
+NOTES & INTUITION (HashMap counts + PriorityQueue with custom comparator):
+- Count frequency of each value in a HashMap.
+- Min-heap ordered by (freq ascending, then value descending):
+  freqA == freqB ? b - a : freqA - freqB.
+- Offer only the distinct keys, then poll and write each value freq times.
+- b - a is safe here (values are small, -100..100), but in general prefer
+  Integer.compare to avoid overflow.
+- Alternative: box nums to Integer[] and Arrays.sort with the same comparator.
+- Needs java.util imports (Map, HashMap, PriorityQueue) if uncommented.
+- Time: O(n + u log u) where u = distinct values, Space: O(u).
+*/
 // class Solution {
 //     public int[] frequencySort(int[] nums) {
         
