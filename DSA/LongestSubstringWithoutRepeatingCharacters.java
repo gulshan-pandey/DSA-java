@@ -33,6 +33,15 @@ public class LongestSubstringWithoutRepeatingCharacters {
 
 
 
+/*
+NOTES & INTUITION (Sliding window + last-seen index map, jump start):
+- map stores char -> LAST index it was seen.
+- On a repeat, jump start directly to lastIndex + 1 instead of sliding 1 by 1.
+- Math.max(start, ...) is crucial: the old occurrence may be BEFORE the current
+  window (e.g. "abba": at last 'a', its old index 0 < start 2) -> never move
+  start backwards.
+- Time: O(n) (single pass), Space: O(min(n, charset)).
+*/
 // class Solution {
 //     public int lengthOfLongestSubstring(String s) {
 //         HashMap<Character, Integer> map = new HashMap<>();
@@ -58,6 +67,15 @@ public class LongestSubstringWithoutRepeatingCharacters {
 
 
 
+/*
+NOTES & INTUITION (Last-seen index map, measure before jumping):
+- Same jump idea, but `idx >= start` replaces Math.max: only a repeat INSIDE
+  the current window matters.
+- res is updated only when a repeat is found (window = start..right-1, length
+  right - start), so the final window must be checked after the loop:
+  return Math.max(res, right - start) (right == length there).
+- Time: O(n), Space: O(min(n, charset)).
+*/
 // class Solution {
 //    public int lengthOfLongestSubstring(String s) {
 //        HashMap<Character, Integer> map = new HashMap<>();
@@ -83,6 +101,16 @@ public class LongestSubstringWithoutRepeatingCharacters {
 
 //hashset approach
 
+/*
+NOTES & INTUITION (Sliding window + HashSet):
+- Set holds chars of the current window s[left..right].
+- New char not in set -> add, update max. Already in set -> remove s[left],
+  left++ until the duplicate is gone, then add s[right].
+- No max update in the else branch is fine: the shrunk window is never longer
+  than one already recorded.
+- Time: O(n) (each char added/removed at most once, i.e. up to 2n ops),
+  Space: O(min(n, charset)).
+*/
 // class Solution {
 //     public int lengthOfLongestSubstring(String s) {
 //         int n = s.length();
@@ -116,6 +144,16 @@ public class LongestSubstringWithoutRepeatingCharacters {
 // map.size() == right - left + 1   approach
 
 
+/*
+NOTES & INTUITION (Frequency map, distinct count == window size):
+- A window has no repeats iff (#distinct chars) == (window length), i.e.
+  map.size() == right - left + 1.
+- If map.size() < window length there is a duplicate -> shrink from the left,
+  decrement counts and remove keys at 0.
+- Generic "count distinct" template (same as K-distinct problems).
+- Note: the comment "update its index" is misleading - map stores counts here.
+- Time: O(n), Space: O(min(n, charset)).
+*/
 // class Solution {
 //     public int lengthOfLongestSubstring(String s) {
 //         HashMap<Character, Integer> map = new HashMap<>();
