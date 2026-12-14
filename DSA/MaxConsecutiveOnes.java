@@ -11,6 +11,15 @@ public class MaxConsecutiveOnes {
 
 
 
+/*
+NOTES & INTUITION (Single pass running counter):
+- `counting` = length of the current run of 1s; reset to 0 on a 0 after
+  saving it into the best `count`.
+- Gotcha (as their comment says): if the array ends with 1s, the else branch
+  never fires for the last run -> must take Math.max once more at return.
+  Alternative: update max inside the if-branch every time.
+- Time: O(n), Space: O(1).
+*/
 class Solution {        // classic approach but optimal one
     public int findMaxConsecutiveOnes(int[] nums) {
         int count=0;
