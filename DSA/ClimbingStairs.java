@@ -31,6 +31,15 @@ public class ClimbingStairs {
 }
 
 
+/*
+NOTES & INTUITION (Recursion + memoization, top-down DP):
+- To reach step n, the last move was either 1 step (from n-1) or 2 steps (from n-2)
+  -> ways(n) = ways(n-1) + ways(n-2)  (Fibonacci).
+- arr[] caches answers (0 = not computed yet); size 46 because n <= 45.
+- Plain recursion without memo is O(2^n) -> TLE.
+- Extra base cases (n == 2, n == 3) are not required but harmless.
+- Time: O(n), Space: O(n) for memo + recursion stack.
+*/
 class Solution {
     int[] arr = new int[46];
 
@@ -49,6 +58,13 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same memoization, minimal base cases):
+- Only n == 0 -> 1 and n == 1 -> 1 are needed; everything else follows from
+  ways(n) = ways(n-1) + ways(n-2).
+- Memo array is a field so it is shared across recursive calls.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 // private int[] arr = new int[46]; // Initialize the array outside the method
 
@@ -68,6 +84,13 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (bottom-up with two variables):
+- Each answer only needs the previous two, so keep just `one` = ways(i) and
+  `two` = ways(i-1) instead of a whole array.
+- Start one = two = 1 (ways(1) = ways(0) = 1); loop n-1 times shifting forward.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {            // uses O(1) space-----bottom up approach
 
 //     public int climbStairs(int n) {
