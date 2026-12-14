@@ -38,6 +38,16 @@ class Item {
 
 
 
+/*
+NOTES & INTUITION (greedy by value/weight ratio):
+- Items can be broken, so always fill with the item giving the most value per unit weight.
+- Sort items by ratio value/weight in DESCENDING order (b before a in the comparator).
+- Take min(w, item.weight) of each item, add ratio * taken, reduce w; stop when w == 0.
+- Cast to double before dividing, else integer division loses the fraction.
+- Note: the commented anonymous Comparator<Object> version would not compile (Object has no
+  .value/.weight) - it would need Comparator<Item>; the lambda version is the one to use.
+- Time: O(n log n) for sorting, Space: O(1) extra (sort aside).
+*/
 // class Solution {
 //     // Function to get the maximum total value in the knapsack.
 //     double fractionalKnapsack(int w, Item arr[], int n) {
