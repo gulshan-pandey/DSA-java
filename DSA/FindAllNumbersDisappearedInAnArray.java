@@ -29,6 +29,14 @@ public class  FindAllNumbersDisappearedInAnArray {
  * O(n) and O(n) time and space respectively
  */
 
+/*
+NOTES & INTUITION (Seen array of size n + 1):
+- Values are in [1, n], so they can index an int[n + 1] directly
+  (index 0 unused).
+- Mark arr[nums[i]] = 1, then every index 1..n still 0 is missing.
+- Doesn't modify the input; uses `var` (Java 10+).
+- Time: O(n), Space: O(n) extra.
+*/
 // class Solution {
 //     public List<Integer> findDisappearedNumbers(int[] nums) {
 //         int n = nums.length;
@@ -73,6 +81,16 @@ Time Complexity: O(n), Space Complexity: O(1) excluding output list
 */
 
 
+/*
+NOTES & INTUITION (Index marking with negative sign, in-place):
+- Use the array itself as the "seen" array: value v -> flip nums[v - 1] to
+  negative. The sign stores the extra bit of info, the magnitude stays intact.
+- Math.abs(nums[i]) is required because nums[i] may already be flipped.
+- `if (nums[preserve] > 0)` avoids flipping twice (duplicates would turn it
+  back to positive).
+- Caveat: mutates the input array (restore with abs if needed).
+- Time: O(n), Space: O(1) extra (output list excluded).
+*/
 class Solution {
     public List<Integer> findDisappearedNumbers(int[] nums) {
 
