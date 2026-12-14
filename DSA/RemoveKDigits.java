@@ -36,6 +36,20 @@ public class  RemoveKDigits{
  * this can be done using monotonic stack in increasing order
  * greedy approach fails here
  */
+/*
+NOTES & INTUITION (monotonic increasing stack, greedy from the left):
+- A number is smaller when its LEFTMOST digits are smaller, so while the stack
+  top is bigger than the current digit (and k > 0) pop it -> a bigger digit
+  in a higher place gets replaced by a smaller one. (This IS a greedy - the
+  stack just makes it efficient.)
+- num.length() == k -> everything removed -> "0".
+- Leading zeros: a '0' is not pushed when the stack is empty.
+- EDGE: if k is still > 0 after the scan, the stack is non-decreasing, so the
+  largest digits are at the top -> pop the remaining k from the end.
+- Empty stack -> "0". Build answer by popping then reverse().
+- Time: O(n) (each digit pushed/popped once), Space: O(n).
+- Tip: StringBuilder/ArrayDeque as the stack is faster than java.util.Stack.
+*/
 
  
 class Solution {
@@ -76,6 +90,15 @@ class Solution {
 
 
 //another approach
+/*
+NOTES & INTUITION (same monotonic stack, condensed):
+- Same pop-while-top-is-bigger logic as above.
+- `if (elem != '0' || !stack.isEmpty()) push` = push unless it would be a
+  leading zero (De Morgan of the if/continue version).
+- No `num.length() == k` shortcut needed: removing everything leaves the
+  stack empty -> returns "0" anyway.
+- Time: O(n), Space: O(n).
+*/
 
 // class Solution {
 //     public String removeKdigits(String num, int k) {
