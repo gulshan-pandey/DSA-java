@@ -35,6 +35,14 @@ public class FizzBuzz {
 
 
 
+/*
+NOTES & INTUITION (simple simulation):
+- Loop i = 1..n (1-indexed answer).
+- Order matters: check "divisible by 3 AND 5" (i.e. by 15) FIRST, otherwise it would hit Fizz.
+- String.valueOf(i) / Integer.toString(i) converts the number.
+- `var` (Java 10+) infers ArrayList<String>.
+- Time: O(n), Space: O(n) for the output list.
+*/
 class Solution {
     public List<String> fizzBuzz(int n) {
       
