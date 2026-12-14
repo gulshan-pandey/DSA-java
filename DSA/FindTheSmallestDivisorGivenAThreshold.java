@@ -29,6 +29,13 @@ public class FindTheSmallestDivisorGivenAThreshold {
 
 //BRUTE FORCE
 
+/*
+NOTES & INTUITION (brute force, try every divisor):
+- Divisor range is 1..max(nums): at divisor = max every ceil(num/d) is 1, the smallest sum.
+- Try d = 1, 2, ... and return the first d whose sum of ceilings <= threshold.
+- Ceil trick without doubles: (num + d - 1) / d.
+- Time: O(max * n) -> TLE for large values, Space: O(1).
+*/
 // class Solution {
 //     public int smallestDivisor(int[] nums, int threshold) {
 //         int min =1;
@@ -56,6 +63,15 @@ public class FindTheSmallestDivisorGivenAThreshold {
 
 
 
+/*
+NOTES & INTUITION (binary search on answer):
+- Monotonic: bigger divisor -> smaller (or equal) sum. So answers form F F F T T T.
+- Search d in [1, max]; if sum(ceil(num/d)) <= threshold, d works -> try smaller (max = mid-1),
+  else need a bigger divisor (min = mid+1). `min` ends at the first working divisor.
+- isMin returns false early once total > threshold (saves time and avoids int overflow).
+- Ceil without doubles: (i + divisor - 1) / divisor.
+- Time: O(n * log(max)), Space: O(1).
+*/
 class Solution {
     public int smallestDivisor(int[] nums, int threshold) {
         int min =1;
