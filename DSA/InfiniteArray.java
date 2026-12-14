@@ -10,6 +10,16 @@ public class InfiniteArray {
  *the approach is to apply reverse binary search
  */
 
+/*
+NOTES & INTUITION (Exponential range search + binary search):
+- Array is "infinite" so we can't use arr.length; instead grow a window [start, end].
+- While target > arr[end], move start to end+1 and double the window size
+  (end = end + size*2). Once target <= arr[end], target must lie in [start, end].
+- Then run normal binary search in that window. mid = start + (end-start)/2 avoids overflow.
+- Caveat: on a real finite array (like the demo) `end` can go past arr.length
+  -> ArrayIndexOutOfBounds if target > every element.
+- Time: O(log p) where p = position of target (range doubling + binary search), Space: O(1).
+*/
     public static void main(String[] args) {
         int[] arr = {3, 5, 7, 9, 10, 90,
                 100, 130, 140, 160, 170};
