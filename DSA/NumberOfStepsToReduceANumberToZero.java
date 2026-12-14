@@ -36,6 +36,15 @@ Output: 12
 }
 
 
+/*
+NOTES & INTUITION (simple recursion / simulation):
+- Just simulate: even -> num/2, odd -> num-1, counting steps until num == 0.
+- helper carries `count` as an accumulator (tail-recursive style); base case
+  num == 0 returns the accumulated count (num = 0 -> 0 steps).
+- Bit view: answer = (number of bits) + (number of 1 bits) - 1, for num > 0
+  (each 1 bit costs a subtract, each shift costs a divide).
+- Time: O(log num), Space: O(log num) recursion stack (a loop would be O(1)).
+*/
 class Solution {
     public int numberOfSteps(int num) {
         
