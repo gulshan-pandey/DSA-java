@@ -20,6 +20,16 @@ public class StringCompression {
 
 
 
+/*
+NOTES & INTUITION (Count runs, write char + count digits):
+- Walk groups of equal consecutive chars; when a run ends, write the char
+  and, only if count > 1, each digit of the count ("12" -> '1','2').
+- i goes up to chars.length so the last run is flushed in the else-branch
+  (the `i < chars.length &&` guard prevents out of bounds).
+- Uses an extra arr[] then copies back; problem asks for O(1) extra space ->
+  can write directly into chars with a write pointer j (j never passes i).
+- Time: O(n), Space: O(n) here (O(1) with the in-place write pointer).
+*/
 // class Solution {
 //     public int compress(char[] chars) {
 //         if (chars.length == 0)
