@@ -40,6 +40,14 @@ public class SummaryRanges {
 
 
 
+/*
+NOTES & INTUITION (Track first f and last l of the current range):
+- While nums[i] continues the run (nums[i-1]+1 == nums[i]) just extend l.
+- On a break, flush the range ("f" if f==l else "f->l") and start a new one at nums[i].
+- Edge cases: empty array -> return empty list early; the LAST range is only
+  flushed after the loop, don't forget it.
+- Time: O(n), Space: O(1) extra (besides output).
+*/
 // class Solution {
 //     public List<String> summaryRanges(int[] nums) {
 //         var ans = new ArrayList<String>();
@@ -76,6 +84,15 @@ public class SummaryRanges {
 
 
 
+/*
+NOTES & INTUITION (Start + inner while to extend the run):
+- start = nums[i]; inner while moves i forward while the next number is +1.
+- After the while, i sits at the end of the run; the for-loop's i++ jumps to
+  the next run's start -> each index visited once overall.
+- No separate "last range" handling needed; empty array works naturally.
+- String.format is a bit slow; concatenation/StringBuilder is faster.
+- Time: O(n), Space: O(1) extra.
+*/
 // class Solution {
 //     public List<String> summaryRanges(int[] nums) {
 //         List<String> ans = new ArrayList<>();
@@ -105,6 +122,14 @@ public class SummaryRanges {
 //most optimal
 
 
+/*
+NOTES & INTUITION (Sliding window l..r):
+- Same idea as above but with explicit window pointers: r expands while the next
+  number is consecutive, then [l..r] is one range; next window starts at l = r + 1.
+- l == r -> single number, else "nums[l]->nums[r]".
+- StringBuilder per range avoids repeated string concatenation.
+- Time: O(n), Space: O(1) extra.
+*/
 // class Solution {
 //     public List<String> summaryRanges(int[] nums) {
 //         //expand the window if the right one can be added
