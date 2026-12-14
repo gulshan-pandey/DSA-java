@@ -31,6 +31,15 @@ public class CheckIfArrayIsSortedAndRotated {
 }
 
 
+/*
+NOTES & INTUITION (count the "drops"):
+- A sorted array rotated once has at most ONE place where nums[i-1] > nums[i]
+  (the rotation point), when you also look at the wrap-around pair.
+- Count drops in the array, then check wrap-around: nums[n-1] > nums[0] counts as a drop.
+- count <= 1 -> valid. Not rotated: 0 inner drops (wrap may add 1); all equal: 0 drops.
+- Duplicates are fine because only strict > is counted.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public boolean check(int[] nums) {
         int n =nums.length;
