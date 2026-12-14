@@ -31,6 +31,16 @@ public class CountNumberOfNiceSubarrays {
 
 
 
+/*
+NOTES & INTUITION (Sliding window + count leading evens):
+- Keep window with at most k odds (shrink left while oddCount > k).
+- When oddCount == k, any start from `left` up to the first odd in the window
+  gives a nice subarray ending at right -> add (evens before first odd + 1).
+- tempLeft re-scans the leading evens for every right, so worst case is
+  O(n^2) (e.g. many evens at the start); a stored "prefix even count" or
+  atMost(k) - atMost(k-1) trick makes it strictly O(n).
+- Time: O(n) typical / O(n^2) worst, Space: O(1).
+*/
 // class Solution {    // sliding window approach (most efficient).
 //     public int numberOfSubarrays(int[] nums, int k) {
 //         int count = 0;
@@ -65,6 +75,15 @@ public class CountNumberOfNiceSubarrays {
 
 
 //prifix sum approach
+/*
+NOTES & INTUITION (Prefix count of odds + HashMap, like Subarray Sum = K):
+- Turn each num into 1 if odd, 0 if even (num % 2) -> odds = prefix sum.
+- Subarray (j, i] is nice if odds_i - odds_j == k, so add how many earlier
+  prefixes had value odds - k.
+- map.put(0, 1): empty prefix, for subarrays starting at index 0.
+- Query the map BEFORE inserting the current prefix.
+- Time: O(n), Space: O(n).
+*/
 
 // class Solution {
 //     public int numberOfSubarrays(int[] nums, int k) {
@@ -103,6 +122,13 @@ public class CountNumberOfNiceSubarrays {
 
 
 // array approach same as hashmap approach
+/*
+NOTES & INTUITION (Prefix counts stored in an array):
+- Same as the HashMap version, but prefix odd count is in [0, n], so an
+  int[n + 1] works as a frequency table (faster, no hashing).
+- prefix[0] = 1 for the empty prefix; check odds >= k to avoid a negative index.
+- Time: O(n), Space: O(n).
+*/
 
 
 // class Solution {
