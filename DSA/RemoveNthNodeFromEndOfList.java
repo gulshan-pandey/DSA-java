@@ -38,6 +38,14 @@ public class RemoveNthNodeFromEndOfList {
 
 
  //Brute Force  --> find the size of the LL by traversing it and then delete the node at the given index.
+/*
+NOTES & INTUITION (two passes: length, then delete):
+- nth from end == index (size - n) from the start (0-based) = delIdx.
+- delIdx < 1 (i.e. n == size) -> removing the head -> head = head.next.
+- Else walk temp2 to the node BEFORE delIdx (i from 1 to delIdx-1) and unlink.
+- The `n == 1 && size == 1` check is covered by delIdx < 1 too (harmless).
+- Time: O(n) with 2 traversals, Space: O(1).
+*/
 
 //  class Solution {
 //     public ListNode removeNthFromEnd(ListNode head, int n) {
@@ -78,6 +86,15 @@ public class RemoveNthNodeFromEndOfList {
  * Move the fast pointer n+1 steps ahead to create a gap of n nodes between fast and slow.
  * then skip the nth node and return the dummy.next
  */
+/*
+NOTES & INTUITION (one pass, fast/slow gap):
+- Moving fast n+1 steps from dummy keeps exactly n nodes between slow and fast.
+  When fast falls off the end (null), slow is the node JUST BEFORE the target.
+- Starting both at dummy makes "remove the head" (n == size) work: slow stays
+  at dummy and dummy.next gets skipped.
+- `head.next == null` shortcut: single node -> result is empty.
+- Time: O(n) single traversal, Space: O(1).
+*/
 
 
 
