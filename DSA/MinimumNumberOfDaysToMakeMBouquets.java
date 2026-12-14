@@ -47,6 +47,19 @@ public class MinimumNumberOfDaysToMakeMBouquets {
 
 
 
+/*
+NOTES & INTUITION (binary search on the answer = day):
+- If we can make m bouquets by day d, we can also by any day > d (monotonic) ->
+  binary search for the smallest feasible day in [min bloom, max bloom].
+- canbe(day): scan left to right counting consecutive bloomed flowers (<= day);
+  a non-bloomed flower resets the streak; every k in a row = 1 bouquet, reset.
+- Impossible if m*k > n -> return -1 up front. Gotcha: m*k can overflow int
+  (m up to 1e6, k up to 1e5) -> use (long) m * k.
+- BUG NOTE: `min = Math.min(min, i)` is commented out, so min stays
+  Integer.MAX_VALUE, the while loop never runs, and it returns MAX_VALUE.
+  Low should be the min bloom day (or 1) for this to work.
+- Time: O(n log(maxDay)), Space: O(1).
+*/
 class Solution {
     public int minDays(int[] arr, int m, int k) {
         int n = arr.length;
