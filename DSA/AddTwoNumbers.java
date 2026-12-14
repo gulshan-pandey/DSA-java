@@ -47,6 +47,16 @@ public class AddTwoNumbers {
 
 
 
+/*
+NOTES & INTUITION (3 loops: common part, then leftovers of l1 / l2):
+- Digits are stored in reverse, so the head is the ones place -> just add
+  column by column like school addition, passing the carry forward.
+- Dummy node (-1) avoids special-casing the head of the result list; return dummy.next.
+- First loop runs while BOTH lists have nodes; the next two loops drain whichever
+  list is longer (still adding carry, e.g. 999 + 1).
+- Final `if(carry>0)` adds the last extra digit (e.g. 5 + 5 -> [0,1]).
+- Time: O(max(m,n)), Space: O(max(m,n)) for the output list (O(1) extra).
+*/
 // class Solution {
 //     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
 //         ListNode temp1= l1;
@@ -101,6 +111,15 @@ public class AddTwoNumbers {
 
 // In single Iteration, concized
 
+/*
+NOTES & INTUITION (single loop, concise):
+- Loop condition `l1 != null || l2 != null || carry > 0` handles unequal lengths
+  AND the final carry in one loop -> no separate leftover loops needed.
+- A finished list just contributes 0 (`(l1 != null) ? l1.val : 0`).
+- carry = sum / 10 (0 or 1), digit = sum % 10.
+- Only advance a pointer if it is not null.
+- Time: O(max(m,n)), Space: O(max(m,n)) for the output list (O(1) extra).
+*/
 // class Solution {
 //     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
 //         ListNode dummy = new ListNode(-1);
