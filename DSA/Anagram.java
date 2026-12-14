@@ -23,6 +23,15 @@ public class Anagram {
 
 
 
+/*
+NOTES & INTUITION (frequency array of 26):
+- Anagram = same characters with same counts. Different lengths -> false immediately.
+- Count up for every char of s, count down for every char of t.
+- Since lengths are equal, if any count goes below 0 then t has an extra char
+  -> some other char must be missing -> return false early.
+- `ch - 'a'` assumes only lowercase English letters (use a HashMap for unicode).
+- Time: O(n), Space: O(1) (fixed 26-size array).
+*/
 class Solution {
     public boolean isAnagram(String s, String t) {
         if(s.length()!= t.length()) return false;
@@ -43,6 +52,14 @@ class Solution {
 
 //shortcut
 
+/*
+NOTES & INTUITION (sort both and compare):
+- Two strings are anagrams iff their sorted character arrays are equal.
+- Length check first is a cheap early exit.
+- Arrays.equals compares element by element (== on the arrays would compare references).
+- Needs `import java.util.Arrays;` if uncommented.
+- Time: O(n log n), Space: O(n) for the char arrays.
+*/
 // class Solution {
 //     // Function is to check whether two strings are anagram of each other or not.
 //     public static boolean isAnagram(String a, String b) {
