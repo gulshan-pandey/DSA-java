@@ -57,6 +57,15 @@ public class IntegerToRoman {
 
 
 
+/*
+NOTES & INTUITION (Hardcoded if-else ladder, greedy):
+- Repeatedly subtract the largest Roman value (incl. subtractive 900/400/90/40/9/4)
+  that fits, appending its symbol.
+- Bug/caveat: the `num>=9` branch does num-=900 instead of 9. It still gives the right
+  output by luck (9 is always the last remainder, num goes negative, loop ends).
+- `temp` is unused; String += in a loop creates new strings each time (use StringBuilder).
+- Time: O(1) (num <= 3999), Space: O(1).
+*/
 // class Solution {
 //     public String intToRoman(int num) {
 //         String res ="";
@@ -116,6 +125,15 @@ public class IntegerToRoman {
 
 
 
+/*
+NOTES & INTUITION (Greedy with value/symbol tables):
+- Put all 13 values (including subtractive pairs CM, CD, XC, XL, IX, IV) in
+  descending order; for each, subtract it while it fits and append its symbol.
+- Greedy works because Roman numerals are built from highest place value to lowest
+  and the subtractive forms are listed explicitly, so no 4-in-a-row ever appears.
+- Parallel arrays keep the code short; StringBuilder for efficient appends.
+- Time: O(1) (bounded by 3999, at most ~15 symbols), Space: O(1).
+*/
 class Solution {
     public String intToRoman(int num) {
         int[] values = {1000,900,500,400,100,90,50,40,10,9,5,4,1};
