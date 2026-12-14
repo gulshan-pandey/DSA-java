@@ -34,6 +34,17 @@ public class SearchA2DMatrix {
 
 
 
+/*
+NOTES & INTUITION (binary search on rows, then binary search in the row):
+- Rows are sorted AND each row starts after the previous ends -> the
+  whole matrix is one sorted sequence.
+- Step 1: binary search the ROW whose range [first, last] contains target;
+  if row start <= target (but last < target) go down, else go up.
+- Step 2: search1 = normal binary search inside that row.
+- mid = low + (high - low) / 2 avoids int overflow.
+- Alternative: treat as 1D array of m*n, index mid -> m[mid / cols][mid % cols].
+- Time: O(log m + log n) = O(log(m*n)), Space: O(1).
+*/
 class Solution {
     public boolean searchMatrix(int[][] m, int target) {
         int numRows = m.length;
