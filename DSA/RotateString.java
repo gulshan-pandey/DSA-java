@@ -26,6 +26,14 @@ public class RotateString {
 
 
 
+/*
+NOTES & INTUITION (s + s contains goal):
+- Every rotation of s appears as a substring of s+s
+  (e.g. "abcdeabcde" contains "cdeab").
+- Length check first is required: otherwise a shorter goal like "bc" would
+  wrongly match.
+- Time: O(n^2) worst case for contains() (O(n) with KMP), Space: O(n) for s+s.
+*/
 class Solution {
     public boolean rotateString(String s, String goal) {
         if(goal.length()!=s.length()) return false;
