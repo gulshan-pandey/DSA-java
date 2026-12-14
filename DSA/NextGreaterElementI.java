@@ -44,6 +44,17 @@ public class NextGreaterElementI {
 // iterates through the array in reverse order to find the next greater element for each element using a stack. If no greater element is found, it stores a default value (like the array length) or -1 in the result array.
 
 
+/*
+NOTES & INTUITION (monotonic stack, right -> left + HashMap):
+- Precompute NGE for every value of nums2, store value -> NGE in a map, then answer
+  each nums1 query in O(1) via map lookup (works because values are distinct).
+- Scan nums2 from the END; stack holds elements to the right in decreasing order.
+- Pop while top <= current: those can't be NGE for current (or anything further left,
+  since current blocks them). Remaining top = NGE, empty stack -> -1.
+- Push current every time (it may be NGE for elements on its left).
+- The first if(stack.isEmpty()) branch is redundant - the else branch handles it too.
+- Time: O(n + m), Space: O(n) for map + stack.
+*/
 // class Solution {                // O(n+m)
 //     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
 
@@ -91,6 +102,17 @@ public class NextGreaterElementI {
 //Another implementation of monotonic stack
 
 
+/*
+NOTES & INTUITION (monotonic decreasing stack, left -> right):
+- Scan nums2 from the START; stack holds elements still WAITING for their NGE,
+  in decreasing order.
+- When current num > top, current is the first greater element to the right of top
+  -> pop and record map[top] = num. Repeat while that holds.
+- Strict `<` here: equal elements are not "greater", so they stay waiting.
+- Whatever remains in the stack at the end has no NGE -> map to -1.
+- Answer nums1 via map lookups (values are distinct, so value works as a key).
+- Time: O(n + m), Space: O(n).
+*/
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
         int[] result = new int[nums1.length];  // Array to store the result
@@ -133,6 +155,15 @@ class Solution {
 //brute force
 
 
+/*
+NOTES & INTUITION (brute force, nested loops):
+- For each nums1[i], scan nums2 from the start; once nums1[i] is `found`, the next
+  value greater than it is the answer.
+- res defaults to 0, so leftover zeros are converted to -1 at the end.
+- Gotcha: the 0 -> -1 trick is only safe because constraints say values >= 0 and
+  an NGE can never be 0 (it must be > some non-negative number).
+- Time: O(m * n), Space: O(1) extra (besides output).
+*/
 // class Solution {
 //     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
 //         int [] res = new int[nums1.length];
@@ -168,6 +199,14 @@ class Solution {
 //better than brute force
 
 
+/*
+NOTES & INTUITION (index map + linear scan):
+- Store value -> index of nums2 in a HashMap, so for each nums1[i] we jump straight
+  to its position and scan only to the right (skips the "find it first" part).
+- First nums2[j] > nums1[i] is the answer; leftover 0s become -1 (same trick as above).
+- Still worst case O(m * n) (e.g. decreasing nums2), but faster in practice.
+- Space: O(n) for the index map.
+*/
 // class Solution {                    //  O(m×n)
 //     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
 //         int [] res = new int[nums1.length];     //the length of the result array and the nums1 will be the same
