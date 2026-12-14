@@ -31,6 +31,13 @@ public class NextGreaterElementII {
 
 // Brute force approach; --> is to find the nge from i+1 to till  i+n-1 of every element till (n-1)th indexed element
 
+/*
+NOTES & INTUITION (brute force with modulo for circularity):
+- Circular array -> for index i, look at the next n-1 positions j = i+1 .. i+n-1
+  and wrap with j % n (no need to actually duplicate the array).
+- First nums[j % n] > nums[i] is the answer; ans pre-filled with -1 for "not found".
+- Time: O(n^2), Space: O(1) extra (besides output).
+*/
 // class Solution {
 //     public int[] nextGreaterElements(int[] nums) {
 //         int n=nums.length;
@@ -55,6 +62,15 @@ public class NextGreaterElementII {
 
 
 
+/*
+NOTES & INTUITION (monotonic stack, right -> left over a virtual 2n array):
+- Pretend the array is doubled: iterate i from 2n-1 down to 0 and read nums[i % n].
+  The first pass (i >= n) only fills the stack with elements that "wrap around".
+- Pop while top <= current (equal is not greater); remaining top = NGE.
+- Only write ans[i] when i < n (the real indices); the stack keeps values.
+- Push nums[i % n] every iteration.
+- Time: O(n) (2n pushes, each popped at most once), Space: O(n).
+*/
 class Solution {
     public int[] nextGreaterElements(int[] nums) {
         int n =nums.length;
@@ -85,6 +101,16 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (monotonic stack of INDICES, left -> right over 2n):
+- Stack holds indices still waiting for their NGE (values decreasing bottom -> top).
+- For i in 0..2n-1, num = nums[i % n]; pop every index whose value < num and set
+  ans[index] = num (strict `<` so equal values keep waiting).
+- Push only when i < n: the second lap is just to resolve wrap-around answers,
+  each real index needs to be pushed once.
+- ans pre-filled with -1 for elements that never get resolved (the max values).
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[] nextGreaterElements(int[] nums) {
 //         int n = nums.length;
