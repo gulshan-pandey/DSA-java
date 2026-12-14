@@ -26,6 +26,15 @@ public class NumberOfOccurrence {
 }
 
 
+/*
+NOTES & INTUITION (two binary searches: first + last occurrence):
+- Sorted array -> all copies of x are contiguous, so count = last - first + 1.
+- First occurrence: on arr[mid] == x, record mid and keep searching LEFT (r = mid-1).
+- Last occurrence: on arr[mid] == x, record mid and keep searching RIGHT (l = mid+1).
+- mid = l + (r-l)/2 avoids int overflow of (l+r).
+- If x is absent both stay -1 -> return 0 (checking first == -1 alone is enough).
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     int count(int[] arr, int n, int x) {
         // code here
@@ -76,6 +85,13 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (same idea, one reusable helper):
+- findOccurrence(..., findFirst) does lower/upper-bound style search: on a match,
+  save mid and move left if findFirst else right.
+- Early exit: if first == -1, x is not present -> skip the second search.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //     int count(int[] arr, int n, int x) {
 //         int first = findOccurrence(arr, n, x, true);
