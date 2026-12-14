@@ -45,6 +45,15 @@ public class LengthOfLongestSubarrayWithAtMostKFrequency {
 
 
 
+/*
+NOTES & INTUITION (Sliding window + HashMap frequency):
+- Expand r and add nums[r] to the freq map. Window is "good" if every freq <= k.
+- Only nums[r]'s count just increased, so only it can break the rule -> shrink
+  from the left (decrement nums[l], l++) until freq(nums[r]) <= k again.
+- After fixing, the window [l, r] is valid -> maxlen = max(maxlen, r - l + 1).
+- Removing zero-count keys (commented line) is optional; zeros don't hurt.
+- Time: O(n) (each index enters/leaves once), Space: O(n) distinct values.
+*/
 class Solution {
     public int maxSubarrayLength(int[] nums, int k) { 
         var map = new HashMap<Integer,Integer>();
