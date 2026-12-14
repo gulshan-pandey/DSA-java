@@ -29,6 +29,15 @@ public class TrappingRainWater {
 
 // Use a stack to track indices; calculate trapped water by finding height gaps between boundaries as we encounter taller bars.
 
+/*
+NOTES & INTUITION (Monotonic decreasing stack - fill water layer by layer):
+- Stack keeps indices of bars with decreasing heights (potential left walls).
+- When height[i] is taller than the top, the popped bar `temp` is a valley floor:
+  left wall = new stack top, right wall = i.
+  water = (min(leftWall, rightWall) - height[temp]) * (i - left - 1)  -> horizontal layer.
+- Stack empty after pop -> no left wall -> nothing trapped (continue).
+- Time: O(n) (each index pushed/popped once), Space: O(n).
+*/
 class Solution {
     public int trap(int[] height) {
         var stack = new Stack<Integer>(); 
@@ -57,6 +66,14 @@ class Solution {
 
 // NOTE ---> Uses two-pointer technique to calculate trapped rainwater by maintaining left and right max heights and iterating towards the center, updating answer when a smaller height is found
 
+/*
+NOTES & INTUITION (Two pointers with lmax / rmax):
+- Water at i = min(maxLeft, maxRight) - height[i]. Move the side with the SMALLER
+  bar: if height[l] <= height[r], the right side has a wall >= height[l], so the
+  water at l is decided by lmax alone (the smaller side is the bottleneck).
+- If lmax > height[l] add lmax - height[l], else update lmax (same for the right).
+- Time: O(n), Space: O(1) -> best approach.
+*/
 // class Solution {
 //     public int trap(int[] height) {
 //         int l =0; 
@@ -89,6 +106,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Prefix max + suffix max arrays):
+- larr[i] = tallest bar in [0..i], rarr[i] = tallest bar in [i..n-1].
+- Water above i = min(larr[i], rarr[i]) - height[i] (never negative since both
+  maxima include height[i] itself, so the if-check is just a safety).
+- height[0] / height[n-1] init assumes a non-empty array.
+- Time: O(3n) = O(n), Space: O(n) for the two arrays.
+*/
 // class Solution {
 //     public int trap(int[] height) {
 //         int result=0;
