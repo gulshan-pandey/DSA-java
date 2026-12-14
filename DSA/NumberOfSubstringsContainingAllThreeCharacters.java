@@ -36,6 +36,14 @@ public class NumberOfSubstringsContainingAllThreeCharacters {
 
 
 
+/*
+NOTES & INTUITION (brute force - all substrings):
+- Generate every substring s[i..j] and check if it contains 'a', 'b' and 'c'.
+- substring() + contains() cost O(n) each -> O(n^3) total -> TLE.
+- Easy improvement: keep counts while extending j, and once all 3 are present,
+  every longer j is valid too (add n - j and break) -> O(n^2).
+- Time: O(n^3), Space: O(n) for the temp substring.
+*/
 // class Solution {            //brute force gives TLE
 //     public int numberOfSubstrings(String s) {
 //         int count = 0;
@@ -53,6 +61,15 @@ public class NumberOfSubstringsContainingAllThreeCharacters {
 
 
 
+/*
+NOTES & INTUITION (sliding window, count by extending to the right end):
+- Expand `end`; while window [start..end] has all of a, b, c, it is valid and so is
+  every extension [start..end+1], ..., [start..n-1] -> add (n - end) substrings
+  that START at `start`.
+- Then shrink from the left (start++) and repeat; each start is counted once.
+- Key trick: count "at least" windows by adding all extensions at once.
+- Time: O(n) (each pointer moves n times), Space: O(1).
+*/
 // class Solution {
 //     public int numberOfSubstrings(String s) {
 //         int count = 0;
@@ -89,6 +106,16 @@ public class NumberOfSubstringsContainingAllThreeCharacters {
 
 
 
+/*
+NOTES & INTUITION (last seen index - count substrings ENDING at i):
+- lastSeen[c] = latest index where char c appeared so far.
+- For a substring ending at i to contain a, b, c, its start must be <= the smallest
+  of the three last-seen indices (m = min(lastSeen)), otherwise some char is missing.
+- Valid starts are 0, 1, ..., m -> exactly (m + 1) substrings end at i. Add that.
+- Until all three have appeared (any -1) nothing ends validly at i.
+- Example "abc": at i=2, lastSeen = {0,1,2}, min = 0 -> 1 substring ("abc").
+- Time: O(n), Space: O(1).
+*/
 // class Solution {                                   // yet to revise--- not fully understood
 //     public int numberOfSubstrings(String s) {
 //         int[] lastSeen = {-1, -1, -1};
@@ -106,6 +133,15 @@ public class NumberOfSubstringsContainingAllThreeCharacters {
 
 
 
+/*
+NOTES & INTUITION (sliding window with a count array):
+- Same as the aCount/bCount/cCount window, but uses charCount[ch - 'a'] so there are
+  no if/else chains.
+- While the window has all three: add (n - right) valid substrings starting at
+  `left`, then shrink left.
+- Note: every approach in this file is commented out - no active Solution class.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int numberOfSubstrings(String s) {
 //         int count = 0;
