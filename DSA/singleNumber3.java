@@ -40,6 +40,12 @@ Output: [1,0]
 // brute force approach use map
 
 
+/*
+NOTES & INTUITION (HashMap frequency count):
+- Count occurrences, then pick the two keys with count == 1 (break once both found).
+- Correct, but violates the follow-up (constant extra space).
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public int[] singleNumber(int[] nums) {
         // Create a HashMap to store the frequency of each number
@@ -80,6 +86,14 @@ class Solution {
 
 // java 8
 
+/*
+NOTES & INTUITION (HashMap + Java 8 streams):
+- Same counting idea; stream filters entries with value 1 and maps them to an int[].
+- The collect(toList()).stream() step is unnecessary - .mapToInt(Map.Entry::getKey)
+  could go straight to toArray().
+- Needs Map + Collectors imports if uncommented. Streams add overhead.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int[] singleNumber(int[] nums) {
 //         // Create a HashMap to store the frequency of each number
@@ -115,6 +129,16 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (XOR + split by a differing bit):
+- XOR of all = a ^ b (pairs cancel). It's non-zero since a != b, so some bit differs.
+- xor & -xor isolates the rightmost set bit (two's complement trick); a has it and
+  b doesn't (or vice versa).
+- Split all numbers by that bit: a and b land in different groups, every pair lands
+  together in the same group -> XOR of each group gives a and b.
+- Works for Integer.MIN_VALUE too (MIN & -MIN = MIN).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public int[] singleNumber(int[] nums) {
 //         int xor = 0;
