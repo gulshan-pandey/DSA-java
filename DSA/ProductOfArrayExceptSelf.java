@@ -32,6 +32,17 @@ public class ProductOfArrayExceptSelf {
 }
 
 
+/*
+NOTES & INTUITION (zero count + total product / division):
+- Multiply all NON-zero elements into `mul`, count zeros and remember index `z`.
+- 0 zeros  -> ans[i] = mul / nums[i].
+- 1 zero   -> every ans is 0 except at the zero's index, which gets `mul`.
+- 2+ zeros -> every product contains a zero -> all 0.
+- Caveat: the problem says "without using division" - this passes but breaks
+  that rule. Division-free way: prefix products left->right into ans, then
+  multiply by a running suffix product right->left.
+- Time: O(n), Space: O(1) extra (output array not counted).
+*/
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int[] ans = new int[nums.length];
