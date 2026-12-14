@@ -21,6 +21,12 @@ public class ContainsDuplicate {
 }
 
 // by frequency map
+/*
+NOTES & INTUITION (HashMap counting):
+- Count each number; the moment any count becomes > 1 -> duplicate -> return true.
+- Works but a HashSet is enough (we only need "seen or not", not the count).
+- Time: O(n) average, Space: O(n).
+*/
 
 // class Solution {
 //     public boolean containsDuplicate(int[] nums) {
@@ -37,6 +43,13 @@ public class ContainsDuplicate {
 
 
 // by sorting and comparing the adjacents
+/*
+NOTES & INTUITION (sort, then check neighbours):
+- After sorting, equal values sit next to each other, so only adjacent pairs
+  need checking.
+- Modifies the input array (in-place sort).
+- Time: O(n log n), Space: O(1) extra (ignoring sort's internal stack).
+*/
 
 // class Solution {
 //     public boolean containsDuplicate(int[] nums) {
@@ -52,6 +65,13 @@ public class ContainsDuplicate {
 
 
 
+/*
+NOTES & INTUITION (HashSet add() trick):
+- set.add(x) returns false if x is already present -> duplicate found.
+- Raw `HashSet` (no generics) and the unused `Boolean is` work but are sloppy;
+  prefer HashSet<Integer> and `return false`.
+- Time: O(n) average, Space: O(n).
+*/
 // class Solution {
 //     public boolean containsDuplicate(int[] nums) {
 //         HashSet set = new HashSet();
