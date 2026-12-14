@@ -21,6 +21,15 @@ public class CapitalizeTheTitle {
 
 
 
+/*
+NOTES & INTUITION (split words + StringBuilder, built-in case methods):
+- split(" ") works since words are separated by exactly one space.
+- Word length <= 2 -> whole word lowercase; else first char uppercase +
+  substring(1).toLowerCase().
+- Append " " only between words (i < words.length - 1) -> no trailing space.
+- StringBuilder avoids O(n^2) string concatenation.
+- Time: O(n), Space: O(n).
+*/
 //class Solution {
 //    public String capitalizeTitle(String title) {
 //        StringBuilder sb = new StringBuilder();
@@ -46,6 +55,14 @@ public class CapitalizeTheTitle {
 
 //another approach
 
+/*
+NOTES & INTUITION (char-by-char version):
+- Same rule (length <= 2 -> all lowercase, else Capitalize first letter), but
+  converts each character manually with Character.toLowerCase/toUpperCase.
+- Appends a space after EVERY word, then trim() removes the extra trailing one
+  (the commented setLength(len - 1) is the alternative).
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public String capitalizeTitle(String title) 
 //     {
