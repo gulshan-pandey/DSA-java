@@ -32,6 +32,17 @@ public class SplitArrayLargestSum {
 
 
 
+/*
+NOTES & INTUITION (Linear search over the answer range - TLE):
+- Answer (largest part sum) lies in [max(nums), sum(nums)]:
+  max -> every element alone, sum -> whole array as one part.
+- For each candidate maxnum, greedily pack elements into parts while
+  temp + nums[i] <= maxnum; count how many parts are needed.
+- Caveat: the check is `count == k` (comment says changed to <= but code wasn't);
+  part count can jump over k (e.g. [1,1,1,1], k=3 -> counts 4 then 2), so it
+  can return -1. `count <= k` is the correct check.
+- Time: O(n * (sum - max)) -> TLE, Space: O(1).
+*/
 // Linear Search ---> TLE
 
 
@@ -73,6 +84,17 @@ public class SplitArrayLargestSum {
 
 
 
+/*
+NOTES & INTUITION (Binary search on answer - "min of max" pattern):
+- Same as Allocate Books / Painter's Partition / Ship Packages in D days.
+- Monotonic: bigger allowed max-sum -> fewer parts needed. So binary search
+  the smallest maxSum whose greedy part count <= k.
+- low = max element (no part can be smaller), high = total sum.
+- count > k -> maxSum too small -> low = mid+1; else try smaller -> high = mid-1.
+- Loop ends with low = first feasible value -> return low.
+- Using fewer than k parts is fine: any part can be split further.
+- Time: O(n * log(sum - max)), Space: O(1).
+*/
 // Binary Search
 
 class Solution {
