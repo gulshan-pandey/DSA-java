@@ -32,6 +32,16 @@ public class MaximumErasureValue {
 
 //hashmap approach
 
+/*
+NOTES & INTUITION (Sliding window + HashMap value -> last index):
+- Problem = max-sum subarray with all unique elements (all values positive,
+  so a bigger unique window is always at least as good).
+- map only holds elements of the current window. On a duplicate, jump l to
+  (its index + 1), subtracting and removing every element we skip.
+- Then add nums[r] (index + sum) and update the max.
+- Each element is removed at most once -> Time: O(n), Space: O(n).
+- Could also use a prefix-sum array to get window sums without the loop.
+*/
 class Solution {
     public int maximumUniqueSubarray(int[] nums) {
         int maxsum =0;
@@ -66,6 +76,14 @@ class Solution {
 //hashset approach
 
 
+/*
+NOTES & INTUITION (Sliding window + HashSet):
+- Same as "longest substring without repeating chars" but maximize SUM.
+- While nums[r] already in set, remove nums[l] from set and sum, l++.
+- Then add nums[r], update maxSum.
+- Needs Set/HashSet imports.
+- Time: O(n) (each element added/removed once), Space: O(n).
+*/
 // class Solution {
 //     public int maximumUniqueSubarray(int[] nums) {
 //         Set<Integer> set = new HashSet<>();
