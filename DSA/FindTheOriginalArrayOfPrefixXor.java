@@ -26,6 +26,14 @@ Explanation: We have pref[0] = arr[0] = 13.
 
 
 
+/*
+NOTES & INTUITION (XOR cancels itself):
+- pref[i+1] = pref[i] ^ arr[i+1]. XOR both sides with pref[i] -> arr[i+1] = pref[i] ^ pref[i+1]
+  because x ^ x = 0 and x ^ 0 = x.
+- arr[0] = pref[0] (nothing before it).
+- The length == 1 check is optional; the loop would just not run.
+- Time: O(n), Space: O(n) for the output array.
+*/
 class Solution {
     public int[] findArray(int[] pref) {
         if(pref.length==1) return new int[] {pref[0]};
