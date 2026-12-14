@@ -30,6 +30,15 @@ public class ArrayLeaders {
 
 // Most optimal
 
+/*
+NOTES & INTUITION (scan from the right, keep running max):
+- A leader must be >= everything to its right -> walk right to left keeping
+  `max` = largest element seen so far on the right.
+- Last element is always a leader (added first).
+- `max <= arr[i]` (not <) because an element EQUAL to the right max also counts.
+- Leaders are collected right-to-left, so Collections.reverse gives original order.
+- Time: O(n), Space: O(1) extra (besides the output list).
+*/
 // class Solution {
 //     // Function to find the leaders in the array.
 //     static ArrayList<Integer> leaders(int n, int arr[]) {
@@ -59,6 +68,16 @@ public class ArrayLeaders {
 
 // by using stack for find next greater element
 
+/*
+NOTES & INTUITION (monotonic stack, Next Greater Element):
+- An element is a leader iff it has NO strictly greater element to its right.
+- Classic NGE: traverse right to left, pop while stack top <= arr[i]; whatever
+  remains on top is the next greater; empty stack -> ans[i] = -1 -> leader.
+- Popping `<=` makes equal elements not count as "greater" -> equals stay leaders.
+- Caveat: -1 is used as the "no greater" marker; fine here since inputs are positive.
+- Overkill vs the running-max approach but good NGE practice.
+- Time: O(n) amortized (each element pushed/popped once), Space: O(n).
+*/
 // class Solution {
 //     // Function to find the leaders in the array.
 //     static ArrayList<Integer> leaders(int n, int arr[]) {
