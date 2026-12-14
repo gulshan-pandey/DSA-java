@@ -35,6 +35,17 @@ public class MergeSortedArray {
 
 
 
+/*
+NOTES & INTUITION (three pointers, fill from the BACK):
+- nums1 has free space at the end, so merge from largest to smallest: write at r
+  (last slot) the bigger of nums1[r1] and nums2[r2]. Writing from the back never
+  overwrites an unread nums1 element.
+- Loop only while r2 >= 0: once nums2 is exhausted, the remaining nums1 elements
+  are already in their correct place.
+- r1 >= 0 check handles m == 0 / nums1 used up -> just copy nums2.
+- if(n<=0) return is an early exit (the while would also skip it).
+- Time: O(m+n), Space: O(1).
+*/
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
         if(n<=0) return;
@@ -57,6 +68,17 @@ class Solution {
 
 
 //SIMPLE BINARY SEARCH ALGO RECURSIVELY
+/*
+NOTES & INTUITION (unrelated snippet: recursive binary search):
+- Not part of Merge Sorted Array - looks like a Search in Rotated Sorted Array
+  style helper pasted here (it sits inside the Solution class as a comment).
+- helper(s, e): mid = s + (e-s)/2 avoids int overflow; s > e -> not found (-1).
+- Recurse left if target in [nums[s], nums[mid]), right if in [nums[mid], nums[e]].
+- Caveat: these range checks only cover sorted halves; for a ROTATED array it misses
+  cases (e.g. target in the unsorted half) and returns -1 - a proper rotated search
+  first checks which half is sorted.
+- Time: O(log n), Space: O(log n) recursion stack.
+*/
 
 
     // class Solution {
