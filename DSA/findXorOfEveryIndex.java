@@ -10,6 +10,13 @@ public class findXorOfEveryIndex {
 
 
 
+/*
+NOTES & INTUITION (Prefix XOR inverse):
+- pref[i] = pref[i-1] ^ arr[i]  ->  XOR both sides with pref[i-1]:
+  arr[i] = pref[i-1] ^ pref[i]  (x ^ x = 0 cancels the common prefix).
+- arr[0] = pref[0]. The length == 1 special case is redundant (loop just won't run).
+- Time: O(n), Space: O(1) extra besides the output array.
+*/
 // class Solution {
 //     public int[] findArray(int[] pref) {
 //         if(pref.length==1) return new int[] {pref[0]};
