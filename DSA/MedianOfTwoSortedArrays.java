@@ -27,6 +27,15 @@ public class MedianOfTwoSortedArrays {
 
 
 // brute force O(nlogn)
+/*
+NOTES & INTUITION (copy both arrays + sort):
+- Simplest idea: put everything in one array, sort, read the middle.
+- Even length: average of ans[(len-1)/2] and ans[(len-1)/2 + 1] (the two middles).
+  Odd length: ans[len/2].
+- Cast to double before dividing (here the sum is cast, then /2 -> double division).
+- Ignores that inputs are already sorted -> wasteful.
+- Time: O((m+n) log(m+n)), Space: O(m+n).
+*/
 
 // class Solution {
 //     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
@@ -55,6 +64,15 @@ public class MedianOfTwoSortedArrays {
 
 
 //O(n) approach
+/*
+NOTES & INTUITION (two-pointer merge, like merge step of merge sort):
+- Both arrays are sorted -> merge them with pointers i, j into ans in O(m+n).
+- After the main loop, copy whatever is left in either array.
+- Then pick the median exactly like the brute force (even -> avg of two middles).
+- Time: O(m+n), Space: O(m+n) for the merged array.
+- Not the required O(log(m+n)); the optimal is binary search on partition of the
+  smaller array.
+*/
 
 // class Solution {
 //     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
@@ -99,6 +117,16 @@ public class MedianOfTwoSortedArrays {
 // O(n)  && O(1)
 
 
+/*
+NOTES & INTUITION (merge without storing, only track the 2 middle elements):
+- We only need the elements at merged indices idx1 = size/2 - 1 and idx2 = size/2,
+  so simulate the merge with counter k and grab values when k hits those indices.
+- Odd size -> median is element2 (index size/2). Even -> (element1 + element2) / 2.0.
+- 2.0 forces double division; three loops = main merge + leftovers of each array.
+- Could break early once k > idx2 (they don't, still correct).
+- Edge: total size 1 -> idx1 = -1 never matches, but odd case only uses element2.
+- Time: O(m+n), Space: O(1). Optimal O(log(min(m,n))) uses binary search on partitions.
+*/
 class Solution {
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
          int m = nums1.length;
