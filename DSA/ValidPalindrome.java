@@ -50,6 +50,14 @@ public class ValidPalindrome {
 
 //  useing regular expression
 
+/*
+NOTES & INTUITION (Regex clean-up + two pointers):
+- replaceAll("[^0-9a-zA-Z]", "") drops every non-alphanumeric char, then lowercase.
+- Compare from both ends moving inward; any mismatch -> false.
+- Regex is short to write but slower (builds a new string, regex engine overhead).
+- Leftover println is only debug output.
+- Time: O(n), Space: O(n) for the cleaned string.
+*/
 // class Solution {
 //     public boolean isPalindrome(String s) {
 //         if(s.length()<=1) return true;
@@ -76,6 +84,14 @@ public class ValidPalindrome {
 //using stringbuilder
 
 
+/*
+NOTES & INTUITION (Filter into StringBuilder + compare with reverse):
+- Keep only [a-z0-9] after lowercasing, then check sb equals its reverse.
+- GOTCHA: sb.reverse() reverses IN PLACE (mutates sb). It still works because
+  sb.toString() is evaluated before sb.reverse() in the equals expression.
+  The println line also reverses sb once - comparison stays correct, but it's confusing.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public boolean isPalindrome(String s){
 //         var sb = new StringBuilder();
@@ -96,6 +112,13 @@ public class ValidPalindrome {
 //by using char array and string builder
 
 
+/*
+NOTES & INTUITION (Filter into StringBuilder + two pointers):
+- Build a cleaned lowercase string of only letters/digits, then two pointers i, j
+  from both ends; mismatch -> false.
+- Length <= 1 after cleaning -> trivially a palindrome (e.g. " " -> "").
+- Time: O(n), Space: O(n) for the StringBuilder.
+*/
 // class Solution {
 //  public boolean isPalindrome(String s) {
 //         StringBuilder sb = new StringBuilder();
@@ -127,6 +150,14 @@ public class ValidPalindrome {
 //using inbuilt method
 
 
+/*
+NOTES & INTUITION (In-place two pointers with Character.isLetterOrDigit):
+- No cleaned copy: inner while-loops skip non-alphanumerics from the left and the
+  right (guarded by l < r), then compare the two chars.
+- Character.isLetterOrDigit also accepts non-ASCII letters/digits (fine for this problem).
+- Time: O(n), Space: O(n) only because toLowerCase() creates a copy
+  (compare with Character.toLowerCase per char for O(1)).
+*/
 // class Solution {
 //     public boolean isPalindrome(String s) {
 //         if(s.length() <= 1) return true;
@@ -158,6 +189,14 @@ public class ValidPalindrome {
 //straight manual solution and optimal
 
 
+/*
+NOTES & INTUITION (Manual two pointers, one move per iteration):
+- Each loop iteration does exactly one thing: skip a bad char on the left, OR skip
+  a bad char on the right, OR compare (mismatch -> false), OR move both inward.
+- isAlphanumeric() checks 'a'-'z' and '0'-'9' only, which is enough because the
+  string was lowercased first (digits count as valid characters!).
+- Time: O(n), Space: O(n) for the lowercase copy, otherwise O(1).
+*/
 class Solution {
    public boolean isPalindrome(String s) {
        if(s.length() <= 1) return true;
