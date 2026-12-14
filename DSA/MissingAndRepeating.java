@@ -23,6 +23,18 @@ public class MissingAndRepeating {
 
 
 // tutorial--> https://www.youtube.com/watch?v=9P7JDlQp-yo
+/*
+NOTES & INTUITION (index marking with negative sign):
+- Values are 1..n, so value v "maps" to index v-1. Visit each element and flip
+  arr[v-1] to negative to mark "v was seen".
+- Use Math.abs(arr[i]) because that cell may already have been flipped.
+- If arr[v-1] is already negative -> v seen twice -> repeating (ans[0]).
+- After the pass, the index i still positive was never marked -> missing = i+1 (ans[1]).
+- Output order: [repeating, missing].
+- Caveat: modifies the input array (signs). Alternatives: math with sum and
+  sum of squares (watch overflow -> long), or XOR.
+- Time: O(n), Space: O(1) extra.
+*/
 
 class Solve {
     int[] findTwoElement(int arr[]) {
