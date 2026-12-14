@@ -28,6 +28,13 @@ public class KthMissingPositiveNumber {
 
 //LINEAR SEARCH ---brute force
 
+/*
+NOTES & INTUITION (Walk numbers 1, 2, 3, ... and count gaps):
+- `current` goes 1, 2, 3...; pointer i over arr. If current == arr[i] it's present
+  (i++), otherwise it's missing (count++). Return current when count hits k.
+- i < arr.length check handles the case where the answer is beyond the last element.
+- Time: O(n + k), Space: O(1).
+*/
 // class Solution {
 //     public int findKthPositive(int[] arr, int k) {
 //         int current =1;
@@ -58,6 +65,15 @@ public class KthMissingPositiveNumber {
 
 // BINARY SEARCH
 
+/*
+NOTES & INTUITION (Binary search on "missing count"):
+- With no gaps, arr[i] would be i+1. So missing numbers before index i =
+  arr[i] - (i+1), and this count is non-decreasing -> binary search it.
+- Find the last index where missing < k; after the loop max = that index, min = max+1.
+- Answer = arr[max] + (k - missing(max)) = arr[max] + k - arr[max] + max + 1
+  = max + 1 + k = min + k. (Also works when max = -1 -> answer is just k.)
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
    public int findKthPositive(int[] arr, int k) {
      
