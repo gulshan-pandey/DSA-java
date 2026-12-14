@@ -57,6 +57,16 @@ public class DetermineIfTwoStringsAreClose {
  */
 
 
+/*
+NOTES & INTUITION (Same char set + same multiset of frequencies):
+- Op 1 (swap) means order doesn't matter -> only counts matter.
+- Op 2 (swap labels of two existing chars) lets counts move between chars,
+  but can't create a new char -> both strings need the SAME set of chars,
+  and the sorted frequency arrays must match.
+- arr/arr2 are presence flags; Arrays.equals compares the char sets.
+- Sorting a fixed size-26 array is O(26 log 26) = O(1).
+- Time: O(n), Space: O(1) (four arrays of 26).
+*/
 class Solution {
     public boolean closeStrings(String word1, String word2) {
         if(word1.length()!=word2.length()) return false;
@@ -87,6 +97,16 @@ class Solution {
 
 
 //Most Optimal Solution
+/*
+NOTES & INTUITION (Two freq arrays only, one-way presence check):
+- Same two conditions, but presence is checked directly from the counts
+  (arr1[i] > 0 but arr2[i] == 0 -> false), so no extra flag arrays.
+- One direction is enough: if sorted freqs match, both have the same number
+  of non-zero counts, so if every char of word1 is in word2 the sets are equal.
+- Check presence BEFORE sorting (sorting loses which index is which char).
+- ch - 97 is the same as ch - 'a'.
+- Time: O(n), Space: O(1).
+*/
 
 
 
