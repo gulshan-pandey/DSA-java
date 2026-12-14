@@ -32,6 +32,17 @@ public class LongestRepeatingCharacterReplacement {
 
 //the idea is to keep iterating through the string and put there Chars and there frequency on the hashmap and findout the highest frequency and substract it from the current size of the string
 
+/*
+NOTES & INTUITION (Sliding window + HashMap freq, non-shrinking window):
+- A window is valid if (windowLen - countOfMostFrequentChar) <= k, i.e. the
+  chars we must replace fit in k operations.
+- mostFreq is never decreased when shrinking. That's OK: the answer only grows
+  when a window with a bigger mostFreq appears, so a stale (too high) mostFreq
+  just keeps the window size constant (slides) instead of growing.
+- Uses `if` instead of `while`: window shrinks by at most 1 per step, so it
+  slides rather than shrinks - still gives the correct max length.
+- Time: O(n), Space: O(26) -> O(1).
+*/
 // class Solution {
 //     public int characterReplacement(String s, int k) {
 //         int start = 0;
@@ -63,6 +74,16 @@ public class LongestRepeatingCharacterReplacement {
 
 // the idea is same but the data structure is different
 
+/*
+NOTES & INTUITION (Sliding window + int[26] count array):
+- Same idea: replacements needed = windowLen - maxCount; keep it <= k.
+- int[26] indexed by (c - 'A') is faster/lighter than a HashMap (only
+  uppercase letters per constraints).
+- `while` here instead of `if`; with the never-decreasing maxCount it still
+  runs at most once per step in practice. maxCount is not recomputed on shrink
+  (intentional - see note above).
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public int characterReplacement(String s, int k) {
         int start = 0;
