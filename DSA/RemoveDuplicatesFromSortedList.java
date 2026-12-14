@@ -33,6 +33,15 @@ public class RemoveDuplicatesFromSortedList {
  */
 
 //----------------------Solution---------------
+/*
+NOTES & INTUITION (single pointer, skip equal next):
+- Sorted list -> duplicates are adjacent.
+- If node.next has the same value, unlink it (node.next = node.next.next) and
+  stay on the same node (there may be more duplicates); else move forward.
+- Only advance when the next value differs - that's the key trick.
+- head == null -> return null.
+- Time: O(n), Space: O(1).
+*/
 
 //  class Solution {
 //     public ListNode deleteDuplicates(ListNode head) {
@@ -52,6 +61,17 @@ public class RemoveDuplicatesFromSortedList {
 
 
 
+/*
+NOTES & INTUITION (prev / curr two pointers):
+- prev = last kept node, curr = node being checked.
+- Same value -> unlink curr (prev.next = curr.next) and move curr ahead.
+- Different value -> prev = curr.
+- Caveat: the else-branch does NOT advance curr, so the next iteration compares
+  prev with itself (equal) and that branch moves curr forward. It still gives
+  the right answer, but it's an accidental extra step - cleaner to also do
+  curr = curr.next in the else.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public ListNode deleteDuplicates(ListNode head) {
 //         if(head==null) return head;
