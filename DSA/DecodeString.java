@@ -40,6 +40,18 @@ public class DecodeString {
 
 
 
+/*
+NOTES & INTUITION (Single Stack<Character>, expand on ']'):
+- Push every char until ']' appears; ']' closes the innermost bracket.
+- On ']': pop chars until '[' (this is the inner string, reversed), pop '[',
+  then pop all digits (k, also reversed - handles multi-digit k like 12).
+- Reverse both, repeat the string k times, push the result back char by char
+  so outer brackets can treat it as plain text (handles nesting).
+- At the end pop everything and reverse to get the answer.
+- Uses `var` (Java 10+) and String.repeat (Java 11+).
+- Time: O(output length * nesting depth) since chars get re-pushed,
+  Space: O(output length).
+*/
 class Solution {
     public String decodeString(String s) {
         
@@ -87,6 +99,17 @@ class Solution {
 
 
 // Alternatively without using String buffer
+/*
+NOTES & INTUITION (Stack<String>, push decoded chunks as whole strings):
+- Same idea, but the repeated result is pushed back as ONE string, so it
+  isn't re-pushed char by char.
+- Prepending (stack.pop() + encodedString) builds pieces in correct order,
+  so no reverse needed.
+- isNumeric uses regex "\\d+" - works since each digit is its own entry.
+- Caveat: String += in loops creates new strings each time (O(L^2) worst
+  case); a StringBuilder would be faster.
+- Time: ~O(output length^2) worst, Space: O(output length).
+*/
 
 
 
