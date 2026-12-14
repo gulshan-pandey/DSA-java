@@ -40,6 +40,16 @@ public class FindMinimumInRotatedSortedArray {
 
 
 
+/*
+NOTES & INTUITION (binary search, min is smaller than both neighbours):
+- If nums[l] <= nums[h] the current range is sorted -> nums[l] is the min.
+- The min is the only element smaller than both of its neighbours (indices wrap with % n).
+- If nums[l] <= nums[mid], left half is sorted -> min lies to the right (l = mid+1),
+  else it is in the left part (h = mid-1).
+- Gotcha: variable names `next`/`prev` are swapped (next = mid-1, prev = mid+1), still works
+  because both neighbours are checked.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //     public int findMin(int[] nums) {
 //     int n=nums.length;
@@ -70,6 +80,15 @@ public class FindMinimumInRotatedSortedArray {
 
 // different approach
 
+/*
+NOTES & INTUITION (find the break point where nums[i] > nums[i+1]):
+- Not rotated (nums[0] <= nums[n-1]) -> answer is nums[0].
+- If nums[mid] > nums[mid+1] -> nums[mid+1] is the min; if nums[mid] < nums[mid-1] -> nums[mid].
+  The mid<h / mid>l guards prevent index out of range.
+- Else, nums[mid] <= nums[l] means the drop is on the left side -> h = mid-1, else l = mid+1.
+- Needs unique elements (as the problem guarantees).
+- Time: O(log n), Space: O(1).
+*/
 class Solution {
     public int findMin(int[] nums) {
         int n = nums.length;
@@ -102,6 +121,15 @@ class Solution {
 // Striver's approach
 
 
+/*
+NOTES & INTUITION (Striver: take min of the sorted half, then discard it):
+- At every step at least one half [l..m] or [m..h] is sorted.
+- If nums[l] <= nums[m] the left half is sorted -> its smallest is nums[l]; record it in
+  `min` and drop that half (l = m+1).
+- Else the right half [m..h] is sorted -> its smallest is nums[m]; record and go left (h = m-1).
+- Keeps a running `min` instead of locating the exact pivot - simple and safe.
+- Time: O(log n), Space: O(1).
+*/
 // class Solution {
 //     public int findMin(int[] nums) {
 //         int n = nums.length;
