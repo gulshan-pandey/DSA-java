@@ -43,6 +43,14 @@ public class MergeStringsAlternately {
 
 
 
+/*
+NOTES & INTUITION (two pointers + leftovers):
+- While both strings have chars, append one from w1 then one from w2.
+- Then append whatever remains in the longer string (only one of the two
+  leftover loops actually runs).
+- StringBuilder avoids O(n^2) string concatenation.
+- Time: O(n + m), Space: O(n + m) for the result.
+*/
 class Solution {
     public String mergeAlternately(String w1, String w2) {
         var sb = new StringBuilder();
@@ -71,6 +79,15 @@ class Solution {
 
 
 //CONCISE
+/*
+NOTES & INTUITION (single index, loop to the longer length):
+- One index i runs until BOTH strings are done (i < len1 || i < len2).
+- Each step appends w1[i] if it exists, then w2[i] if it exists -> naturally
+  handles the leftover tail without extra loops.
+- Note: the inline comment says "while both", but the || actually means
+  "while either string has characters left".
+- Time: O(max(n, m)) iterations, Space: O(n + m).
+*/
 
 
 // class Solution {
