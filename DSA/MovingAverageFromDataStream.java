@@ -27,6 +27,18 @@ public class MovingAverageFromDataStream {
 
 }
 
+/*
+NOTES & INTUITION (circular array / queue + running sum):
+- Fixed-size circular buffer of `size` slots acts as a queue of the last `size` values.
+- Keep a running `sum` so each next() is O(1): add new val, and once the window is
+  full, subtract the oldest (arr[front]) before overwriting it.
+- When full: front and rear both move forward by 1 (mod length); the new rear lands
+  exactly on the slot of the evicted oldest value.
+- front == -1 -> very first call (empty buffer) initializes both pointers to 0.
+- Divide by `size` until full, then by arr.length; cast to double before dividing.
+- Gotcha: int sum could overflow for huge streams (long would be safer).
+- Time: O(1) per next(), Space: O(size).
+*/
 class MovingAverage {
     int[] arr ;
     int front =-1;
