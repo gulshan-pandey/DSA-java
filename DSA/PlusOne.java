@@ -36,6 +36,14 @@ public class PlusOne {
 
 
 
+/*
+NOTES & INTUITION (carry from the last digit):
+- Add 1 from the right. If digit < 9 -> just increment and return (no carry, done).
+- If digit == 9 -> it becomes 0 and the carry moves left.
+- If the loop finishes, ALL digits were 9 (e.g. 999 -> 000): the answer is 1 followed
+  by zeros -> new array of length n+1 with ans[0] = 1 (rest default 0).
+- Time: O(n), Space: O(1) normally, O(n) only for the all-9s case.
+*/
 class Solution {
     public int[] plusOne(int[] digits) {
         for(int i =digits.length-1 ; i>=0;i--){
@@ -58,6 +66,14 @@ class Solution {
 
     // different apptoach using BigIntegers------ but very high time complexity
 
+/*
+NOTES & INTUITION (BigInteger conversion):
+- Build the number (num = num*10 + digit), add 1, convert back via toString().
+- BigInteger needed because up to 100 digits overflows long.
+- Works but slow: BigInteger multiply on each digit -> roughly O(n^2), plus extra
+  objects/strings. Needs `import java.math.BigInteger;` if uncommented.
+- Space: O(n).
+*/
 // class Solution {
 //     public int[] plusOne(int[] digits) {
 //         BigInteger num = BigInteger.ZERO;
