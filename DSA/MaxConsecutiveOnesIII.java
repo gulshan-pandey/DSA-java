@@ -23,6 +23,16 @@ public class MaxConsecutiveOnesIII {
      */
 }
 
+/*
+NOTES & INTUITION (Brute force - every start index):
+- Reframe: "flip at most k zeros" == longest subarray with at most k zeros.
+- For each i, extend j counting zeros; break as soon as zeros > k.
+- Caveat: zeros is reset only on break. If the inner loop reaches the end
+  without breaking, zeros carries into the next i. Harmless for the answer
+  (that start already reached the end -> no later start can be longer), but
+  cleaner to declare zeros inside the outer loop.
+- Time: O(n^2), Space: O(1).
+*/
 // class Solution {        // brute force   near about O(n^2)
 //     public int longestOnes(int[] nums, int k) {
 //         int zeros =0;
@@ -48,6 +58,15 @@ public class MaxConsecutiveOnesIII {
 
 
 
+/*
+NOTES & INTUITION (Sliding window, at most k zeros):
+- Window [left..right] is valid while it contains <= k zeros (those are the
+  ones we "flip").
+- Expand right; if zeros > k, move left forward (decrementing zeros when a 0
+  leaves) until valid again; then record right - left + 1.
+- k == 0 reduces to Max Consecutive Ones I.
+- Time: O(n) (each index enters/leaves once), Space: O(1).
+*/
 class Solution {            // optimal approach  by using sliding window
     public int longestOnes(int[] nums, int k) {
 
