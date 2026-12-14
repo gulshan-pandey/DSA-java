@@ -50,6 +50,17 @@ public class NearestSmallerElement {
 
 
 
+/*
+NOTES & INTUITION (monotonic increasing stack, left -> right):
+- Scan left to right; the stack holds candidates for "previous smaller" in
+  increasing order (bottom -> top).
+- For A[i], pop everything >= A[i]: those can never be the answer for any later
+  element, because A[i] is both closer and smaller-or-equal.
+- After popping, top (if any) is the nearest smaller on the left, else -1.
+- `>=` (not `>`) because we need STRICTLY smaller; equal values must be popped.
+- Push the value itself (not index) since only values are returned.
+- Time: O(n) (each element pushed/popped once), Space: O(n).
+*/
  class Solution {
     public int[] prevSmaller(int[] A) {
         
