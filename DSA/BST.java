@@ -1,5 +1,15 @@
 package DSA;
 
+/*
+NOTES & INTUITION (Binary Search Tree implementation - key concepts):
+- BST property: left subtree values < node.value < right subtree values,
+  so inorder traversal gives sorted order.
+- Each Node stores its own `height` (used later for balance checks / AVL).
+- height(null) = -1 so a leaf gets height max(-1,-1) + 1 = 0.
+- Search/insert cost O(h): O(log n) if balanced, O(n) if skewed
+  (e.g. inserting already-sorted data makes a linked-list-like tree).
+- This plain BST does NOT rebalance itself (that is what AVL rotations add).
+*/
 public class BST{
    public class Node{
         private int value;
@@ -34,6 +44,16 @@ public class BST{
     }
      
     
+    /*
+    NOTES & INTUITION (recursive insert):
+    - Public insert calls the private recursive one with root and re-assigns root
+      (needed when the tree is empty).
+    - Recursion returns the (possibly new) subtree root, which is attached back via
+      node.left = ... / node.right = ... -> no parent pointers needed.
+    - Duplicates are silently ignored (value == node.value matches neither if).
+    - Height is recomputed on the way back up the recursion.
+    - Time: O(h) per insert, populate() is O(n * h). Space: O(h) recursion stack.
+    */
     public void insert(int value){
         root = insert(value, root);
     }
@@ -61,6 +81,14 @@ public class BST{
     }
     
 
+    /*
+    NOTES & INTUITION (balanced check + display):
+    - A tree is height-balanced if at EVERY node |height(left) - height(right)| <= 1
+      AND both subtrees are balanced (checked recursively).
+    - Uses the stored heights, so each node is O(1) -> Time: O(n), Space: O(h).
+    - display() is a preorder traversal (node, left, right) printing a label
+      describing each node's parent and side.
+    */
     public boolean balanced(){
         return balanced(root);
     }
