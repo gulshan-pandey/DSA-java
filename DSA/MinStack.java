@@ -41,6 +41,15 @@ public class MinStack {
 
 
 
+/*
+NOTES & INTUITION (two stacks: values + running minimum):
+- minStack[i] = minimum of all elements in stack[0..i]; both stacks always have
+  the same size, so pop() just pops both and the previous min reappears.
+- push: if val is a new min push val, else push the current min again.
+- Every operation O(1); the example below shows the running mins (1 1 1 -1 -1).
+- Space: O(2n) -> O(n). (Could save space by pushing to minStack only when
+  val <= current min, and popping it only when the popped value == min.)
+*/
 // class MinStack {
 
 //     Stack<Integer> stack = new Stack<>();
@@ -78,6 +87,17 @@ public class MinStack {
 
 
 //most optimal approach 
+/*
+NOTES & INTUITION (single stack + min variable, save old min under new min):
+- Keep `min` in a variable. When pushing x <= min, first push the OLD min onto
+  the stack, then update min = x and push x. The old min is "buried" right below x.
+- pop: if the top equals min, popping it also means restoring the previous min,
+  which is the next element -> min = stack.pop().
+- `<=` (not <) is important so duplicate minimums each save their own old min.
+- `stack.peek() == min` compares Integer with int -> auto-unboxing, so it's safe.
+- Class is named `minStack` (lowercase) to avoid clashing with MinStack below.
+- Time: O(1) per op, Space: O(n) (extra slot only when a new min is pushed).
+*/
 
   class minStack {
 
@@ -119,6 +139,17 @@ public int getMin() {
 
 
 
+/*
+NOTES & INTUITION (one stack storing pairs: value then min-so-far):
+- Each push stores 2 entries: the value, then min(value, previous min) on top.
+- getMin = peek() (top entry is always the current min).
+- top = stack.get(size - 2) -> the actual value just below the min entry.
+- pop removes both entries, so the previous pair's min is back on top.
+- Same idea as the two-stack version, just interleaved into one stack.
+- Note: this file also has `public class MinStack` above, so this second
+  top-level MinStack has a name clash if compiled together in this file.
+- Time: O(1) per op, Space: O(2n).
+*/
 class MinStack {
     Stack<Integer> stack;
 
