@@ -44,6 +44,14 @@ public class SuccessfulPairsOfSpellsAndPotions {
 
 
 
+/*
+NOTES & INTUITION (Brute force - check every pair):
+- For each spell, multiply with every potion and count products >= success.
+- GOTCHA: spells[i]*potions[j] is int*int -> can overflow (1e5 * 1e5 = 1e10)
+  before comparing with the long `success`; cast to long to be safe.
+- `count=0` at the end is redundant (count is re-declared each iteration).
+- Time: O(n*m) -> TLE for large inputs, Space: O(1) extra (besides ans).
+*/
 // class Solution {
 //     public int[] successfulPairs(int[] spells, int[] potions, long success) {
 //         int []ans  =new int[spells.length];
@@ -68,6 +76,15 @@ public class SuccessfulPairsOfSpellsAndPotions {
 
 
 
+/*
+NOTES & INTUITION (Sort potions + binary search per spell):
+- After sorting potions, if potion[mid] works then every potion to its right
+  works too (monotonic) -> binary search for the FIRST successful index.
+- On success move high = mid-1 (look for an earlier one), else low = mid+1.
+  Loop ends with `low` = first successful index -> count = potions.length - low.
+- `(long) potions[mid]*spells[i]` cast avoids int overflow.
+- Time: O(m log m + n log m), Space: O(1) extra (sort is in-place, besides ans).
+*/
 class Solution {
     public int[] successfulPairs(int[] spells, int[] potions, long success) {
         int []ans  =new int[spells.length];
@@ -100,6 +117,15 @@ class Solution {
 
 // MOST OPTIMIZED    by precomputing the needed value and then do binary search
 
+/*
+NOTES & INTUITION (Precompute needed potion + lowerBound):
+- Instead of multiplying inside the search, compute the minimum potion needed:
+  needed = ceil(success / spell) = (success + spell - 1) / spell (integer ceil trick).
+- lowerBound = first index with potions[idx] >= needed (half-open [low, high)
+  with high = length, so idx can be m when no potion works -> ans = 0).
+- No multiplication in the search -> no overflow risk at all.
+- Time: O(m log m + n log m), Space: O(1) extra.
+*/
 // class Solution {
 //     public int[] successfulPairs(int[] spells, int[] potions, long success) {
 //         int n = spells.length, m = potions.length;
