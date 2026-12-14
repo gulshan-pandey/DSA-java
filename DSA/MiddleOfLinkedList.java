@@ -7,6 +7,15 @@ public class MiddleOfLinkedList {
 
 
 
+/*
+NOTES & INTUITION (slow/fast pointers - tortoise and hare):
+- fast moves 2 steps, slow moves 1; when fast reaches the end, slow is halfway.
+- Loop condition fast != null && fast.next != null -> for even length slow ends
+  on the SECOND middle (e.g. 1-2-3-4 -> 3).
+- Returns slow.data (GFG returns the value, not the node).
+- One pass, no counting needed.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     int getMiddle(Node head) {
 //         // Your code here.
@@ -25,6 +34,13 @@ public class MiddleOfLinkedList {
 
 
 
+/*
+NOTES & INTUITION (count length, then walk n/2 steps):
+- First pass counts nodes (num); second pass moves num/2 steps from head.
+- num/2 steps lands on the second middle for even length, same as slow/fast.
+- Two passes vs one pass for slow/fast, but same big-O.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     int getMiddle(Node head) {
 //         Node curr = head;
