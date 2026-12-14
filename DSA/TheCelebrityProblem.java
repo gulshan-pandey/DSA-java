@@ -27,6 +27,15 @@ public class TheCelebrityProblem {
 
 // NOTE : there can be only one celebrity
 // Brute force
+/*
+NOTES & INTUITION (Brute force - in-degree / out-degree counting):
+- Treat mat as a graph: Iknow[i] = out-degree, knowsme[j] = in-degree.
+- Celebrity: knows nobody (Iknow == 0) and known by everyone else (knowsme == n-1).
+- Skip i == j (diagonal) so self-knowledge doesn't count.
+- NOTE: the method signature line is missing here (the body sits directly in
+  the class), so this won't compile if uncommented as-is.
+- Time: O(n^2), Space: O(n).
+*/
 // class Solution {
 // int [] knowsme= new int[mat.length];
 //         int [] Iknow= new int[mat.length];
@@ -51,6 +60,16 @@ public class TheCelebrityProblem {
 //     }
 // }
 
+/*
+NOTES & INTUITION (Candidate elimination + verify):
+- One comparison eliminates one person: if candidate knows i -> candidate is not
+  a celebrity, so i becomes the candidate; if not -> i is not a celebrity
+  (candidate doesn't know i, but everyone must know the celeb).
+- After one pass only the survivor CAN be the celebrity, but it's not guaranteed
+  -> isCelebrity() checks: knows nobody (row all 0) and known by all (column all 1).
+- There can be at most one celebrity.
+- Time: O(n) (n-1 eliminations + 2n checks), Space: O(1).
+*/
 class Solution {
     // Function to find if there is a celebrity in the party or not.
     public int celebrity(int mat[][]) {
@@ -95,6 +114,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Two pointers top/down elimination):
+- top knows down -> top is not celeb (top++). down knows top -> down is not celeb
+  (down--). Neither knows the other -> neither is known by everyone -> drop both.
+- When top == down a single candidate remains; top > down -> everyone eliminated -> -1.
+- Final loop verifies: mat[top][i] == 0 (knows nobody) and mat[i][top] == 1 (known by all).
+- Time: O(n), Space: O(1).
+*/
 //optimized-------> tutorial  https://youtu.be/cEadsbTeze4?si=cT9ha6O_NjkvuiOd
 
 
@@ -142,6 +169,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Stack elimination):
+- Push everyone, then repeatedly pop two people A, B: if A knows B, A can't be the
+  celeb -> push B back; else B can't be (A doesn't know B) -> push A back.
+- Each round removes one person, so after n-1 rounds one candidate C is left.
+- Must still verify C (knows nobody, known by everyone) -> else -1.
+- Needs `import java.util.Stack;` (not imported in this file) if uncommented.
+- Time: O(n), Space: O(n) for the stack.
+*/
 // Stack based approach        
         
       
