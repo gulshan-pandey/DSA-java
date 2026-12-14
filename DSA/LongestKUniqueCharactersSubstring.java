@@ -30,6 +30,18 @@ public class LongestKUniqueCharactersSubstring {
 
 
 
+/*
+NOTES & INTUITION (Sliding window + frequency HashMap):
+- Expand r, add s[r] to the freq map. map.size() = number of distinct chars
+  in the window s[l..r].
+- While distinct > k, shrink from the left: decrement s[l], remove the key when
+  its count hits 0 (important, otherwise size() stays wrong), l++.
+- Only update the answer when map.size() == k EXACTLY (problem wants exactly
+  K unique, not at most K).
+- count starts at -1 so "no valid window" naturally returns -1 (the final
+  ternary is redundant but harmless).
+- Time: O(n), Space: O(k) (at most k+1 keys in the map).
+*/
 class Solution {
     public int longestkSubstr(String s, int k) {
         // code here
