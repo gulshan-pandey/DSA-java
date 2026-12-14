@@ -3,6 +3,17 @@ import java.util.HashMap;
 import java.util.Map;
 
 
+/*
+NOTES & INTUITION (rewrite subtractive pairs, then just add):
+- Only 6 subtractive forms exist: IV, IX, XL, XC, CD, CM. Replace each with its
+  purely additive spelling (IV -> IIII, IX -> VIIII, ...), so afterwards
+  every symbol just adds its value.
+- Then sum the value of each char via the map.
+- Caveats: HashMap with String keys is rebuilt on every call and each
+  replace() creates a new String -> correct but slow-ish constant factors.
+  Method is `static` (still works when LeetCode calls it on an instance).
+- Time: O(n), Space: O(n) for the rewritten strings.
+*/
 class Solution{
     public static int romanToInt(String s) {
         Map<String, Integer> map = new HashMap<>();
@@ -33,6 +44,14 @@ class Solution{
 
 
 // more optimized
+/*
+NOTES & INTUITION (scan right -> left, subtract if smaller):
+- In Roman numerals a smaller symbol BEFORE a larger one is subtracted (IV=4).
+- Going from the right, keep `prev` = largest value added so far; if the
+  current symbol is smaller than prev, subtract it, else add it and update prev.
+- int[128] indexed by the char itself (ASCII) = super fast lookup, no map.
+- Time: O(n), Space: O(1).
+*/
 
 // class Solution {
 //     public int romanToInt(String s) {
