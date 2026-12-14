@@ -33,6 +33,17 @@ public class MaximumSubarray {
 }
 
 // greedy approach
+/*
+NOTES & INTUITION (Kadane's algorithm):
+- currmax = best sum of a subarray that ENDS at index i.
+- At each i: either extend the previous subarray (currmax + nums[i]) or start
+  fresh at nums[i] -> whichever is larger. A negative running sum is never worth
+  carrying forward.
+- total = best currmax seen anywhere = answer.
+- Initialize both with nums[0] (not 0) so all-negative arrays return the largest
+  single element instead of 0.
+- Time: O(n), Space: O(1).
+*/
 
 class Solution {
     public int maxSubArray(int[] nums) {
