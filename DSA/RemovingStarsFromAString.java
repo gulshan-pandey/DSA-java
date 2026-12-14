@@ -42,6 +42,17 @@ public class RemovingStarsFromAString {
 
     // Using stacks
 
+/*
+NOTES & INTUITION (Stack):
+- A star deletes the closest char to its LEFT = the most recently kept char
+  -> LIFO -> stack: push letters, pop on '*'.
+- Remaining stack (bottom->top) is the answer; popping gives it reversed, so
+  reverse at the end.
+- Caveats: raw `new Stack()` (no <Character>), and `temp += stack.pop()` in a
+  loop is O(n^2) string concatenation - use StringBuilder.
+- Problem guarantees a char always exists for each star (no empty pop).
+- Time: O(n) (+ O(n^2) from the String +=), Space: O(n).
+*/
     
 // class Solution {
 //     public String removeStars(String s) {
@@ -67,6 +78,13 @@ public class RemovingStarsFromAString {
 
 // optimized approach
 
+/*
+NOTES & INTUITION (StringBuilder as the stack):
+- StringBuilder works as a stack: append = push, deleteCharAt(len-1) = pop.
+- No reverse needed since the builder is already in the correct order.
+- deleteCharAt at the END is O(1) (no shifting).
+- Time: O(n), Space: O(n).
+*/
 
 class Solution {
     public String removeStars(String s) {
@@ -84,6 +102,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (scan right -> left with a skip counter):
+- Going backwards, every '*' means "skip the next letter I see" -> count++.
+- A letter with count > 0 is deleted (count--); otherwise it survives -> append.
+- Survivors are collected in reverse order -> reverse() at the end.
+- Same idea as the "backspace string compare" trick.
+- Time: O(n), Space: O(n) for the output.
+*/
 // class Solution {
 //     public String removeStars(String s) {
 //         int count = 0, len = s.length();
