@@ -34,6 +34,14 @@ public class SubarraysWithKDifferentIntegers {
 
 
 
+/*
+NOTES & INTUITION (Brute force with a HashSet per start index):
+- For each start i, extend j and add nums[j] to a set; set.size() == number
+  of distinct values in nums[i..j]. Count when it equals k.
+- Could break early once size > k (it only grows).
+- Needs java.util.HashSet import if uncommented (file imports only HashMap).
+- Time: O(n^2), Space: O(n) -> TLE.
+*/
 // class Solution {        //brute force (generate all the possible subarrays)--> TLE
 //     public int subarraysWithKDistinct(int[] nums, int k) {
 //         int count=0;
@@ -59,6 +67,17 @@ public class SubarraysWithKDifferentIntegers {
 // the idea behind this approach is to use two ptr ans sliding window for the problem where we need to find all the subarrays with subarrays <=k ... then my modifying the solution to  calculate the function for  {subarrays<=k - subarrays<=k-1} by returning this function.
 
 
+/*
+NOTES & INTUITION (exactly(k) = atMost(k) - atMost(k-1)):
+- "Exactly k" is hard for sliding window (not monotonic), but "at most k"
+  is easy: expand end, shrink left while map.size() > k.
+- For each end, every start in [left..end] is valid -> count += end-left+1.
+- Subtracting atMost(k-1) leaves only windows with exactly k distinct.
+- HashMap value = frequency; remove the key when it hits 0 so size() is
+  the distinct count. `if(k<0) return 0` guards k-1 when k = 0.
+- Same trick works for "count subarrays with exactly k odd numbers / sum k" (binary).
+- Time: O(n) (two passes), Space: O(k).
+*/
 // class Solution {       
 //     public int subarraysWithKDistinct(int[] nums, int k) {
 
@@ -99,6 +118,18 @@ public class SubarraysWithKDifferentIntegers {
 
 
 
+/*
+NOTES & INTUITION (One pass: window [i..j] + iMost = leftmost valid start):
+- Map holds counts for window [i..j]. If distinct > k, shrink from i and
+  set iMost = i (new leftmost start that keeps exactly k distinct).
+- Then push i right while nums[i] occurs more than once in the window:
+  dropping a duplicate keeps the distinct count the same. Now i is the
+  RIGHTMOST start that still has k distinct.
+- Every start in [iMost..i] gives exactly k distinct for this j
+  -> count += i - iMost + 1 (only when map.size() == k).
+- iMost stays put while i moves for duplicates - that's the key trick.
+- Time: O(n) (i and j only move forward), Space: O(k).
+*/
 //tricky approach------> most optimal------(codeWitMik Approach2)
 
 
