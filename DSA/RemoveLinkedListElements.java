@@ -45,6 +45,14 @@ public class RemoveLinkedListElements {
  */
 
 
+/*
+NOTES & INTUITION (dummy node):
+- dummy -> head lets the head be deleted like any other node (no special case).
+- Look one ahead: if temp.next.val == val unlink it and stay on temp (the new
+  next may also match, e.g. [7,7,7,7]); else move temp forward.
+- Return dummy.next (the real, possibly new, head).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public ListNode removeElements(ListNode head, int val) {
 //         if(head==null) return head;
@@ -69,6 +77,13 @@ public class RemoveLinkedListElements {
 
 
 
+/*
+NOTES & INTUITION (no dummy, fix the head first):
+- First while: move head past all leading nodes equal to val.
+- Then the same look-ahead unlinking for the rest of the list.
+- `temp != null` check covers the case where every node was removed (head null).
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public ListNode removeElements(ListNode head, int val) {
 //         while (head != null && head.val == val) {
