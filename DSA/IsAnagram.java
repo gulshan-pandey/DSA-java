@@ -6,6 +6,15 @@ import java.util.LinkedList;
 import java.util.Map;
 
 public class IsAnagram {
+    /*
+    NOTES & INTUITION (Sort both + compare):
+    - Two strings are anagrams iff they have the same chars with the same counts,
+      i.e. their sorted char arrays are identical.
+    - Arrays.equals also handles different lengths (returns false).
+    - if/else can simply be `return Arrays.equals(char1, char2);`.
+    - Time: O(n log n), Space: O(n) for the char arrays.
+    - Alt: int[26] count array (++ for s, -- for t, all zero?) -> O(n), O(1).
+    */
     public boolean isAnagram(String s, String t) {
         
         char[] char1 = s.toCharArray();
@@ -32,6 +41,15 @@ public class IsAnagram {
 
 // to calculate the frequency of the element of the array using hashmaps
 
+/*
+NOTES & INTUITION (HashMap frequency count + max entry):
+- map: element -> count. containsKey ? count+1 : 1
+  (shorter: map.put(x, map.getOrDefault(x, 0) + 1) or map.merge(x, 1, Integer::sum)).
+- Iterate map.entrySet() to find the entry with the largest value = most frequent element.
+- Ties: strict `>` keeps the first one seen in HashMap iteration order (not array order).
+- Commented stream version: entrySet().stream().max(comparingByValue()).
+- Time: O(n), Space: O(k) where k = distinct elements.
+*/
 class frequency{
     
     public static void count(int[] arr){
