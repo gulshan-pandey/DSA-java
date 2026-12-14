@@ -78,6 +78,17 @@ public class IntersectionOfTwoLinkedLists {
 
 
  
+/*
+NOTES & INTUITION (Length difference alignment):
+- Nodes after the intersection are shared, so both lists have the same tail length.
+  Skip |size1 - size2| nodes in the longer list -> both pointers are equally far from the end.
+- Then move together; first node where headA == headB (reference compare, not val) is the answer.
+- No intersection -> both reach null together -> return null.
+- Doesn't modify the lists (required by the problem).
+- Time: O(n + m), Space: O(1).
+- Alt: two pointers that switch to the other head at the end (a -> headB, b -> headA)
+  meet at the intersection after at most n + m steps.
+*/
 //  class Solution {
 //     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
 //         int size1=0;
