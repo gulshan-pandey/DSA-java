@@ -36,6 +36,15 @@ public class  UniqueNumberOfOccurrences {
 
 
 
+/*
+NOTES & INTUITION (Frequency map + HashSet of counts):
+- Count each value in a HashMap, then put every count into a HashSet.
+- set.add() returns false if the count is already present -> two values share the
+  same frequency -> return false.
+- The second set.add(...) after the check is redundant (already added).
+- Alternative: compare map.size() with new HashSet<>(map.values()).size().
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public boolean uniqueOccurrences(int[] arr) {
         
