@@ -36,6 +36,18 @@ public class NumberOfIslands {
 
 
 
+/*
+NOTES & INTUITION (BFS flood fill, count connected components):
+- Each time the outer loops hit an unvisited '1', that's a NEW island -> count++,
+  then BFS from it to "sink" the whole island (mark all connected land as '0').
+- Marking '0' when ADDING to the queue (not when removing) prevents the same cell
+  from being queued twice.
+- dirs = 4 neighbours (right, down, left, up); the 4 `continue` checks are just
+  bounds checking, then skip water/visited.
+- The `size` level loop isn't needed here (no level counting) but does no harm.
+- Gotcha: modifies the input grid (use a visited[][] if that's not allowed).
+- Time: O(m*n), Space: O(min(m, n)) for the BFS queue (worst case O(m*n)).
+*/
 class Solution {
 
         public void bfs(char [][] grid, int r, int c, int [][] dirs){
@@ -124,6 +136,14 @@ class Solution {
 // DFS Approach
 
 
+/*
+NOTES & INTUITION (DFS flood fill with direction array):
+- Same counting idea: every unvisited '1' starts a new island, DFS sinks all of it.
+- Mark current cell '0' first, then recurse only into in-bounds neighbours that are '1'
+  (check BEFORE recursing, so no invalid calls are made).
+- Gotcha: recursion depth can reach m*n on one huge island -> possible StackOverflow.
+- Time: O(m*n), Space: O(m*n) recursion stack worst case.
+*/
 // class Solution {
 
 //     public void dfs(char[][] grid, int i, int j, int[][] dirs) {
@@ -180,6 +200,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (simplest recursive DFS):
+- Base case does ALL the checks: out of bounds OR water/visited -> return.
+  So we can blindly call dfs on all 4 neighbours (i+1, j+1, i-1, j-1).
+- Set grid[i][j] = '0' before recursing so we never come back to this cell.
+- In numIslands: every '1' found = one island; dfs sinks the rest of it.
+- Time: O(m*n), Space: O(m*n) recursion stack worst case.
+*/
 // class Solution {
 
 
