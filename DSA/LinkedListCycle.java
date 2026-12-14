@@ -49,6 +49,17 @@ public class LinkedListCycle {
 
 // Intuition -> use slow and fast to detect the cycle in the LL
 
+/*
+NOTES & INTUITION (Floyd's tortoise and hare):
+- slow moves 1 step, fast moves 2. If there's a cycle, fast enters it and gains
+  1 node per step on slow, so they must meet -> return true.
+- No cycle -> fast reaches the end (fast.next or fast.next.next is null) -> false.
+- head == null check first; loop condition guards fast.next.next from NPE.
+- Compare node references (slow == fast), not values.
+- Note: `public class Solution` would clash with the public class in this file
+  if uncommented here (fine on LeetCode).
+- Time: O(n), Space: O(1). (Alt: HashSet of visited nodes -> O(n) space.)
+*/
 
 // public class Solution {
 //     public boolean hasCycle(ListNode head) {
