@@ -29,6 +29,16 @@ public class MinimumCostOfRopes {
 }
 
 
+/*
+NOTES & INTUITION (greedy with min-heap, like Huffman coding):
+- A rope's length is paid again every time it is part of a later merge, so the
+  ropes merged early are counted most often -> always merge the two SMALLEST.
+- Min-heap gives the two smallest in O(log n): poll twice, add their sum to cost,
+  push the sum back as a new rope. Stop when one rope is left.
+- Single rope -> loop never runs -> cost 0.
+- long used for values/cost to avoid overflow.
+- Time: O(n log n), Space: O(n) for the heap.
+*/
 class Solution {
     // Function to return the minimum cost of connecting the ropes.
     public long minCost(long[] arr) {
