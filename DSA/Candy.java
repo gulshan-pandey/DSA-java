@@ -31,6 +31,16 @@ public class Candy {
 
 
 
+/*
+NOTES & INTUITION (two passes: left-to-right, then right-to-left):
+- Give everyone 1 candy first (each child needs at least one).
+- Pass 1 (L -> R): if rating[i] > rating[i-1], candies[i] = candies[i-1] + 1
+  -> fixes the LEFT neighbour rule.
+- Pass 2 (R -> L): if rating[i] > rating[i+1], candies[i] = max(candies[i], candies[i+1] + 1)
+  -> fixes the RIGHT neighbour rule without breaking pass 1 (that's why max).
+- Equal ratings have no constraint (e.g. [1,2,2] -> 1,2,1).
+- Time: O(n), Space: O(n). (An O(1)-space slope-counting version also exists.)
+*/
 class Solution {
     public int candy(int[] ratings) {
         int n = ratings.length;
