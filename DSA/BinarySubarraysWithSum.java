@@ -32,6 +32,17 @@ public class  BinarySubarraysWithSum {
 
 
 
+/*
+NOTES & INTUITION (atMost(goal) - atMost(goal-1), sliding window):
+- Counting "sum == goal" directly with a window is hard (zeros don't change the sum,
+  so the window can't decide when to shrink). But "sum <= goal" is monotonic.
+- exactly(goal) = atMost(goal) - atMost(goal - 1).
+- ans(): expand right; while sum > goal shrink left; then every subarray ending at
+  right and starting in [left, right] is valid -> count += right - left + 1.
+- goal < 0 -> return 0 (needed for goal = 0 since we call ans(goal - 1) = ans(-1)).
+- Works because nums are non-negative (0/1); negatives would break the window logic.
+- Time: O(n) (two passes), Space: O(1).
+*/
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
        return ans( nums, goal)-ans( nums, goal-1);
@@ -74,6 +85,16 @@ class Solution {
 
 
    
+/*
+NOTES & INTUITION (prefix sum + HashMap of prefix counts):
+- sum(i..j) = prefix[j] - prefix[i-1]. We need prefix[i-1] = prefix[j] - goal,
+  so for each position add how many earlier prefixes equal (current - goal).
+- map.put(0, 1) counts subarrays that start at index 0.
+- Variable `odds` += num % 2 is reused from "Count Number of Nice Subarrays";
+  for a binary array num % 2 == num, so it is just the running prefix sum.
+- Works for any integers (even negatives), unlike the sliding window.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //  public int numSubarraysWithSum(int[] nums, int goal) {
 //         int count = 0;
