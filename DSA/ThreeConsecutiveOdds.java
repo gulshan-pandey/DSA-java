@@ -20,6 +20,14 @@ public class ThreeConsecutiveOdds {
 
 
 
+/*
+NOTES & INTUITION (Counter of current odd streak):
+- x counts consecutive odds; odd -> x++ (return true as soon as x == 3),
+  even -> reset x = 0.
+- GOTCHA: arr[i] % 2 == 1 fails for negative odds (-3 % 2 == -1); fine here
+  since constraints are positive. `% 2 != 0` is the safe check.
+- Time: O(n), Space: O(1).
+*/
 // class Solution {
 //     public boolean threeConsecutiveOdds(int[] arr) {
 //         int x =0;
@@ -40,6 +48,14 @@ public class ThreeConsecutiveOdds {
 
 // using java 8
 
+/*
+NOTES & INTUITION (Java 8 IntStream window of 3):
+- IntStream.range(0, n-2) gives every start index of a length-3 window;
+  anyMatch short-circuits on the first window with all three odd.
+- n < 3 -> range is empty -> anyMatch returns false (no index error).
+- Needs `import java.util.stream.IntStream;` if uncommented.
+- Time: O(n), Space: O(1) (but slower in practice than the plain loop).
+*/
 // class Solution {
 //     public boolean threeConsecutiveOdds(int[] arr) {
 //         return IntStream.range(0, arr.length - 2)
