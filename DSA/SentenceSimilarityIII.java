@@ -52,6 +52,17 @@ public class SentenceSimilarityIII {
 }
 
 
+/*
+NOTES & INTUITION (Match common prefix + common suffix of words):
+- Inserting a sentence in the middle means: shorter sentence = prefix + suffix
+  of the longer one (word-wise). So eat matching words from the front, then
+  from the back; similar iff all words of the shorter one got consumed.
+- Swap so s1 is the longer (by char length) and s2 the shorter.
+- Suffix loop uses `l >= k` so a word already matched as prefix isn't reused.
+- Return l < k -> every word of s2 matched by prefix or suffix.
+- Split on " " so "Frog" != "Frogs" (word-level compare, not char-level).
+- Time: O(n + m) words/chars, Space: O(n + m) for the split arrays.
+*/
 class Solution {
     public boolean areSentencesSimilar(String s1, String s2) {
         if (s1.length() < s2.length()) {
@@ -89,6 +100,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Prefix count + suffix count, l + r >= len):
+- Count matching words from the front (l) and from the back (r) independently.
+- If l + r >= s2.length, s2 is fully covered by a prefix + suffix of s1.
+- Caveat: no swap here - if s2 has more words it returns false, so a case
+  where sentence1 is the shorter one (e.g. "Eating" vs "Eating right now")
+  gives a wrong answer. Fix would be to swap so s2 is always the shorter.
+- Time: O(n + m), Space: O(n + m) for split arrays.
+*/
 // class Solution {
 //     public boolean areSentencesSimilar(String sentence1, String sentence2) {
    
