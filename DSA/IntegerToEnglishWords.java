@@ -23,6 +23,18 @@ public class IntegerToEnglishWords {
 
 
 
+/*
+NOTES & INTUITION (Chunk by 1000s + 3-digit helper):
+- English reads numbers in groups of 3 digits: Billion, Million, Thousand, rest.
+  Peel each group with / and %, convert it with ThreeDigitNumber, add the scale word.
+- ThreeDigitNumber: hundreds digit + " Hundred", then tens (num - num%10 -> 20..90),
+  then 1..19 handled directly by word() (teens are irregular, so no tens split < 20).
+- num == 0 -> "Zero" handled up front; ThreeDigitNumber(0) returns "" so no "Zero" inside.
+- trim() at each level removes trailing spaces from appended " ".
+- Notes: `if(num>=0)` is always true; word() cases 100/1000/100000/1e9 and
+  default "jfew" are unused (100000 -> "One Million" is wrong but never hit).
+- Time: O(1) (fixed number of chunks), Space: O(1).
+*/
 class Solution {
     public String numberToWords(int num) {
 
