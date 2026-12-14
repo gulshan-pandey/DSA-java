@@ -35,6 +35,17 @@ public class ShortestJobFirst {
 
 // tutorial --> https://www.youtube.com/watch?v=3-QbX1iDbXs&list=PLgUwDviBIf0rF1w2Koyh78zafB0cz7tea&index=5
 
+/*
+NOTES & INTUITION (Greedy: sort burst times, sum prefix waits):
+- All processes arrive at t=0, so running the shortest job first minimizes
+  how long everyone else waits (greedy; like sorting to minimize total wait).
+- Waiting time of process i = sum of bursts of all processes before it.
+- `count` = running prefix sum of bursts, `time` = sum of all waiting times.
+- Loop stops at n-2: the last process's burst never makes anyone wait.
+- Integer division time / n gives the floor, as the problem asks.
+- Note: Arrays.sort mutates the input array.
+- Time: O(n log n) for the sort, Space: O(1) extra (ignoring sort internals).
+*/
 class Solution {
     static int solve(int bt[] ) {
     // code here
