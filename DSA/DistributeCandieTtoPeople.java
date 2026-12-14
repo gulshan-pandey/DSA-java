@@ -38,6 +38,15 @@ public class DistributeCandieTtoPeople {
 
 
 
+/*
+NOTES & INTUITION (Round-by-round simulation):
+- In round `level / n`, person i gets level + i + 1 candies (level grows by
+  n each full round), i.e. gifts 1, 2, 3, ... continue across rounds.
+- Math.min(gift, candies) gives the last person only what is left.
+- Return as soon as candies hits 0 (`return ans;;` - extra ; is harmless).
+- Number of gifts g satisfies g(g+1)/2 ~ candies -> g ~ sqrt(2 * candies).
+- Time: O(sqrt(candies) + n), Space: O(n) for the output.
+*/
 class Solution {
     public int[] distributeCandies(int candies, int n) {
         int [] ans = new int[n];
@@ -59,6 +68,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Single counter simulation with i % num_people):
+- currentCandycount = 1, 2, 3, ... is the next gift; i % num_people picks
+  the person, wrapping around automatically.
+- If not enough candies left, give the remainder and stop (candies = 0).
+- Cleaner than nested loops: one while loop, no level variable.
+- Time: O(sqrt(candies) + n), Space: O(n) for the output.
+*/
 // class Solution {
 //     public int[] distributeCandies(int candies, int num_people) {
 //         int [] arr=new int [num_people];
