@@ -34,6 +34,15 @@ public class IncreasingTripletSubsequence {
 
 
 
+/*
+NOTES & INTUITION (Greedy: two smallest so far):
+- `first` = smallest value seen, `second` = smallest value that has something
+  smaller before it. Any num > second completes a triplet -> true.
+- Use `<=` (not <) so equal values don't count as increasing.
+- Gotcha: `first` may get updated AFTER `second` (e.g. [2,5,1,6]); that's fine,
+  because `second` still proves an older smaller value existed before it.
+- Time: O(n), Space: O(1).
+*/
 class Solution {
     public boolean increasingTriplet(int[] nums) {
         if (nums.length < 3) return false;
@@ -62,6 +71,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (Monotonic increasing stack):
+- Keep a strictly increasing stack; pop elements >= current, then push current.
+- If the stack ever holds 3 elements -> they form an increasing triplet in order.
+- Caveat / BUG: popping can throw away a valid smaller prefix. E.g. [1,2,0,3]:
+  stack [1,2] -> 0 pops both -> [0] -> [0,3] -> never size 3, but 1<2<3 exists.
+  The greedy first/second approach above is the correct one.
+- Time: O(n) amortized, Space: O(n).
+*/
 // class Solution {
 //     public boolean increasingTriplet(int[] nums) {
 //         if (nums.length < 3) return false;
