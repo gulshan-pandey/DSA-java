@@ -11,6 +11,13 @@ public class duplicateNumbersXOR {
 
 
 
+/*
+NOTES & INTUITION (HashSet to detect the second occurrence):
+- set.add() returns false when the number was already seen -> it's a duplicate,
+  so XOR it into ans (each duplicate appears exactly twice -> XORed once).
+- ans starts at 0, and x ^ 0 = x, so "no duplicates" naturally returns 0.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {
 //     public int duplicateNumbersXOR(int[] nums) {
         
@@ -29,6 +36,14 @@ public class duplicateNumbersXOR {
 
 
 
+/*
+NOTES & INTUITION (Sort + compare neighbours):
+- After sorting, duplicates sit next to each other: nums[i] == nums[i-1].
+- XOR it in, then the extra i++ skips past the pair (safe since a number appears
+  at most twice). The length == 1 check is optional (loop wouldn't run anyway).
+- Mutates the input array.
+- Time: O(n log n), Space: O(1) extra (O(log n) for sort).
+*/
 // class Solution {
 //     public int duplicateNumbersXOR(int[] nums) {
 //         Arrays.sort(nums);
