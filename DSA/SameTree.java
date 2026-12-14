@@ -50,6 +50,15 @@ public class SameTree {
  *     }
  * }
  */
+/*
+NOTES & INTUITION (recursive DFS, compare node pairs):
+- Order of checks matters: both null -> true FIRST, then exactly one null ->
+  false, only then is it safe to read .val.
+- Same shape AND same values must hold at every pair, so answer = left && right.
+- Small speedup: `return isSameTree(l) && isSameTree(r)` short-circuits and
+  skips the right side if the left already failed (theirs computes both).
+- Time: O(min(n, m)) nodes compared, Space: O(h) recursion stack.
+*/
  
 class Solution {
     public boolean isSameTree(TreeNode p, TreeNode q) {
@@ -72,6 +81,16 @@ class Solution {
 
 // by Level order traversing approach
 
+/*
+NOTES & INTUITION (BFS with a queue of node PAIRS):
+- Queue stores TreeNode[]{a, b} = the two nodes at the same position.
+- Same 3 checks as recursion: both null -> continue (not return true!),
+  one null -> false, different val -> false.
+- Then enqueue left pair and right pair; null children are enqueued too,
+  which is how shape differences get caught.
+- Queue is empty without any mismatch -> true.
+- Time: O(min(n, m)), Space: O(w) max width of the tree.
+*/
 
 // class Solution {
 //     public boolean isSameTree(TreeNode p, TreeNode q) {
