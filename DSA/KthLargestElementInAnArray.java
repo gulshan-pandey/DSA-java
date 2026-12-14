@@ -31,6 +31,13 @@ public class KthLargestElementInAnArray {
 
 
 
+/*
+NOTES & INTUITION (Sort):
+- After ascending sort, the kth largest sits at index n - k.
+- Duplicates count separately (not kth distinct), which sorting handles naturally.
+- Needs `import java.util.Arrays;` if uncommented.
+- Time: O(n log n), Space: O(1) extra (O(log n) sort stack).
+*/
 // Using Sort
 // class Solution {
 //     public int findKthLargest(int[] nums, int k) {
@@ -48,6 +55,16 @@ public class KthLargestElementInAnArray {
 
 // Using Priority Queue
 
+/*
+NOTES & INTUITION (Min-heap of size k):
+- Keep the k largest elements seen so far in a MIN-heap; its top (peek) is the
+  smallest of those k = the kth largest overall.
+- Heap not full -> add. Else if new element > top -> poll top and add new one
+  (anything <= top can't be in the top k).
+- new PriorityQueue<>(k): k is just the initial capacity; default order = min-heap.
+- Time: O(n log k), Space: O(k).
+- Alt: Quickselect -> average O(n).
+*/
 class Solution {
     public int findKthLargest(int[] nums, int k) {
         
