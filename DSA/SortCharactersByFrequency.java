@@ -55,6 +55,15 @@ Step 4: Build Result String
 */
 
 
+/*
+NOTES & INTUITION (Bucket sort by frequency, forEach lambda version):
+- Max possible frequency is s.length(), so bucket array has size n+1 and
+  index = frequency -> no comparison sort needed.
+- Walk buckets from high to low frequency and append each char i times.
+- Generic array: `new ArrayList[n+1]` is a raw type (unchecked warning, but OK).
+- Lambda can modify arr[...] contents since arr itself is effectively final.
+- Time: O(n), Space: O(n).
+*/
 // class Solution {                                    //most optimized 
 //     public String frequencySort(String s) {
 //         StringBuilder sb = new StringBuilder();
@@ -93,6 +102,14 @@ Step 4: Build Result String
 
 
 
+/*
+NOTES & INTUITION (HashMap counts + max-heap by frequency):
+- Max-heap comparator: map.get(y) - map.get(x) -> highest frequency first.
+- Poll each distinct char and append it map.get(c) times.
+- Ties between equal frequencies come out in any order (allowed by problem).
+- 'A' and 'a' are different keys automatically (char is case-sensitive).
+- Time: O(n + u log u), u = distinct chars (<= 62), Space: O(u) + O(n) output.
+*/
 //using priority queue
 
 // class Solution {                                  
@@ -120,6 +137,14 @@ Step 4: Build Result String
 // }
 
 
+/*
+NOTES & INTUITION (Bucket sort by frequency, plain loop version):
+- Same as the first approach, written with a normal for-loop over keySet.
+- Bucket index = frequency; loop j from n down to 1 (bucket 0 always empty).
+- Inner loop could use j directly instead of map.get(c) (they're equal).
+- Needs java.util imports (Map, HashMap, List, ArrayList) if uncommented.
+- Time: O(n), Space: O(n).
+*/
 //optimal solution
 
 // class Solution {                                  
