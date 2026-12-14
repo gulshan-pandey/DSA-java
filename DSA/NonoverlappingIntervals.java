@@ -35,6 +35,17 @@ public class NonoverlappingIntervals {
 
 // just opposite to N meetings in a room  -->   https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1
 
+/*
+NOTES & INTUITION (greedy, sort by end -> keep max non-overlapping, answer = n - kept):
+- Min removals = total - max number of intervals we can KEEP without overlap.
+- Max kept = N-meetings / activity selection: sort by end, always keep the one that
+  ends earliest, so the remaining timeline is as large as possible.
+- `>=` because touching intervals ([1,2],[2,3]) do NOT overlap here
+  (N-meetings uses `>` instead).
+- Integer.compare avoids overflow that a[1]-b[1] could cause with big negatives.
+- Gotcha: intervals[0] assumes at least one interval (true per constraints).
+- Time: O(n log n), Space: O(log n) sort stack (in-place sort).
+*/
 class Solution {
     public int eraseOverlapIntervals(int[][] intervals) {
         Arrays.sort(intervals,(a,b) -> Integer.compare(a[1],b[1]));
@@ -56,6 +67,15 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (greedy, count removals directly):
+- Same sort-by-end idea, but count the overlapping ones instead of the kept ones.
+- f = end of the last KEPT interval. If next start < f -> overlap -> remove it
+  (count++) and do NOT update f (we keep the earlier-ending one).
+- Otherwise keep it and move f to its end.
+- The println is just debug output (slows it down on LeetCode).
+- Time: O(n log n), Space: O(log n).
+*/
 // class Solution {
 //     public int eraseOverlapIntervals(int[][] intervals) {
 //         Arrays.sort(intervals,(a,b) -> Integer.compare(a[1],b[1]));
@@ -76,6 +96,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (greedy with end = Integer.MIN_VALUE sentinel):
+- Same as above but starts with end = MIN_VALUE so the first interval is always
+  kept inside the loop -> no special handling of intervals[0], works for empty input.
+- interval[0] >= end -> no overlap, keep it (end = its end); else count++ (remove).
+- Cleanest version of the three.
+- Time: O(n log n), Space: O(log n).
+*/
 // class Solution {
 //     public int eraseOverlapIntervals(int[][] intervals) {
 //         // Sort intervals based on end time
