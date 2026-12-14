@@ -48,6 +48,13 @@ public class ThreeSum {
 
 
 
+/*
+NOTES & INTUITION (Brute force - 3 nested loops + Set):
+- Try every triplet i < j < k; if the sum is 0, sort the 3 numbers so that the
+  same triplet in different order looks identical, then a Set removes duplicates.
+- Return new ArrayList<>(set).
+- Time: O(n^3) -> TLE, Space: O(number of unique triplets).
+*/
 // class Solution {
 //     public List<List<Integer>> threeSum(int[] nums) {
 //         int n = nums.length;
@@ -79,6 +86,14 @@ public class ThreeSum {
 // optimized brute force
 
 
+/*
+NOTES & INTUITION (Fix i + HashSet lookup for the third, i.e. 2-sum with hashing):
+- For each i, scan j > i; the needed third = -(nums[i] + nums[j]).
+- `sett` holds only numbers seen between i and j, so the third always comes from a
+  different index (it's added AFTER the check -> nums[j] never pairs with itself).
+- Sorted triplet + outer Set removes duplicate triplets.
+- Time: O(n^2) (hash ops avg O(1)), Space: O(n) + result set.
+*/
 // class Solution {
 //     public List<List<Integer>> threeSum(int[] nums) {
 //         Set<List<Integer>> set = new HashSet<>();
@@ -110,6 +125,15 @@ public class ThreeSum {
 
 
 
+/*
+NOTES & INTUITION (Sort + two pointers + Set for dedup):
+- After sorting, fix i and search j..k: sum < 0 -> j++ (need bigger),
+  sum > 0 -> k-- (need smaller), sum == 0 -> record and move both.
+- `nums[j++], nums[k--]` uses post-increment: values are read first, then pointers move.
+- Duplicates are removed by the Set (lists are already in sorted order), not by
+  skipping -> simpler but extra memory and some wasted work.
+- Time: O(n^2), Space: O(number of unique triplets) for the Set.
+*/
 // class Solution {
 //     public List<List<Integer>> threeSum(int[] nums) {
 
@@ -150,6 +174,14 @@ public class ThreeSum {
 // most optimized
 
 
+/*
+NOTES & INTUITION (Sort + two pointers + skip duplicates, no Set):
+- Sort, fix nums[i], then two pointers j = i+1, k = n-1 search for -nums[i].
+- Dedup without a Set: skip i if nums[i] == nums[i-1]; after a match move j and k,
+  then skip equal neighbours (nums[j]==nums[j-1], nums[k]==nums[k+1]).
+- Possible early exit: if nums[i] > 0 break (all remaining numbers are positive).
+- Time: O(n^2) (sort O(n log n) is dominated), Space: O(1) extra besides output.
+*/
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         int n = nums.length;
