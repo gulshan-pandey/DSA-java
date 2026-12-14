@@ -18,6 +18,16 @@ public class  LongestSubstringWithAtMostKDistinctCharacters{
 
 
 
+/*
+NOTES & INTUITION (Sliding window + frequency HashMap, at most K distinct):
+- Expand `right`, count chars in the map; map.size() = distinct chars in window.
+- While distinct > k, shrink from `left`, removing keys whose count hits 0
+  (must remove, else size() never drops).
+- Every window after shrinking is valid (<= k distinct), so update maxLength
+  on every step (unlike the "exactly K" version which checks size() == k).
+- k == 0 -> 0 handled upfront. Same pattern as Fruits Into Baskets (k = 2).
+- Time: O(n), Space: O(k).
+*/
 // public class Solution {
 
 //     public static int kDistinctChars(int k, String str) {
