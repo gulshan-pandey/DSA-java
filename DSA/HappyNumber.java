@@ -36,6 +36,14 @@ public class HappyNumber {
 
 
 
+/*
+NOTES & INTUITION (cycle detection with a HashSet):
+- Repeatedly replace n with the sum of squares of its digits. It either reaches 1 or loops.
+- Store every value seen; if we see a value again -> cycle without 1 -> not happy.
+- getNext: digit = n % 10, n /= 10 extracts digits without converting to a String.
+- Alternative O(1) space: Floyd's slow/fast pointers (slow = next(n), fast = next(next(n))).
+- Time: O(log n) per step, few steps (values quickly drop below ~243), Space: O(number of steps).
+*/
 class Solution {
     public boolean isHappy(int n) {
         HashSet<Integer> seen = new HashSet<>();
@@ -63,6 +71,14 @@ class Solution {
 
 
 
+/*
+NOTES & INTUITION (String digits + HashSet):
+- Same cycle-detection idea, but digits are read from the String form of the number.
+- Character.getNumericValue(ch) gives the digit; Math.pow returns double, hence the (int) cast.
+- Return true as soon as the sum is 1; return false if the sum was already in the set.
+- Works, but the String conversion and Math.pow make it slower than the % 10 version above.
+- Time: O(log n) per step, Space: O(number of steps).
+*/
 // class Solution {
 //     public boolean isHappy(int n) {
 //         var set = new HashSet<Integer>();
