@@ -37,6 +37,17 @@ public class  ReorderList {
  *  2. Reverse the second half of the list
  *  3. Merge the two halves accordingly
  */
+/*
+NOTES & INTUITION (middle + reverse + merge):
+- Pattern L0,Ln,L1,Ln-1... = first half interleaved with REVERSED second half.
+- slow/fast from head: slow ends at the middle (for even length, the 2nd of the
+  two middles), so the first half is equal or 1 longer than the second.
+- slow.next = null splits the halves - forgetting this creates a cycle.
+- Merge stops when `second` is null (second half is the shorter one).
+- e.g. [1,2,3,4] -> halves [1,2,3] and [4] -> 1,4,2,3.
+- 0/1 node -> nothing to do. In-place: only links change, not values.
+- Time: O(n), Space: O(1).
+*/
 
 
 // class Solution {
