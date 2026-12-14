@@ -82,6 +82,17 @@ public class AggressiveCows {
 
  // Brute force approach
 
+/*
+NOTES & INTUITION (Brute force: linear search on the answer):
+- Sort stalls so cows can be placed greedily left -> right.
+- canPlaceCows(d): put first cow at stalls[0], then place the next cow at the first
+  stall that is >= d away from the last cow. Greedy-earliest is optimal because
+  it leaves the most room for the remaining cows.
+- Monotonic: if distance d is impossible, every bigger d is impossible -> `break`.
+- Edge: if n == 1 or k == 1, the check loop never returns true (the `cowsPlaced >= k`
+  check is only inside the loop), and if all stalls are equal maxDistance = 0 -> result -1.
+- Time: O(n log n + n * (max - min)), Space: O(1) extra.
+*/
  class Solution {
     public static int aggresiveCows(int[] stalls, int k) {
         Arrays.sort(stalls);
@@ -133,6 +144,17 @@ public class AggressiveCows {
 
 
 // Optimal approach(binary search)
+ /*
+NOTES & INTUITION (Binary search on answer, "maximize the minimum"):
+- Answer space = [0, stalls[n-1] - stalls[0]]; feasibility is monotonic
+  (true, true, ..., true, false, false) -> find the LAST true.
+- If canSit(mid) -> store mid, try bigger (min = mid + 1); else max = mid - 1.
+- canSit is the same greedy as brute force: first cow at stalls[0], place next cow
+  only when gap >= mid; return true as soon as k cows are placed.
+- mid = min + (max - min) / 2 avoids int overflow.
+- Must sort first, else gaps are meaningless.
+- Time: O(n log n + n * log(max - min)), Space: O(1) extra.
+*/
  
 
 // class Solution {
