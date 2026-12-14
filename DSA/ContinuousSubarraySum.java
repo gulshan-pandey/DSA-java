@@ -11,6 +11,13 @@ public class ContinuousSubarraySum {
 
 }
 
+/*
+NOTES & INTUITION (Brute force - all subarrays):
+- Fix start i, extend end j, keep a running sum; `count` tracks subarray length.
+- As soon as sum % k == 0 with length >= 2 -> return true.
+- Simple and correct, but O(n^2) -> likely TLE for n up to 1e5.
+- Time: O(n^2), Space: O(1).
+*/
 // class Solution {         // brute force
 //     public boolean checkSubarraySum(int[] nums, int k) {
 
@@ -33,6 +40,16 @@ public class ContinuousSubarraySum {
 
 
 // just a little maths!!!!
+/*
+NOTES & INTUITION (Prefix sum % k + HashMap of first index):
+- If prefix[i] % k == prefix[j] % k then sum(j+1..i) is a multiple of k.
+- Map stores remainder -> FIRST index it was seen (only put when absent, so
+  the subarray found is the longest possible for that remainder).
+- map.put(0, -1) handles subarrays starting at index 0.
+- Length check: i - map.get(rem) >= 2.
+- Caveat: no fix for negative remainders (fine here since nums >= 0).
+- Time: O(n), Space: O(min(n, k)).
+*/
 
 // class Solution {                     
 //     public boolean checkSubarraySum(int[] nums, int k) {
@@ -63,6 +80,16 @@ public class ContinuousSubarraySum {
 
 
 //most optimized
+/*
+NOTES & INTUITION (Prefix remainder, cleaner version):
+- Same math: equal prefix remainders at j < i -> nums[j+1..i] sum % k == 0.
+- Store only the earliest index per remainder; never overwrite it.
+- `if (remainder < 0) remainder += k` keeps remainders in [0, k-1] for
+  negative inputs (Java % can be negative).
+- i - prevIndex > 1 ensures subarray length >= 2.
+- Edge: [0,0] with any k -> true via map(0,-1) at i = 1.
+- Time: O(n), Space: O(min(n, k)).
+*/
 
 // class Solution {
 //     public boolean checkSubarraySum(int[] nums, int k) { 
