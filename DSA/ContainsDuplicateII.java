@@ -25,6 +25,15 @@ public class ContainsDuplicateII {
 }
 
 
+/*
+NOTES & INTUITION (HashMap value -> last seen index):
+- For each nums[i], only the MOST RECENT previous index matters (it gives the
+  smallest distance), so the map stores value -> last index.
+- If seen before and i - lastIndex <= k -> true. Always overwrite with the new index.
+- map.put(nums[0], 0) then loop from 1 (assumes non-empty array, which is guaranteed).
+- Alternative: sliding window HashSet of size k (O(k) space).
+- Time: O(n), Space: O(n).
+*/
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
         var map = new HashMap<Integer, Integer>();
