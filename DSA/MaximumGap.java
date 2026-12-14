@@ -23,6 +23,13 @@ public class MaximumGap {
 
 
 
+/*
+NOTES & INTUITION (Sort + adjacent differences):
+- Sort, then the answer is the max of nums[i] - nums[i-1].
+- Simple and accepted, but O(n log n) - violates the "linear time" ask.
+- Sort happens before the n < 2 check (harmless, just order).
+- Time: O(n log n), Space: O(1) extra (sort may use O(log n)).
+*/
 // class Solution {
 //     public int maximumGap(int[] nums) {
 //     Arrays.sort(nums);
@@ -39,6 +46,16 @@ public class MaximumGap {
 // TLE...       O(n+k)   ... Radix and counting sort---> it has only limitation of higher value in the array and the -ve values in the array ,otherwise its a best approach of sorting
 
 
+/*
+NOTES & INTUITION (Counting array / counting sort):
+- Mark presence of each value in arr[0..max]; walk from max downward, and
+  each time a present value is found, gap = curr - i, then curr = i.
+- Problem: array size is max+1 -> with values up to 1e9 this is TLE/MLE;
+  negative values would also break indexing.
+- Bug note: if all elements are equal (e.g. [1,1]) no gap is ever recorded
+  and it returns Integer.MIN_VALUE instead of 0. `temp` is unused.
+- Time: O(n + max), Space: O(max).
+*/
 // class Solution {
 //     public int maximumGap(int[] nums) {
 //          if(nums.length<2) return 0;
@@ -73,6 +90,17 @@ public class MaximumGap {
 // optimal --- O(n)   bucket sort
 
 
+/*
+NOTES & INTUITION (Bucket sort / pigeonhole):
+- n numbers in [min, max] -> max gap >= (max - min) / (n - 1) (pigeonhole).
+- Use bucketSize = (max - min) / (n - 1) (at least 1). Any two numbers inside
+  the same bucket differ by < bucketSize, so the max gap can NOT be inside a
+  bucket -> it's always between buckets.
+- So only keep min and max of each bucket; answer = max over non-empty
+  buckets of (bucketMin[i] - previous non-empty bucket's max).
+- Skip empty buckets (bucketMin still MAX_VALUE).
+- Time: O(n), Space: O(n) buckets.
+*/
 // class Solution {
 //     public int maximumGap(int[] nums) {
 //         if (nums.length < 2) return 0;
