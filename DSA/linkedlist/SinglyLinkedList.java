@@ -1,4 +1,4 @@
-package DSA;
+package DSA.linkedlist;
 /*
 NOTES & INTUITION (Singly linked list implementation - key concepts):
 - Keeps head, tail and size: tail makes insertLast O(1), size makes index
