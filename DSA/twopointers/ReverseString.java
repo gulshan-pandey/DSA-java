@@ -1,4 +1,4 @@
-package DSA;
+package DSA.twopointers;
 
 public class ReverseString {
     
