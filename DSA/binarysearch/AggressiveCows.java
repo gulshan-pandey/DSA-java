@@ -1,4 +1,4 @@
-package DSA;
+package DSA.binarysearch;
 
 import java.util.Arrays;
 
