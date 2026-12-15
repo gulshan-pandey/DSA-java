@@ -1,4 +1,4 @@
-package DSA;
+package DSA.slidingwindow;
 
 public class GrumpyBookstoreOwner {
     
