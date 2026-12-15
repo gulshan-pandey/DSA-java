@@ -181,3 +181,60 @@ NOTES & INTUITION (BFS + null marker):
 
 
 
+
+
+
+// DFS APProach
+
+/*
+NOTES & INTUITION (DFS / Recursion):
+- No queue needed. Pass the current depth (`level`) down the recursion instead.
+- `level` is the index of that node's list in ans (root = 0, its children = 1, ...).
+- `ans.size() == level` means this is the first time we've reached this depth,
+  so create a new list for it.
+- Then add node.val to ans.get(level).
+- Recurse LEFT before RIGHT (preorder), so within each level the values are
+  still appended left to right, which is the order BFS gives.
+- The lists fill in depth-first, not level by level, but each list ends up correct.
+- Time: O(n). Space: O(h) recursion stack, where h = tree height
+  (O(n) for a skewed tree).
+- Note: `ans` is an instance field. If the same Solution object is reused,
+  clear it first or declare it inside levelOrder().
+*/
+
+
+// class Solution {
+//     List<List<Integer>> ans  = new ArrayList<>();
+
+//     public void dfs(TreeNode node, int level, List<List<Integer>> ans ){
+//         if(node == null) return;
+//         if(ans.size() == level) ans.add(new ArrayList<>());
+
+//         ans.get(level).add(node.val);
+
+//         dfs(node.left,level+1, ans);
+//         dfs(node.right,level+1, ans);
+
+
+
+//     }
+
+
+//     public List<List<Integer>> levelOrder(TreeNode root) {
+
+//         dfs(root, 0, ans);
+
+//         return ans;
+
+
+//     }
+// }
+
+
+ 
+
+        
+
+
+
+
