@@ -1,4 +1,4 @@
-package DSA;
+package DSA.maths;
 public class PowerOfThree {
     /**
      * Given an integer n, return true if it is a power of three. Otherwise, return false.
