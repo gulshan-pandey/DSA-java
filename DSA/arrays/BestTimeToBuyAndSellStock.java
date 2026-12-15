@@ -1,4 +1,4 @@
-package DSA;
+package DSA.arrays;
 public class BestTimeToBuyAndSellStock {
     
     //uses dp
