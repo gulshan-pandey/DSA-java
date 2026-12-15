@@ -1,4 +1,4 @@
- package DSA;
+ package DSA.slidingwindow;
 
 //SUIMILAR PROBLEM TO THE FruitsIntoBaskets
 public class  LongestSubstringWithAtMostKDistinctCharacters{    
