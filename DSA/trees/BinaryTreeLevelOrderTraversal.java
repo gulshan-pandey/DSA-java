@@ -1,4 +1,4 @@
-package DSA;
+package DSA.trees;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
