@@ -1,4 +1,4 @@
-package DSA;
+package DSA.greedy;
 public class GasStation {
     
     /**
