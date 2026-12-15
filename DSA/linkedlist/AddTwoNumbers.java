@@ -1,4 +1,4 @@
-package DSA;
+package DSA.linkedlist;
 public class AddTwoNumbers {
     /**
      * Problem link:- https://leetcode.com/problems/add-two-numbers
