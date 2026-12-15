@@ -1,4 +1,4 @@
-package DSA;
+package DSA.linkedlist;
 public class  ReorderList {
     /**
      * You are given the head of a singly linked-list. The list can be represented as:
