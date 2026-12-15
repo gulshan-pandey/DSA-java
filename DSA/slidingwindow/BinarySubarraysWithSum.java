@@ -1,4 +1,4 @@
-package DSA;
+package DSA.slidingwindow;
 public class  BinarySubarraysWithSum {
     /*
      * Given a binary array nums and an integer goal, return the number of non-empty subarrays with a sum goal.
