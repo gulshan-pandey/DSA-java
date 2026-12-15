@@ -1,4 +1,4 @@
-package DSA;
+package DSA.stack;
 import java.util.Stack;
 
 public class EvaluateReversePolishNotation {
