@@ -1,4 +1,4 @@
-package  DSA;
+package DSA.queue;
 
 import java.util.PriorityQueue;
 import java.util.Queue;
