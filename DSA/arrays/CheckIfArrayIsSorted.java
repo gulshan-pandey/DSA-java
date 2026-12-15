@@ -1,4 +1,4 @@
-package DSA;
+package DSA.arrays;
 /*
  * Given an array arr[], check whether it is sorted in non-decreasing order. Return true if it is sorted otherwise false.
 
