@@ -1,4 +1,4 @@
-package DSA;
+package DSA.trees;
 
 import java.util.LinkedList;
 import java.util.Queue;
