@@ -1,4 +1,4 @@
-package DSA;
+package DSA.maths;
 import java.util.HashMap;
 import java.util.Map;
 
