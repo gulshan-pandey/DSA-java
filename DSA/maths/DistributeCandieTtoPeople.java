@@ -1,4 +1,4 @@
-package DSA;
+package DSA.maths;
 public class DistributeCandieTtoPeople {
     /**
      * We distribute some number of candies, to a row of n = num_people people in the following way:
