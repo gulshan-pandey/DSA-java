@@ -1,4 +1,4 @@
-package DSA;
+package DSA.graphs;
 /*
 NOTES & INTUITION (BFS template 1 - tree, no visited set; see pseudo-code below):
 - BFS explores level by level using a Queue (FIFO), so the first time the target
