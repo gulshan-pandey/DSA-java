@@ -1,4 +1,4 @@
-package DSA;
+package DSA.trees;
 
 public class SameTree {
     
