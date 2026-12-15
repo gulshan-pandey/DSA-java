@@ -1,4 +1,4 @@
-package DSA;
+package DSA.arrays;
 
 import java.util.Arrays;
 
