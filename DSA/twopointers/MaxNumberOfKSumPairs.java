@@ -1,4 +1,4 @@
-package DSA;
+package DSA.twopointers;
 
 import java.util.Arrays;
 import java.util.HashMap;
