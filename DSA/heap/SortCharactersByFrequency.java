@@ -1,4 +1,4 @@
-package DSA;
+package DSA.heap;
 
 public class SortCharactersByFrequency {
     
