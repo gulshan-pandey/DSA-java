@@ -1,4 +1,4 @@
-package DSA;
+package DSA.prefixsum;
 
 public class ContinuousSubarraySum {
     /*
