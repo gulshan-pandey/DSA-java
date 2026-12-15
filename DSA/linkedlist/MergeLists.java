@@ -1,4 +1,4 @@
-package DSA;
+package DSA.linkedlist;
 public class MergeLists {
     public static void main(String[] args) {
     }
