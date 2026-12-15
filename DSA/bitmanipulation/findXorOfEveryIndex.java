@@ -1,4 +1,4 @@
-package DSA;
+package DSA.bitmanipulation;
 
 public class findXorOfEveryIndex {
     // You are given an integer array pref of size n. Find and return the array arr of size n that satisfies:
