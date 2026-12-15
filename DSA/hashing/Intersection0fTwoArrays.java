@@ -1,4 +1,4 @@
-package DSA;
+package DSA.hashing;
 
 public class Intersection0fTwoArrays {
     
