@@ -1,4 +1,4 @@
-package DSA;
+package DSA.binarysearch;
 
 public class SearchInRotatedSortedArray {
     
