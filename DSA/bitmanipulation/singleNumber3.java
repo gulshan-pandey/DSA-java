@@ -1,4 +1,4 @@
-package DSA;
+package DSA.bitmanipulation;
 
 import java.util.HashMap;
 
