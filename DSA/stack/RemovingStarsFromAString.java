@@ -1,4 +1,4 @@
-package DSA;
+package DSA.stack;
 public class RemovingStarsFromAString {
     
     /**
