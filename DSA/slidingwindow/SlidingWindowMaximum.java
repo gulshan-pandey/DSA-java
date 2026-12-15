@@ -1,4 +1,4 @@
-package DSA;
+package DSA.slidingwindow;
 
 import java.util.ArrayDeque;
 import java.util.Stack;
