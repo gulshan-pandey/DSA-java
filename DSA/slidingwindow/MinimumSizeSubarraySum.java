@@ -1,4 +1,4 @@
-package DSA;
+package DSA.slidingwindow;
 public class MinimumSizeSubarraySum {
     /*
     Given an array of positive integers nums and a positive integer target, return the minimal length of a 
