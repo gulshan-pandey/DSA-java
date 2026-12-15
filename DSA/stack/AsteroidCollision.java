@@ -1,4 +1,4 @@
-package DSA;
+package DSA.stack;
 public class AsteroidCollision {
     /*
      * We are given an array asteroids of integers representing asteroids in a row.
