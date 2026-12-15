@@ -1,4 +1,4 @@
-package DSA;
+package DSA.twopointers;
 
 /*
 NOTES & INTUITION (XOR basics):
