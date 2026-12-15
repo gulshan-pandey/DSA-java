@@ -1,4 +1,4 @@
-package DSA;
+package DSA.graphs;
 
 import java.util.LinkedList;
 import java.util.Queue;
