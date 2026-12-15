@@ -1,4 +1,4 @@
-package DSA;
+package DSA.intervals;
 import java.util.Arrays;
 
 public class NonoverlappingIntervals {
