@@ -1,4 +1,4 @@
-package DSA;
+package DSA.trees;
 
 /*
 NOTES & INTUITION (Binary Search Tree implementation - key concepts):
