@@ -35,6 +35,8 @@ public class NumberOfIslands {
 }
 
 
+// for this approach the DFS approach is far more eazyyyyyyyyyyyyyyyyyy
+
 
 /*
 NOTES & INTUITION (BFS flood fill, count connected components):
