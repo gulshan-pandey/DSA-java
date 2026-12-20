@@ -89,7 +89,7 @@ Time: O(N)   Space: O(N) (queue holds up to one full level)
 
 //                 TreeNode node = curr.node;
 //                 int idx = curr.idx;
-//                 lidx = idx;
+//                 lidx = idx;                  // will keep updating lidx to the last node's index in this level
 //                 if (node.left != null) {
 //                     queue.add(new pair(node.left, (2 * idx) + 1));
 //                 }
