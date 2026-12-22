@@ -54,6 +54,25 @@ public class DeleteNodeInABST {
  * - Delete that successor from the right subtree to avoid keeping a duplicate; `findmin` finds it by following left links.
  * - Search and deletion take O(h) time; recursive space is O(h), where h is tree height.
  */
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode() {
+    }
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
 class Solution {
     public TreeNode deleteNode(TreeNode root, int key) {
         if(root == null){
