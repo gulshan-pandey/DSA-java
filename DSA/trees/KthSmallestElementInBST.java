@@ -1,5 +1,8 @@
 package DSA.trees;
 
+import java.util.Collections;
+import java.util.PriorityQueue;
+
 public class KthSmallestElementInBST {
     /*
     Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
@@ -160,6 +163,36 @@ class Solution {
        
     }
 }
+
+
+
+
+
+// priority queue approach
+
+
+// class Solution {
+//   public int kthSmallest(TreeNode root, int k) {
+//         PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+
+//         traverse(root,k, pq);
+
+
+//         return  pq.peek();
+
+//     }
+//     public void traverse(TreeNode root, int k, PriorityQueue pq){
+//         if(root == null) return;
+
+//         pq.add(root.val);
+//         if(pq.size()>k) {
+//             pq.poll();
+//         }
+//         traverse(root.left,k,pq);
+//         traverse(root.right,k,pq);
+
+//     }
+// }
 
 
 }
