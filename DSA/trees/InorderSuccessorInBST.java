@@ -84,11 +84,11 @@ class Solution {
 
 
 /* NOTES & INTUITION
- * The successor is the smallest value greater than k, so search using BST ordering.
+ * The successor is the smallest value greater than k, so use BST ordering to search.
  * If current is smaller than k, go right; it cannot be the successor.
- * If current is greater than k, save it as a candidate and go left to look for a closer one.
- * When k is found, use the leftmost node in its right subtree if one exists; otherwise use the saved candidate.
- * If neither exists, k has no successor and the answer is -1.
+ * If current is greater than k, save it as the best candidate so far, then go left for a closer one.
+ * When k is found, its right subtree (if present) contains the successor: choose its leftmost node.
+ * If k has no right subtree, the saved ancestor candidate is the successor; if none was saved, return -1.
  * Time O(h), extra space O(1), where h is tree height.
  */
 
@@ -123,6 +123,43 @@ class Solution {
 //     if (successor == null)
 //       return -1;
 //     return successor.data;
+//   }
+// }
+
+
+
+
+
+
+
+
+// simplified approach
+/* NOTES & INTUITION
+ * The successor is the smallest node whose value is greater than k.
+ * If current <= k, it cannot be the answer, so search the right subtree.
+ * If current > k, save it as a candidate, then search left for a smaller valid candidate.
+ * When the search ends, the saved candidate is the successor; if none was found, return -1.
+ * Time O(h), extra space O(1), where h is the BST height.
+ */
+
+
+
+// class Solution {
+
+//   public int inOrderSuccessor(Node root, Node k) {
+//       int succ = -1;
+      
+//       while(root!= null){
+          
+//           if(k.data>= root.data){
+//               root = root.right;
+//           }else{
+//               succ = root.data;
+//               root = root.left;
+//           }
+//       }
+      
+//       return succ;
 //   }
 // }
 
