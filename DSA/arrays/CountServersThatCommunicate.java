@@ -1,4 +1,4 @@
-package DSA.graphs;
+package DSA.arrays;
 
 public class CountServersThatCommunicate {
     /*
