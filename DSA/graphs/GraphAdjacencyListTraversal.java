@@ -44,7 +44,8 @@ public class GraphAdjacencyListTraversal {
  * Building the list takes O(V + E) time and O(V + E) space.
  * 
  * 
- */class Solution {
+ */
+class Solution {
     public ArrayList<ArrayList<Integer>> printGraph(int V, int edges[][]) {
         // code here
         ArrayList<ArrayList<Integer>>adj = new ArrayList<>();
