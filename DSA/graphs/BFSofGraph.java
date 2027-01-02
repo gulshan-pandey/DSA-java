@@ -75,4 +75,4 @@ public class BFSofGraph {
     }
     return traversal;
   }
-}
+}DFS of Graph
